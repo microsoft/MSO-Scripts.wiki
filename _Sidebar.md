@@ -1,8 +1,9 @@
 ## MSO-Scripts ##
 ### [Introduction](.) ###
 ### [Frequently Asked Questions](Frequently-Asked-Questions) ###
-### Symbol Resolution ###
-* #### Native Code ####
-* #### Managed Code ####
-* #### JavaScript ####
+### Symbol Resolution<br/>
+<!-- tighter spacing -->
+ **• Native Code**<br/>
+ **• Managed Code**<br/>
+ **• JavaScript**
 ### Network Connections and Activity ###
