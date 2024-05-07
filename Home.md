@@ -1,5 +1,5 @@
 ## Welcome to MSO-Scripts!
-<!-- not sections -->
+<!-- TODO: not sections -->
 <h3><em>Why is that app so slow!?</em></h3>
 <h3><em>What is the system even doing!?</em></h3>
 <h3><em>What code / component is responsible!?</em></h3>
