@@ -1,0 +1,27 @@
+### Q: Exactly what is MSO-Scripts? ###
+**A:** It is a set of PowerShell scripts and configuration files which greatly facilitate capturing and analyzing system resource usage via Event Tracing for Windows [[(ETW)|https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-]].
+
+### Q: What are the system requirements for using MSO-Scripts? ###
+**A1:** To capture a trace requires:
+* Any version of Windows 11+, 10, 8.1, 8.0, 7
+* Windows Performance Recorder [[(WPR)|https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder]] (_pre-installed on Windows 10, 11+; otherwise available in the [[Windows 8.1 WPT/ADK|https://aka.ms/ADK]]_)
+* PowerShell v2+ (_pre-installed on Windows_)
+* A Windows account with Administrator privilege level
+
+**A2:** To review / analyze a trace requires:
+* Any version of Windows 11+, 10, 8.1
+* The Windows Performance Analyzer [[(WPA)|https://apps.microsoft.com/detail/9n0w1b2bxgnz]]
+* PowerShell v2+ (_pre-installed on Windows_)
+
+### Q: What types of applications does it work with? ###
+**A:** MSO-Scripts was specially designed to work with Microsoft Office and Windows.<br/>
+In fact, it works well with any application type:
+* Native: C++ / C / Assembly
+* Managed: C# / Common Language Runtime
+* JavaScript: Chromium / Chakra
+
+### Q: How do I get started? ###
+* Download and unzip [the script-set from this project](../archive/refs/heads/main.zip).<br/>
+* For analysis, also get the Windows Performance Analyzer [[(WPA)|https://apps.microsoft.com/detail/9n0w1b2bxgnz]]<br/>
+\[_Windows 8.1, 8.0, 7 only: Also download and install the Windows Performance Toolkit (WPT) from the [[Windows 8.1 ADK|https://aka.ms/ADK]]_\]
+* TODO: Capture and analyze your first trace...
