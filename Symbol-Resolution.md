@@ -23,8 +23,7 @@ In MSO-Scripts, the **-CLR** switch, used with the _Start_ command, does all of 
 
 #### <u>Long Story</u> ####
 Three steps produce symbolic call stacks for Managed Code:
-1. [ETW providers](https://learn.microsoft.com/en-us/dotnet/framework/performance/clr-etw-events) within the [Common Language Runtime](https://learn.microsoft.com/en-us/dotnet/standard/clr) (CLR) produce the tables required to map code addresses to symbolic names.<br/>
-(_In MSO-Scripts, see: WPRP\CLR.wprp_)
+1. [ETW providers](https://learn.microsoft.com/en-us/dotnet/framework/performance/clr-etw-events) within the [Common Language Runtime](https://learn.microsoft.com/en-us/dotnet/standard/clr) (CLR) produce the tables required to map code addresses to symbolic names. &nbsp; (_In MSO-Scripts, see: WPRP\CLR.wprp_)
 2. [WPR generates symbol files](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#managed-symbols) corresponding to .NET (CLR/C#) modules. _Since this process can be slow, MSO-Scripts disables it when possible [via -SkipPDBGen](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#syntax-3)._
 3. WPA gathers the raw execution stacks and CLR symbolic data tables from the trace file to produce symbolic call stacks.
 
@@ -37,15 +36,16 @@ You may also need to pass certain command-line switches to the app itself.
 
 #### <u>Long Story</u> ####
 Three steps produce symbolic call stacks for JavaScript:
-1. ETW providers within the Chromium/V8 and Chakra JavaScript engines produce the tables required to map code address to symbolic names and script files.<br/>
-(_In MSO-Scripts, see: WPRP\JS.wprp_)
+1. ETW providers within the Chromium/V8 and Chakra JavaScript engines produce the tables required to map code address to symbolic names and script files. &nbsp; (_In MSO-Scripts, see: WPRP\JS.wprp_)
 2. For apps based on Chromium (Chrome, Edge, WebView2), [certain command-line switches](https://blogs.igalia.com/dape/2022/11/29/native-call-stack-profiling-2-3-event-tracing-for-windows-and-chromium/) may need to be provided to the app itself to enable or enhance symbol resolution.  Apps based on Chakra (IE, WebView) do not need such switches.
 3. WPA gathers the raw execution stacks and [JavaScript symbolic data tables](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#javascript-symbols) from the trace file to produce symbolic call stacks.
 
 #### <u>The Command-line Switches</u> ####
-In some (older?) versions of Edge/Chrome, enabling symbolic stacks requires a command-line switch: `--js-flags=--enable-etw-stack-walking`
+In some (older?) versions of Edge/Chrome, enabling symbolic stacks requires a command-line switch:<br/>
+`--js-flags=--enable-etw-stack-walking`
 
-Other switches make the symbols more readable, but may reduce runtime performance: `--no-short-builtin-calls --interpreted-frames-native-stack`
+Other switches make the symbols more readable, but may reduce runtime performance:<br/>
+`--no-short-builtin-calls --interpreted-frames-native-stack`
 
 To enable ETW tracing in MSEdge or Chrome:
 1. Make sure that there are no running instances: `TaskKill /im MSEdge.exe`
@@ -60,7 +60,7 @@ To enable ETW tracing in WebView2, set an environment variable:
 &nbsp; &nbsp; `Variable Value = --js-flags="--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack"`<br/>
 
 Or from a CMD prompt:<br/>
-&nbsp; &nbsp; &nbsp; &nbsp; `setx WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS "--js-flags=\"--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack\""`
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `setx WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS "--js-flags=\"--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack\""`
 
 <!--
 TODO: Minification?
