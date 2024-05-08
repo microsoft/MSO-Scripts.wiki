@@ -20,6 +20,12 @@ In fact, it works well with any application type:
 * Managed: C# / Common Language Runtime
 * JavaScript: Chromium / Chakra
 
+### Q: What if I can't run PowerShell scripts in my environment? ###
+**A:** PowerShell's [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) is a safety feature which helps prevent the execution of malicious scripts.
+* Run: `<path>\TraceCPU.bat Status`
+* OR Run: `PowerShell -EP unrestricted <path>\TraceCPU Status`
+* OR Use (_as allowed by your IT Administrator_): [PowerShell's Set-ExecutionPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy)
+
 ### Q: How do I get started? ###
 * Download and unzip [the script-set from this project](../archive/refs/heads/main.zip).<br/>
 * For analysis, also get the Windows Performance Analyzer [[(WPA)|https://apps.microsoft.com/detail/9n0w1b2bxgnz]]<br/>
