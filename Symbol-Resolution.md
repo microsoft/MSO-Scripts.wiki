@@ -14,7 +14,8 @@ The symbol resolution mechanisms differ, depending on the type of code that is e
 
 #### <u>Long Story</u> ####
 
-[Public, Stripped Office Symbols](https://msrc.microsoft.com/blog/2022/08/microsoft-office-to-publish-symbols-starting-august-2022/)
+[Public, Stripped Office Symbols](https://msrc.microsoft.com/blog/2022/08/microsoft-office-to-publish-symbols-starting-august-2022/) <br/>
+[Symbol Support](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/symbol-support)
 
 ## Managed Code: C#, Common Language Runtime (CLR), .NET ##
 #### <u>Short Story</u> ####
@@ -36,27 +37,31 @@ You may also need to pass certain command-line switches to the app itself.
 
 #### <u>Long Story</u> ####
 Three steps produce symbolic call stacks for JavaScript:
-1. ETW providers [TODO]() within the Chromium and Chakra JavaScript engines produce the tables required to map code address to symbolic names and script files.<br/>
+1. ETW providers within the Chromium/V8 and Chakra JavaScript engines produce the tables required to map code address to symbolic names and script files.<br/>
 (_In MSO-Scripts, see: WPRP\JS.wprp_)
-2. For apps based on Chromium (Chrome, Edge, WebView2), certain command-line switches may need to be provided to the app itself to enable or enhance symbol resolution.  Apps based on Chakra (IE, WebView) do not need such switches.
+2. For apps based on Chromium (Chrome, Edge, WebView2), [certain command-line switches](https://blogs.igalia.com/dape/2022/11/29/native-call-stack-profiling-2-3-event-tracing-for-windows-and-chromium/) may need to be provided to the app itself to enable or enhance symbol resolution.  Apps based on Chakra (IE, WebView) do not need such switches.
 3. WPA gathers the raw execution stacks and [JavaScript symbolic data tables](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#javascript-symbols) from the trace file to produce symbolic call stacks.
 
 #### <u>The Command-line Switches</u> ####
+In some (older?) versions of Edge/Chrome, enabling symbolic stacks requires a command-line switch: `--js-flags=--enable-etw-stack-walking`
+
+Other switches make the symbols more readable, but may reduce runtime performance: `--no-short-builtin-calls --interpreted-frames-native-stack`
+
+To enable ETW tracing in MSEdge or Chrome:
+1. Make sure that there are no running instances: `TaskKill /im MSEdge.exe`
+2. Then Start MSEdge (or Chrome) with these added command-line switches:<br/>
+&nbsp; &nbsp; `--js-flags="--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack"`
+
+To enable ETW tracing in WebView2, set an environment variable:
+1. Run: sysdm.cpl
+2. Advanced Tab > Environment Variables > System Variables > New...
+3. Enter:<br/>
+&nbsp; &nbsp; `Variable Name = WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS`<br/>
+&nbsp; &nbsp; `Variable Value = --js-flags="--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack"`<br/>
+
+Or from a CMD prompt:<br/>
+&nbsp; &nbsp; &nbsp; &nbsp; `setx WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS "--js-flags=\"--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack\""`
+
 <!--
-    In older versions of Edge/Chrome, capturing ETW stackwalks requires providing a switch: ~~js-flags=~~enable-etw-stack-walking
-    Other switches make the stackwalks more readable, but may reduce performance: ~~no-short-builtin-calls ~~interpreted-frames-native-stack
-
-    To enable ETW tracing in MSEdge.exe, first make sure that there are no running instances.
-      TaskKill /im MSEdge.exe
-
-    Then Start MSEdge with these cmdline switches:
-      ~~js-flags="~~enable-etw-stack-walking ~~no-short-builtin-calls ~~interpreted-frames-native-stack"
-
-    To enable ETW tracing in WebView2, set an environment variable (within the context of the current user):
-    Using System Properties > Advanced > Environment Variables > User Variables (replacing '~' with '-'):
-      Variable = WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS
-      Value = ~~js-flags="~~enable-etw-stack-walking ~~no-short-builtin-calls ~~interpreted-frames-native-stack"
-    Or from the Admin cmdline (replacing '~' with '-'):
-      setx WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS "~~js-flags=\"~~enable-etw-stack-walking ~~no-short-builtin-calls ~~interpreted-frames-native-stack\""
 TODO: Minification?
 -->
