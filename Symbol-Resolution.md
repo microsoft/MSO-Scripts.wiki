@@ -26,19 +26,19 @@ The symbol resolution mechanisms differ, depending on the type of code that exec
 * Microsoft's public symbol server provides PDB files with limited symbolic information for **Windows** modules: &nbsp; srv*[https://msdl.microsoft.com/download/symbols](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/microsoft-public-symbols)
 * Microsoft's symbol server also provides limited PDB files [for **Office** applications, as of August 2022](https://msrc.microsoft.com/blog/2022/08/microsoft-office-to-publish-symbols-starting-august-2022/).
 * Google also provides a public symbol server: &nbsp; srv*[https://chromium-browser-symsrv.commondatastorage.googleapis.com](https://www.chromium.org/developers/how-tos/debugging-on-windows/)
-* [WPA uses](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/symbol-support) the environment variable _NT_SYMBOL_PATH to help configure its [PDB search and cache strategy](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/symbol-path#symbol-path-syntax).<br/>
+* [WPA uses](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/symbol-support) the environment variable **_NT_SYMBOL_PATH** to help configure its [PDB search and cache strategy](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/symbol-path#symbol-path-syntax).<br/>
 A basic symbol path: `_NT_SYMBOL_PATH = cache*c:\symbols;srv*https://msdl.microsoft.com/download/symbols;<alternate_path>`
 
 **SymCache Files:**
 * WPA optimizes symbol resolution by translating PDB symbol files to the smaller, more efficient [SymCache format](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#symcache-path).
-* [WPA uses](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#symcache-examples) the environment variable _NT_SYMCACHE_PATH to help configure its SymCache search and cache strategy.<br/>
+* [WPA uses](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#symcache-examples) the environment variable **_NT_SYMCACHE_PATH** to help configure its SymCache search and cache strategy.<br/>
 A basic SymCache path: `_NT_SYMCACHE_PATH = c:\symcache*<alternate_path>`
 
 In MSO-Scripts, symbol resolution for Native Code is enabled automatically.  If either of the two environment variables `_NT_SYMBOL_PATH` or `_NT_SYMCACHE_PATH` is not defined, the scripts will provide a basic, default setting which references the Microsoft Public Symbol Server.
 
 PDB and SymCache files can be further configured within WPA under: Trace > Configure Symbol Paths
 
-Since finding, loading, and resolving native symbols can be slow at times, see the [hints for optimizing symbol resolution](../wiki/Advanced-Symbols#optimize).
+Since finding, loading, and resolving native symbols can be slow at times, see the [hints for optimizing symbol resolution](Advanced-Symbols#optimize).
 
 <a name="managed" />
 
