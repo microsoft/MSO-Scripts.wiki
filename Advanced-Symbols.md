@@ -7,7 +7,7 @@ When a WPA table has enabled a _Stack_ column, most symbols may need to resolve 
 **Q:** Why might it take a long time for WPA to resolve symbols?<br/>
 _What's it doing!?_
 
-**Answer:**
+**A:** WPA is doing the following:
 1. Searching for hundreds of PDB symbol files (which may _still_ not exist)
 2. Downloading large PDB files
 3. Translating PDB files to SymCache format
@@ -15,7 +15,7 @@ _What's it doing!?_
 
 **Solutions:**
 * Close as many apps as possible before capturing a trace.<br/>
-_With less code active on the system, there will be fewer symbol files to load._
+_With less code active on the system, there will be fewer modules referenced once the trace is captured._
 * Be patient! The second round is always faster, since most symbol files will have been cached.
 * Launch WPA (_View command_) with the -FastSym switch. _This eliminates the slowdown from steps 1-3 above._<br>
  &nbsp; &nbsp; `TraceCPU View -FastSym`<br/>
