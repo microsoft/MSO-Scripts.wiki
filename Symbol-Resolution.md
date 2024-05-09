@@ -48,7 +48,8 @@ Three steps produce symbolic call stacks for Managed Code:
 
 With the **-CLR** switch, MSO-Scripts enables these mechanisms to facilitate analyzing Managed Code. (Otherwise they are disabled, as they can be rather resource-intensive.)
 
-## JavaScript: Chromium (Chrome, Edge, WebView2), Chakra (IE, WebView) ##
+<h3 id="JavaScript"> JavaScript: Chromium (Chrome, Edge, WebView2), Chakra (IE, WebView) </h3>
+
 #### <u>Short Story</u> ####
 In MSO-Scripts, the **-JS** switch, used with the _Start_ command, does most of the work to enable symbol resolution for JavaScript.<br/>
 You may also need to pass certain command-line switches to the app itself.
