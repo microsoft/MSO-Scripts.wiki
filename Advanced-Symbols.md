@@ -1,4 +1,4 @@
-<name a="optimize">
+<name a="optimize"/>
 
 ## Speed Up Native Symbol Resolution ##
 
@@ -29,5 +29,27 @@ This works by launching WPA with: _-symcacheonly_
 &nbsp; &nbsp; - To restore Defender to scanning WPA symbol/trace files, run: `SymbolScan -Allow`<br/>
 &nbsp; &nbsp; - To list WPA symbol/trace files excluded from Defender scans, run: `SymbolScan`<br/>
 
+<a name="share"/>
+
+## Share Symbols with Others ##
+It may not be enough to share a .ETL trace file with colleagues if they don't have access to the same symbol files, such as when some of the referenced modules were built locally.
+
+**<u>Solution 1</u>:** Embed the symbols within the trace file.
+* Within WPA: Open the trace and load symbols. Make sure all symbols of interest are loaded, but exclude (for efficiency) symbols which may extraneous:<br/>
+Trace > Configure Symbol Paths > Load Settings
+* In WPA, select: File > Export Package<br/>
+This creates [a .WPAPK file](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/packaging-and-sharing-wpa-packages), which is a zipped archive of the .ETL trace, the .SymCache symbol files, and the .wpaProfile view configuration.<br/>
+You load a .WPAPK file into WPA much like you would an ordinary .ETL file.
+* NOTE: Those embedded symbols, once loaded into WPA, will also be available to other traces on the same machine thereafter.
+
+**<u>Solution 2</u>:** Cache generated SymCache files to a common server share.
+* Set up a commonly accessible UNC server share: \\\\centralserver\symcache
+* Set that UNC share path as the shared cache store for SymCache files:<br/>
+ &nbsp; &nbsp; - `set _NT_SYMCACHE_PATH = \\centralserver\symcache*<any_additional_paths>`<br/>
+ &nbsp; &nbsp; - Within WPA: Trace > Configure Symbol Paths > SymCache > SymCache Generation Folder = \\\\centralserver\symcache
+
+<a name="troubleshoot"/>
+
+## Troubleshoot Symbol Resolution ##
 
 <!-- Mention WPA's Symbols window. -->
