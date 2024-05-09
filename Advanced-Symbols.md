@@ -53,3 +53,23 @@ You load a .WPAPK file into WPA much like you would an ordinary .ETL file.
 ## Troubleshoot Symbol Resolution ##
 
 <!-- Mention WPA's Symbols window. -->
+
+<a name="deeper"/>
+
+## Digging Deeper ##
+On rare occasion you need more visibility into a trace's symbol information, perhaps to resolve symbol errors or generate a disassembly.
+
+* WPA's 'Images' (Modules) table lists each module per process with detailed information.
+* WPA's 'Symbols Hub' table (Windows menu) lists symbols found within the trace, filterable by status.
+* [XPerf.exe](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-toolkit-technical-reference) can perform module/symbol operations on an ETL trace. (XPerf.exe is often adjacent to WPA.exe, or [available in the ADK / Windows Performance Toolkit](https://aka.ms/adk).)
+  * List module names with timestamp & date:<br/>
+`xperf -i <TRACE>.etl -a symcache -imageid`
+  * List .PDB names with signature (Name + GUID + Age):<br/>
+`xperf -i <TRACE>.etl -a symcache -dbgid`
+  * (Re)download PDB files and translate to SymCache all referenced symbols using the [environment variables](Symbol-Resolution#native): _NT_SYMBOL_PATH and _NT_SYMCACHE_PATH<br/>
+`xperf -i <TRACE>.etl -symbols -a symcache -build`
+  * More info on the trace requirements and environment variables:<br/>
+`xperf -help symbols`
+ > [!NOTE]
+ > If XPerf complains of _lost events_ then add (before -i): `-tle`<br/>
+ > If XPerf complains of _time inversions_ then add (before -i): `-tti`
