@@ -6,4 +6,5 @@
  **• [Native Code](Symbol-Resolution#native)**<br/>
  **• [Managed Code](Symbol-Resolution#managed)**<br/>
  **• [JavaScript](Symbol-Resolution#javascript)**
+### [Advanced Symbol Resolution Topics](Advanced-Symbols)<br/>
 ### Network Connections and Activity ###
