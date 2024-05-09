@@ -7,4 +7,7 @@
  **• [Managed Code](Symbol-Resolution#managed)**<br/>
  **• [JavaScript](Symbol-Resolution#javascript)**
 ### [Advanced Symbol Resolution Topics](Advanced-Symbols)<br/>
+ **• [Speed Up Symbol Resolution](Advanced-Symbols#optimize)**<br/>
+ **• [Share Symbols with Others](Advanced-Symbols#share)**<br/>
+ **• [Troubleshoot Symbols Resolution](Advanced-Symbols#troubleshoot)**
 ### Network Connections and Activity ###
