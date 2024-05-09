@@ -67,7 +67,7 @@ Other switches make the symbols more readable, but may reduce runtime performanc
 `--no-short-builtin-calls --interpreted-frames-native-stack`
 
 To enable ETW tracing in MSEdge or Chrome:
-1. Make sure that there are no running instances: `TaskKill /im MSEdge.exe`
+1. Make sure that there are no running instances: `TaskKill /f /im MSEdge.exe`
 2. Then Start MSEdge (or Chrome) with these added command-line switches:<br/>
 &nbsp; &nbsp; `--js-flags="--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack"`
 
