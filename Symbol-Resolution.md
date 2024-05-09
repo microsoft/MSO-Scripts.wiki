@@ -38,7 +38,7 @@ In MSO-Scripts, symbol resolution for Native Code is enabled automatically.  If 
 
 PDB and SymCache files can be further configured within WPA under: Trace > Configure Symbol Paths
 
-Since finding, loading, and resolving native symbols can be slow at times, see the [hints for optimizing symbol resolution](../AdvancedSymbols#optimize).
+Since finding, loading, and resolving native symbols can be slow at times, see the [hints for optimizing symbol resolution](../Advanced-Symbols#optimize).
 
 <a name="managed" />
 
