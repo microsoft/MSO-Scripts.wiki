@@ -10,4 +10,5 @@
  **• [Speed Up Symbol Resolution](Advanced-Symbols#optimize)**<br/>
  **• [Share Symbols with Others](Advanced-Symbols#share)**<br/>
  **• [Troubleshoot Symbols Resolution](Advanced-Symbols#troubleshoot)**
+ **• [Digging Deeper](Advanced-Symbols#deeper)**
 ### Network Connections and Activity ###
