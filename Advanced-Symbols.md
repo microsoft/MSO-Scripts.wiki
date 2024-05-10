@@ -19,7 +19,7 @@ _With less code active on the system, there will be fewer modules referenced onc
 * Be patient! The second round is always faster, since most symbol files will have been cached.
 * Launch WPA (_View command_) with the -FastSym switch. _This eliminates the slowdown from steps 1-3 above._<br>
  &nbsp; &nbsp; `TraceCPU View -FastSym`<br/>
-This works by launching WPA with: _-symcacheonly_
+This works by launching WPA with: _-symbols -symcacheonly_
 * Limit WPA to load symbols for just a few processes.<br/>
 &nbsp; &nbsp; In WPA: Trace > Configure Symbol Paths > Load Settings tab > Enable: Load symbols per the following restrictions:<br/>
 &nbsp; &nbsp; &nbsp; &nbsp; "Load symbols for the following processes:"<br/>
@@ -51,24 +51,34 @@ You load a .WPAPK file into WPA much like you would an ordinary .ETL file.
 <a name="troubleshoot"/>
 
 ## Troubleshoot Symbol Resolution ##
+On occasion you need more visibility into a trace's symbol information, perhaps to resolve symbol errors or to generate a module disassembly.
 
-<!-- Mention WPA's Symbols window. -->
+* WPA's **'Symbols Hub'** table (Windows menu) lists symbols found within the trace, filterable by status.
+* WPA's **'Images' (Modules)** table lists each module per process with detailed information.
+* WPA does not launch, or is acting strangely: reset its caches.<br/>
+Run the script: `ResetWPA [-All]`
+* WPA fails to download a very large symbol file. Could it have timed out?<br/>
+Set the environment variable (in seconds): `set SYMSRV_HTTP_RECEIVE_TIMEOUT=240`
+* [SymChk](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-symchk) finds and downloads PDB symbol files for specific modules.
+  * Get SymChk.exe : [Install _only_ the Windows WDK](https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk#download-icon-for-wdk-step-3-install-wdk).  Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
+  * Ensure the environment variable: [_NT_SYMBOL_PATH](https://learn.microsoft.com/en-us/windows/win32/debug/using-symsrv#setting-the-symbol-path)<br/>
+    Example: _NT_SYMBOL_PATH = `cache*c:\symbols;srv*https://msdl.microsoft.com/download/symbols`
+  * Run (CMD): `SymChk.exe "<path>\<module>" /v /s "%_NT_SYMBOL_PATH%"`<br/>
+    Run (PowerShell): `& SymChk.exe "<path>\<module>" /v /s "$env:_NT_SYMBOL_PATH"`
 
 <a name="deeper"/>
 
 ## Digging Deeper ##
-On rare occasion you need more visibility into a trace's symbol information, perhaps to resolve symbol errors or generate a disassembly.
-
-* WPA's 'Images' (Modules) table lists each module per process with detailed information.
-* WPA's 'Symbols Hub' table (Windows menu) lists symbols found within the trace, filterable by status.
-* [XPerf.exe](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-toolkit-technical-reference) can perform module/symbol operations on an ETL trace. (XPerf.exe is often adjacent to WPA.exe, or [available in the ADK / Windows Performance Toolkit](https://aka.ms/adk).)
-  * List module names with timestamp & date:<br/>
+[XPerf.exe](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-toolkit-technical-reference) can perform module/symbol operations on an ETL trace. (XPerf.exe is often adjacent to WPA.exe, or [available in the ADK / Windows Performance Toolkit](https://aka.ms/adk).)
+ * List module names with timestamp & date:<br/>
 `xperf -i <TRACE>.etl -a symcache -imageid`
-  * List .PDB names with signature (Name + GUID + Age):<br/>
+ * List .PDB names with signature (Name + GUID + Age):<br/>
 `xperf -i <TRACE>.etl -a symcache -dbgid`
-  * (Re)download PDB files and translate to SymCache all referenced symbols using the [environment variables](Symbol-Resolution#native): _NT_SYMBOL_PATH and _NT_SYMCACHE_PATH<br/>
+ * (Re)download PDB files and translate to SymCache all referenced symbols using the [environment variables](Symbol-Resolution#native): _NT_SYMBOL_PATH and _NT_SYMCACHE_PATH<br/>
 `xperf -i <TRACE>.etl -symbols -a symcache -build`
-  * More info on the trace requirements and environment variables:<br/>
+ * Full diagnostic output: (Re)download PDB files and translate to SymCache all referenced symbols using the [environment variables](Symbol-Resolution#native).<br/>
+`xperf -i <TRACE>.etl -symbols verbose >nul`
+ * More info on the trace requirements and environment variables:<br/>
 `xperf -help symbols`
  > [!NOTE]
  > If XPerf complains of _lost events_ then add (before -i): `-tle`<br/>
