@@ -9,6 +9,6 @@
 ### [Advanced Symbol Resolution Topics](Advanced-Symbols)<br/>
  **• [Speed Up Symbol Resolution](Advanced-Symbols#optimize)**<br/>
  **• [Share Symbols with Others](Advanced-Symbols#share)**<br/>
- **• [Troubleshoot Symbols Resolution](Advanced-Symbols#troubleshoot)**
+ **• [Troubleshoot Symbols Resolution](Advanced-Symbols#troubleshoot)**<br/>
  **• [Digging Deeper](Advanced-Symbols#deeper)**
 ### Network Connections and Activity ###
