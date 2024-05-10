@@ -68,26 +68,26 @@ Three steps produce symbolic call stacks for JavaScript:
 3. WPA gathers the raw execution stacks and [JavaScript symbolic data tables](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#javascript-symbols) from the trace file to produce symbolic call stacks.
 
 #### <u>The Command-line Switches</u> ####
-In some (older?) versions of Edge/Chrome, enabling symbolic stacks requires a command-line switch:<br/>
+In some (older?) versions of Edge/Chrome, enabling symbolic stacks also requires a command-line switch:<br/>
 `--js-flags=--enable-etw-stack-walking`
 
-Other switches make the symbols more readable, but may reduce runtime performance:<br/>
+Other switches make some of the symbols more readable, but may reduce runtime performance:<br/>
 `--no-short-builtin-calls --interpreted-frames-native-stack`
 
-To enable ETW tracing in MSEdge or Chrome:
-1. Make sure that there are no running instances: `TaskKill /f /im MSEdge.exe`
-2. Then Start MSEdge (or Chrome) with these added command-line switches:<br/>
-&nbsp; &nbsp; `--js-flags="--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack"`
+To enable or possibly enhance ETW tracing in MSEdge or Chrome:
+1. Make sure that there are no running instances: `TaskKill /f /im MSEdge.exe` or `TaskKill /f /im Chrome.exe`
+2. Then Start MSEdge or Chrome with these added command-line switches:<br/>
+`--js-flags="--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack"`
 
 To enable ETW tracing in WebView2, set an environment variable:
 1. Run: sysdm.cpl
 2. Advanced Tab > Environment Variables > System Variables > New...
 3. Enter:<br/>
-&nbsp; &nbsp; `Variable Name = WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS`<br/>
-&nbsp; &nbsp; `Variable Value = --js-flags="--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack"`<br/>
+`Variable Name = WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS`<br/>
+`Variable Value = --js-flags="--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack"`<br/>
 
 Or from a CMD prompt:<br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `setx WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS "--js-flags=\"--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack\""`
+`setx WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS "--js-flags=\"--enable-etw-stack-walking --no-short-builtin-calls --interpreted-frames-native-stack\""`
 
 <!--
 TODO: Minification?
