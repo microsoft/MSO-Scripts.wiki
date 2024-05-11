@@ -77,6 +77,9 @@ See [System and Event Provider Definitions](https://docs.microsoft.com/en-us/win
 ## CPU Monitor Counters ##
 
 
+<!-- https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-pmu-events -->
+<!-- https://devblogs.microsoft.com/performance-diagnostics/recording-hardware-performance-pmu-events-with-complete-examples/ -->
+
 <!-- WPR -pmcsources -->
 
 <!-- WPA: https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/ -->
