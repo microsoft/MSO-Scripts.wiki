@@ -17,7 +17,9 @@ You can easily customize this in a variety of ways.
 * [Heap Event Provider](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/2-system-and-event-provider-definitions#heap-event-providers)
 * [Hardware Counter](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-pmu-events)
 
-Each of these commands lists registered ETW Event Providers:
+Available **System Providers** are [listed here](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/keyword-%2Din-systemprovider%2D#remarks), and their corresponding [stackwalk options](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/stack-wpa#remarks).
+
+Each of these commands creates a list of registered **Event Providers**:
 * `XPerf -providers`<br/>
 _XPerf.exe is often adjacent to WPA.exe, or part of the [ADK](https://aka.ms/ADK)._
 * `WPR -providers`
@@ -67,11 +69,14 @@ _To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
    [_See: [Authoring Custom WPR Profiles](https://devblogs.microsoft.com/performance-diagnostics/authoring-custom-profiles-part-1/)_]<br/>
    [_See the Technical Note above about event duplication when multiple Recording Profiles enable the same providers._]
 
-* Add to an existing WPR Recording Profile (WPRP\\*.wprp file):
+* Modify an existing WPR Recording Profile (WPRP\\*.wprp file):
   * Find and add to the `<EventProvider>` and `<EventProviderId>` records.
   * Find and add to the `<SystemProvider>` and `<SystemProviderId>` records.<br/>
 See [System and Event Provider Definitions](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/2-system-and-event-provider-definitions)
 
 ## CPU Monitor Counters ##
+
+<!-- XPerf -providers K  .. or web list for providers and stackwalk elements -->
+<!-- WPR -pmcsources -->
 
 <!-- WPA: https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/ -->
