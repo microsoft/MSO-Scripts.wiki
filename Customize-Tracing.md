@@ -58,7 +58,7 @@ _To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
 The MSO-Scripts' PowerShell and XML code is formatted to be relatively easy to modify:
 
 * Add a new WPR Recording Profile (.WPRP file):<br/>
-In the _Trace*_.ps1 script, find the definition of `$TraceParams.RecordingProfiles` and add a _path!profile_ string.
+In the _Trace*_.ps1 script, find the definition of `$TraceParams.RecordingProfiles` and add a recording profile description:
   * Full path with profile name: `c:\MyProfiles\MyProfile.wprp!ProfileName`<br/>
 _To see a list of available Profile Names, run:_ `WPR -Profiles c:\MyProfiles\MyProfile.wprp`
   * Relative path with profile name: `.\WPRP\OtherProfile.wprp!ProfileName` (_relative to the script's folder_)<br/>
@@ -76,7 +76,7 @@ See [System and Event Provider Definitions](https://docs.microsoft.com/en-us/win
 
 ## CPU Monitor Counters ##
 
-<!-- XPerf -providers K  .. or web list for providers and stackwalk elements -->
+
 <!-- WPR -pmcsources -->
 
 <!-- WPA: https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/ -->
