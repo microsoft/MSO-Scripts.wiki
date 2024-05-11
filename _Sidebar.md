@@ -11,4 +11,5 @@
  **• [Share Symbols with Others](Advanced-Symbols#share)**<br/>
  **• [Troubleshoot Symbols Resolution](Advanced-Symbols#troubleshoot)**<br/>
  **• [Digging Deeper](Advanced-Symbols#deeper)**
+### [Customize Tracing](Customize-Tracing) ###
 ### Network Connections and Activity ###
