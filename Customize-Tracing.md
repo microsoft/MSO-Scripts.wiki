@@ -54,6 +54,8 @@ _To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
 > Separate WPRP Recording Profiles can create separate recording sessions, which may record duplicate copies of certain events, and could max out WPR's session limit. MSO-Scripts avoids this by giving all `<EventCollector>` elements the same name: "MSO Event Collector"<br/>
 > See: [Controlling the Event Session Name](https://devblogs.microsoft.com/performance-diagnostics/controlling-the-event-session-name-with-the-instance-name/)]
 
+<a name="modify"/>
+
 ## Modifying the Scripts (Advanced) ##
 The MSO-Scripts' PowerShell and XML code is formatted to be relatively easy to modify:
 
@@ -74,11 +76,61 @@ _To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
   * Find and add to the `<SystemProvider>` and `<SystemProviderId>` records.<br/>
 See [System and Event Provider Definitions](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/2-system-and-event-provider-definitions)
 
-## CPU Monitor Counters ##
+<a name="pmu"/>
 
+## CPU Monitor Counters (Advanced) ##
+Modern CPUs have many internal event counters, which ETW is able to expose.<br/>
+These event counters include: [Instructions Retired](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-1/instructions-retired-event.html), [Cache Misses](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-1/cpu-metrics-reference.html#LLC-MISS-COUNT), [Branch Mispredicts](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-1/cpu-metrics-reference.html#BRANCH-MISPREDICT), _and numerous others._
 
-<!-- https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-pmu-events -->
-<!-- https://devblogs.microsoft.com/performance-diagnostics/recording-hardware-performance-pmu-events-with-complete-examples/ -->
+**<u>SHORT STORY</u>**
+
+ETW has two mechanisms for capturing CPU event counters:
+1. SAMPLING:&nbsp; Every _N_ CPU events, capture an ETW event with stackwalk.<br/>
+Over time, this will generate a statistical picture of where those specific CPU events are happening.
+2. GATHERING:&nbsp; Gather the various CPU counters whenever a _specific Windows Kernel event_ occurs.<br/>
+That _specific Windows Kernel event_ is usually a Thread Switch (CSWITCH), so that the CPU counts are associated with the thread which was executing on that logical CPU.
+
+Quick Start:
+* To gather-trace Cycles per Instruction Retired (CPI), run one of:
+  * _MSO-Scripts_\\`BETA\TracePMC Start -CPI`
+  * _MSO-Scripts_\\`BETA\PMC.bat`
+* To sample-trace Branch Mispredicts and Cache Misses, run one of:
+  * _MSO-Scripts_\\`BETA\TracePMC Start -PMC *`
+  * _MSO-Scripts_\\`BETA\PMCs.bat`
+* To view the resulting trace, run:
+  * _MSO-Scripts_\\`BETA\TracePMC View [-Path <path>\<file>.etl]`
+
+  _WPA has special views for CPI, Branch Mispredicts, and Cache Misses._
+<br/>
+
+**<u>LONG STORY</u>**
+
+Windows is pre-configured with a variety of CPU Counters.  Others can be added.
+* To list the currently available CPU Counters, run one of:
+  * `WPR -PMCSources`
+  * `XPerf -PMCSources`
+  _If there is only one counter listed, your machine is probably configured for HYPER-V._
+
+Additional CPU-specific Counters can be registered via the Windows Registry.<br/>
+For Intel CPUs, run:<br/>
+&nbsp; &nbsp; _MSO-Scripts_\\`BETA\Generate-PmuRegFile -Description`<br/>
+and follow the instructions at the end.
+
+* To sample-trace specific CPU counters, run one of:
+  * _MSO-Scripts_\\`BETA\TracePMC Start -PMC Counter1[,Counter2[,...]]`
+  * _MSO-Scripts_\\`BETA\PMCs.bat Counter1 [Counter2 [...]]`
+* To gather-trace specific CPU counters at each Thread Switch (CSWITCH) event, run:
+  * _MSO-Scripts_\\`BETA\PMC.bat Counter1 [Counter2 [...]]`
+* To view the resulting trace, run one of:
+  * _MSO-Scripts_\\`BETA\TracePMC View [-Path <path>\<file>.etl]`
+  * `WPA <path>\<file>.etl -profile` _MSO-Scripts_\\`BETA\WPAP\CPUCounters.wpaProfile`
+
+**<u>FURTHER READING</u>**
+* [Recording PMU Events](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-pmu-events)
+* [Recording Hardware Performance (PMU) Events with Complete Examples](https://devblogs.microsoft.com/performance-diagnostics/recording-hardware-performance-pmu-events-with-complete-examples/)
+* [Intel CPU Metrics Reference](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-1/cpu-metrics-reference.html)
+
+<!-- LLC = Last Level Cache ; PMC = Processor Monitor Counter ? ; PMU = Processor Monitor Unit ? -->
 
 <!-- WPR -pmcsources -->
 
