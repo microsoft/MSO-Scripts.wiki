@@ -34,4 +34,6 @@
 * Windows Performance Recorder (WPR) (_part of Windows 10+, or the [[Windows ADK|https://aka.ms/ADK]]_)
 * Adminstrator access
 #### Analyze the Trace
+* Windows 11+, 10, 8.1
+* PowerShell 2+ (_part of Windows_)
 * Windows Performance Analyzer [[(WPA)|https://apps.microsoft.com/detail/9n0w1b2bxgnz]]
