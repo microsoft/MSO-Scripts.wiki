@@ -56,7 +56,7 @@ _To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
 
 <a name="modify"/>
 
-## Modifying the Scripts (Advanced) ##
+## Modify the Scripts (Advanced) ##
 The MSO-Scripts' PowerShell and XML code is formatted to be relatively easy to modify:
 
 * Add a new WPR Recording Profile (.WPRP file):<br/>
@@ -108,8 +108,8 @@ Quick Start:
 Windows is pre-configured with a variety of CPU Counters.  Others can be added.
 * To list the currently available CPU Counters, run one of:
   * `WPR -PMCSources`
-  * `XPerf -PMCSources`
-  _If there is only one counter listed, your machine is probably configured for HYPER-V._
+  * `XPerf -PMCSources`<br/>
+  _If there is only one counter listed then your machine is probably configured for HYPER-V._
 
 Additional CPU-specific Counters can be registered via the Windows Registry.<br/>
 For Intel CPUs, run:<br/>
