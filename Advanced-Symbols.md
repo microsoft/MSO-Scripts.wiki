@@ -47,6 +47,9 @@ _NOTE: Those embedded symbols, once loaded into WPA, will also be available to o
  &nbsp; &nbsp; - `set _NT_SYMCACHE_PATH = \\centralserver\symcache*<any_additional_paths>`<br/>
  &nbsp; &nbsp; - Within WPA: Trace > Configure Symbol Paths > SymCache > SymCache Generation Folder = \\\\centralserver\symcache
 
+  Note that WPA also supports downloading SymCache files from an http server that you set up:<br/>
+  `_NT_SYMCACHE_PATH = c:\symcache*http://OurSymCacheServer`
+
 <a name="troubleshoot"/>
 
 ## Troubleshoot Symbol Resolution ##
