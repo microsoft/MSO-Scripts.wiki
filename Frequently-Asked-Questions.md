@@ -1,4 +1,4 @@
-### Q: Exactly what is MSO-Scripts? ###
+### Q: What exactly is MSO-Scripts? ###
 **A:** It is a set of PowerShell scripts and configuration files which greatly facilitate capturing, analyzing, and attributing system resource usage via Event Tracing for Windows [[(ETW)|https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-]].
 
 ### Q: What are the system requirements for using MSO-Scripts? ###
