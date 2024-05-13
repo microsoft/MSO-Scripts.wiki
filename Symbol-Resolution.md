@@ -36,7 +36,7 @@ A basic SymCache path: `_NT_SYMCACHE_PATH = c:\symcache*<alternate_path>`
 
 In MSO-Scripts, symbol resolution for Native Code is enabled automatically.  If either of the two environment variables `_NT_SYMBOL_PATH` or `_NT_SYMCACHE_PATH` is not defined, the scripts will provide a basic, default setting which references the Microsoft Public Symbol Server.
 
-PDB and SymCache files can be further configured within WPA under: Trace > Configure Symbol Paths
+PDB and SymCache files can be [further configured within WPA](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/load-symbols-or-configure-symbol-paths) under: Trace > Configure Symbol Paths
 
 Since finding, loading, and resolving native symbols can be slow at times, see the [hints for optimizing symbol resolution](Advanced-Symbols#optimize).
 
