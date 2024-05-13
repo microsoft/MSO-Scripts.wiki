@@ -12,4 +12,8 @@
  **• [Troubleshoot Symbols Resolution](Advanced-Symbols#troubleshoot)**<br/>
  **• [Digging Deeper](Advanced-Symbols#deeper)**
 ### [Customize Tracing](Customize-Tracing) ###
+ **• [ETW Providers](Customize-Tracing#providers)**<br/>
+ **• [Environment Variables](Customize-Tracing#envvar)**<br/>
+ **• [Modify the Scripts](Customize-Tracing#modify)**<br/>
+ **• [CPU Monitor Counters](Customize-Tracing#pmu)**<br/>
 ### Network Connections and Activity ###
