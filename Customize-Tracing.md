@@ -10,7 +10,7 @@ You can easily customize this in a variety of ways.
 <a name="providers"/>
 
 ## ETW Providers ##
-**Q.** How do I even know which providers are available?<br/>
+**Q.** How do I even know which ETW Providers (data sources) are available?<br/>
 **A.** ETW has these classes of data providers:
 * [System Provider](https://learn.microsoft.com/en-us/windows/win32/etw/system-providers)
 * [Event Provider](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/2-system-and-event-provider-definitions#event-providers)
@@ -29,7 +29,7 @@ _XPerf.exe is often adjacent to WPA.exe, or part of the [ADK](https://aka.ms/ADK
 <a name="envvar"/>
 
 ## Environment Variables ##
-Two environment variables provide a quick way to enable extra ETW providers without modifying scripts:
+Extra ETW providers can be enabled without modifying scripts by way of two environment variables:
 
 **<u>WPT_XPERF</u>** = _a list of ETW Event Provider definitions in ['XPerf -on' format](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/start#parameters), separated by '+'_
 
