@@ -4,7 +4,7 @@ What code / component / feature is responsible?
 
 Windows Event Tracing is able to capture _[call stacks](https://www.techopedia.com/definition/25586/call-stack-c)_: the code execution trail at each resource-consuming event.
 
-"**Symbol Resolution**" is the mechanism for giving human readable (!) names to each bit of code along those execution paths.<br/>
+"**Symbol Resolution**" is the mechanism for giving human readable (!) names to each bit of code along those execution paths. 
 This is how you can attribute system resource usage, as well as time lapses, to specific code.  (_Time is also a resource!_)
 
 The symbol resolution mechanisms differ, depending on the type of code that executes.
@@ -92,3 +92,7 @@ Or from a CMD prompt:<br/>
 <!--
 TODO: Minification?
 -->
+<br/>
+
+### See Also ###
+* [Advanced Symbol Resolution Topics](Advanced-Symbols)
