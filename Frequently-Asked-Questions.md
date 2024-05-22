@@ -8,7 +8,7 @@
 * PowerShell v2+ (_pre-installed on Windows_)
 * A Windows account with Administrator privilege level
 
-**A2:** To review / analyze a trace requires:
+**A2:** To view / analyze a trace requires:
 * Any version of Windows 11+, 10, 8.1
 * The Windows Performance Analyzer [[(WPA)|https://apps.microsoft.com/detail/9n0w1b2bxgnz]]
 * PowerShell v2+ (_pre-installed on Windows_)
@@ -25,6 +25,9 @@ In fact, it works well with any application type:
 * Run: `<path>\TraceCPU.bat Status`
 * OR Run: `PowerShell -EP unrestricted <path>\TraceCPU.ps1 Status`
 * OR Use (_as allowed by your IT Administrator_): [PowerShell's Set-ExecutionPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy)
+* OR: Run the MSO-Scripts commands with the -verbose option (eg. `TraceCPU Start -verbose`) on a non-locked-down device.<br/>
+Note the underlying commands and run them directly in the locked-down environment.<br/>
+Copy the resulting .ETL trace file back to the first device and run: `TraceCPU View -Path "<path>\<trace>.etl"`
 
 ### Q: How do I get started? ###
 * Download and unzip [the script-set from this project](../archive/refs/heads/main.zip).<br/>
