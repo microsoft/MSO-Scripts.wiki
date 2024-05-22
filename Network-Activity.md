@@ -1,11 +1,12 @@
 #### Q: Which apps are talking to the internet? ####
 #### Q: Which servers/URLs are they using, and how much data is being transferred? ####
-#### Q: Which code is responsible!? ####
+#### Q: What code is responsible!? ####
 #### A: _MSO-Scripts is uniquely able to answer these questions and more!_ ####
 
 ### <u>Short Story</u> ###
 
-* MSO-Scripts gathers and correlates key network events from essential network providers: TCP/IP, WinSock, WinINet, WinHTTP, LDAP, URLMon, Chromium, DNS
+* MSO-Scripts gathers and correlates key network events from essential network providers:<br/>
+TCP/IP, WinSock, WinINet, WinHTTP, LDAP, URLMon, Chromium, DNS
 
 * It also stitches together symbolic call stacks across various threads to identify the native code which originated each network action.
 
