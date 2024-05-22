@@ -11,9 +11,21 @@
 
 * A WPA add-in organizes the data into a timeline and activity table.
 
+### <u>Quick Start</u> ###
+  * _MSO-Scripts_\\`BETA\TraceNetwork Start`<br/>
+  _Launch the app. Exercise the code._
+  * _MSO-Scripts_\\`BETA\TraceNetwork Stop`
+  * _MSO-Scripts_\\`BETA\TraceNetwork View`
+
+  For complete details:
+  * _MSO-Scripts_\\`BETA\TraceNetwork -?`
+
 ### <u>Long Story</u> ###
 
 ```mermaid
+---
+title: Simplified Network Layer Diagram
+---
 flowchart TD;
    WinSock-->TCP/IP
    WinHTTP-->WinSock
@@ -21,5 +33,4 @@ flowchart TD;
    LDAP-->WinSock
    Chromium-->WinSock
    TCP/IP-.->Network{{Network / Internet}}
-   click WinSock "https://www.github.com" "This is a GitHub link!"
 ```
