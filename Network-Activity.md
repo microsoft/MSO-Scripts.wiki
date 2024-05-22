@@ -63,6 +63,9 @@ MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https
 * **Middle Stacks:** an aggregation of call stacks (if any) between the First and Last Stack.
 * **Full Stacks:** the aggregation of all call stacks leading to the network request, First + Middle + Last.
 
+> [!NOTE]
+> In the current version of the NetBlame add-in for WPA, when there is _exactly one_ thread's call stack leading to a network request, it appears in _both columns_ First Stack and Last Stack.  This can be useful in some scenarios, confusing in others.
+
 See also: [Symbol Resolution](Symbol-Resolution)
 
 ### Chromium (Chrome, Edge, WebView2) ###
