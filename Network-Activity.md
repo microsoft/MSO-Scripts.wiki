@@ -54,21 +54,22 @@ MSO-Scripts gathers the essential ETW events from TCP/IP, WinSock, WinINet, WinH
 
 ![WPA Network View](https://github.com/microsoft/MSO-Scripts/assets/48113725/604106df-e774-43db-b947-de9e00531cfb)
 
+### Chromium (Chrome, Edge, WebView2) ###
+The Chromium network engine is able to emit ETW events related to its activity, URLs and the like.<br/>
+However, these events are not currently able to correlate well with the other ETW providers.<br/>
+Therefore they are exposed in a separate "Chromium Events" tab.
+
 ### Symbolic Call Stack Attribution ###
 Each event which creates a network request registers the flow of code which led to that event, i.e. a _call stack_ (stackwalk) on that execution thread. However, network events are usually scheduled on one execution thread to occur soon thereafter on another thread. There may be many threads involved in the scheduling chain.
 
-MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-pools), and stitches them together to reveal the chain of events, even as far back as _WinMain_ (app launch).  To view these execution stacks, enable any of these four columns in WPA's View Editor (ctrl+E):
+MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-pools), and stitches them together to reveal the chain of events, even as far back as _WinMain_ (app launch).  To view these execution stacks, enable any of these four columns in the "NetBlame URL Table" tab via WPA's View Editor (ctrl+E):
 * **First Stack:** the earliest available call stack which initiated the network request, nearest to _WinMain_.
 * **Last Stack:** the call stack of the actual network request (often dispatched in a pool thread).
 * **Middle Stacks:** an aggregation of call stacks (if any) between the First and Last Stack.
 * **Full Stacks:** the aggregation of all call stacks leading to the network request, First + Middle + Last.
 
 > [!NOTE]
-> In the current version of the NetBlame add-in for WPA, when there is _exactly one_ thread's call stack leading to a network request, it appears in _both columns_ First Stack and Last Stack.  This can be useful in some scenarios, confusing in others.
+> In the current version of the NetBlame add-in for WPA, when there is _exactly one_ thread's call stack leading to a network request, it appears in _both columns_: First Stack and Last Stack.  This can be useful in some scenarios, confusing in others.
 
 See also: [Symbol Resolution](Symbol-Resolution)
 
-### Chromium (Chrome, Edge, WebView2) ###
-The Chromium network engine is able to emit ETW events related to its activity, URLs and the like.<br/>
-However, these events are not currently able to correlate well with the other ETW providers.<br/>
-Therefore they are exposed in a separate "Chromium Events" tab.
