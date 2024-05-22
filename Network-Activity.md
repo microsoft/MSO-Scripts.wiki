@@ -53,16 +53,17 @@ MSO-Scripts gathers the essential ETW events from TCP/IP, WinSock, WinINet, WinH
 * Process & Threads
 
 ### Symbolic Call Stack Attribution ###
-Each event which creates a network connection registers the flow of code which led to that event, i.e. a call stack (stackwalk) on that execution thread. However, network events are usually scheduled on one execution thread to occur soon thereafter on a different thread. There may be many threads involved in the scheduling chain.
+Each event which creates a network request registers the flow of code which led to that event, i.e. a _call stack_ (stackwalk) on that execution thread. However, network events are usually scheduled on one execution thread to occur soon thereafter on another thread. There may be many threads involved in the scheduling chain.
 
-MSO-Scripts captures the activity of the Windows and Office Thread Pools, and stitches them together to reveal the chain of events, even as far back as _WinMain_ (app launch).  To view these execution stacks, enable any of these four columns in WPA's View Editor (ctrl+E):
-* First Stack: the earliest available call stack which initiated the network request, nearest to _WinMain_.
-* Last Stack: the call stack of the actual network request (often dispatched in a pool thread).
-* Middle Stacks: an aggregation of call stacks (if any) between the First and Last Stack.
-* Full Stacks: the aggregation of all call stacks leading to the network request, First + Middle + Last.
+MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-pools), and stitches them together to reveal the chain of events, even as far back as _WinMain_ (app launch).  To view these execution stacks, enable any of these four columns in WPA's View Editor (ctrl+E):
+* **First Stack:** the earliest available call stack which initiated the network request, nearest to _WinMain_.
+* **Last Stack:** the call stack of the actual network request (often dispatched in a pool thread).
+* **Middle Stacks:** an aggregation of call stacks (if any) between the First and Last Stack.
+* **Full Stacks:** the aggregation of all call stacks leading to the network request, First + Middle + Last.
 
-See: [Symbol Resolution](Symbol-Resolution)
-
-
+See also: [Symbol Resolution](Symbol-Resolution)
 
 ### Chromium (Chrome, Edge, WebView2) ###
+The Chromium network engine is able to emit ETW events related to its activity, URLs and the like.<br/>
+However, these events are not currently able to correlate well with the other ETW providers.<br/>
+Therefore they are exposed in a separate "Chromium Events" tab.
