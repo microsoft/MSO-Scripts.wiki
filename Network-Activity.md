@@ -5,7 +5,7 @@
 
 ### <u>Short Story</u> ###
 
-* MSO-Scripts gathers and correlates key ETW events from essential network providers:<br/>
+* MSO-Scripts gathers and correlates key ETW events from common network providers:<br/>
 [TCP/IP](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc732974(v=ws.10)),
 [WinSock](https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-start-page-2),
 [WinHTTP](https://learn.microsoft.com/en-us/windows/win32/winhttp/about-winhttp),
@@ -29,7 +29,8 @@
   * _MSO-Scripts_\\`BETA\TraceNetwork -?`
 
 ### <u>Long Story</u> ###
-
+Windows and many of its applications, such as Microsoft Office, use WinHTTP, WinINet, and related services to communicate via network/internet.<br/>
+These and most every other Windows-based network service are built on top of WinSock, which communicates via the TCP/IP layer.
 ```mermaid
 ---
 title: Simplified Network Layer Diagram
@@ -42,3 +43,26 @@ flowchart TD;
    Chromium-->WinSock
    TCP/IP-.->Network{{Network / Internet}}
 ```
+MSO-Scripts gathers the essential ETW events from TCP/IP, WinSock, WinINet, WinHTTP and other providers to create a detailed, correlated timeline and table of network activity:
+* Server / DNS Name(s)
+* URL
+* IP Address & Port
+* Protocol & Method
+* Bytes sent/received
+* Start Time & Duration
+* Process & Threads
+
+### Symbolic Call Stack Attribution ###
+Each event which creates a network connection registers the flow of code which led to that event, i.e. a call stack (stackwalk) on that execution thread. However, network events are usually scheduled on one execution thread to occur soon thereafter on a different thread. There may be many threads involved in the scheduling chain.
+
+MSO-Scripts captures the activity of the Windows and Office Thread Pools, and stitches them together to reveal the chain of events, even as far back as _WinMain_ (app launch).  To view these execution stacks, enable any of these four columns in WPA's View Editor (ctrl+E):
+* First Stack: the earliest available call stack which initiated the network request, nearest to _WinMain_.
+* Last Stack: the call stack of the actual network request (often dispatched in a pool thread).
+* Middle Stacks: an aggregation of call stacks (if any) between the First and Last Stack.
+* Full Stacks: the aggregation of all call stacks leading to the network request, First + Middle + Last.
+
+See: [Symbol Resolution](Symbol-Resolution)
+
+
+
+### Chromium (Chrome, Edge, WebView2) ###
