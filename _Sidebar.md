@@ -1,6 +1,7 @@
 ## MSO-Scripts ##
 ### [Introduction](.) ###
 ### [Frequently Asked Questions](Frequently-Asked-Questions) ###
+### [Network Connections and Activity](Network-Activity) ###
 ### [Symbol Resolution](Symbol-Resolution)<br/>
 <!-- tighter spacing -->
  **• [Native Code](Symbol-Resolution#native)**<br/>
@@ -15,5 +16,4 @@
  **• [ETW Providers](Customize-Tracing#providers)**<br/>
  **• [Environment Variables](Customize-Tracing#envvar)**<br/>
  **• [Modify the Scripts](Customize-Tracing#modify)**<br/>
- **• [CPU Monitor Counters](Customize-Tracing#pmu)**<br/>
-### [Network Connections and Activity](Network-Activity) ###
+ **• [CPU Monitor Counters](Customize-Tracing#pmu)**
