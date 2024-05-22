@@ -16,4 +16,4 @@
  **• [Environment Variables](Customize-Tracing#envvar)**<br/>
  **• [Modify the Scripts](Customize-Tracing#modify)**<br/>
  **• [CPU Monitor Counters](Customize-Tracing#pmu)**<br/>
-### Network Connections and Activity ###
+### [Network Connections and Activity](Network-Activity) ###
