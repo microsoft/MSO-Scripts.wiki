@@ -23,7 +23,7 @@ In fact, it works well with any application type:
 ### Q: What if I can't run PowerShell scripts in my environment? ###
 **A:** PowerShell's [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) is a safety feature which helps prevent the execution of malicious scripts.
 * Run: `<path>\TraceCPU.bat Status`
-* OR Run: `PowerShell -EP unrestricted <path>\TraceCPU Status`
+* OR Run: `PowerShell -EP unrestricted <path>\TraceCPU.ps1 Status`
 * OR Use (_as allowed by your IT Administrator_): [PowerShell's Set-ExecutionPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy)
 
 ### Q: How do I get started? ###
