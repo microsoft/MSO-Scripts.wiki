@@ -22,28 +22,28 @@ A _handle_ is a reference to one of these objects.
 ### <u>Screenshots</u> ###
 #### Kernel Object Handles ####
 
---IMAGE--
-
+![Table of Kernel Handles](https://github.com/microsoft/MSO-Scripts/assets/48113725/e35205f1-a9d5-4fab-9c26-fe1fa8263c87)<br/>
 The Kernel Handles Chart/Table answers the question: What kernel objects were opened, and which may be leaked?
 
 > **<u>Legend</u>**<br/>
 > **Lifetime:** AIFI = "Allocated In, Freed Inside the trace",<br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;AIFO = "Allocated In, Freed Outside the trace" (any leaks would be here), etc.<br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;AIFO = "Allocated In, Freed Outside the trace" (any leaks would be included here), etc.<br/>
 > **Handle Type:** Process, Thread, File, (Registry) Key, Event, (Memory Mapped) Section, Timer, Semaphore, etc.<br/>
 > **Object Name:** File Path (type = File), Registry Path (type = Key), Object Name, etc.<br/>
 > **Create Stack:** The execution stack which created the Kernel Handle/Object.<br/>
 > **Count <sub>Sum</sub> :** The sum total number of Kernel Handle creations.<br/>
 > **Count <sub>Peak Outstanding</sub> :** The greatest number of Kernel Handles open at any one time (with the time stamp).
 
+<br/>
+
 #### GDI and User Object Handles ####
 
---IMAGE--
-
+![Table of GDI and User Handles](https://github.com/microsoft/MSO-Scripts/assets/48113725/fb3f9452-f479-4092-a7b2-08955f306729)<br/>
 The GDI & User Handles Chart/Table answers the question: Why are there so many GDI and User objects/handles created? And which may be leaked!?
 
 > **<u>Legend</u>**<br/>
 > **Lifetime:** AIFI = "Allocated In, Freed Inside the trace",<br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;AIFO = "Allocated In, Freed Outside the trace" (any leaks would be here), etc.<br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;AIFO = "Allocated In, Freed Outside the trace" (any leaks would be included here), etc.<br/>
 > **Handle Class:** GDI or USER<br/>
 > **Handle Type:** GDI: Font, Region, Palette, Pen, Brush, Bitmap, Device Context, ...; USER: Window, Menu, Icon, Cursor, ...<br/>
 > **Handle:** Numerical value of the handle when created.<br/>
@@ -54,6 +54,8 @@ The GDI & User Handles Chart/Table answers the question: Why are there so many G
 >[!NOTE]
 > In order to capture a trace of GDI & User Handles, Windows 10.0.18315 or later is required.<br/>
 > In order for WPA to present GDI & User Handles as shown above, WPA from 2020 or later is required. Otherwise a different, event-based view of GDI & User Handles will be shown.
+
+<br/>
 
 #### Counting Handles Using Windows Task Manager ####
 
@@ -66,11 +68,11 @@ The GDI & User Handles Chart/Table answers the question: Why are there so many G
 ![TaskMan-Rt-Click](https://github.com/microsoft/MSO-Scripts/assets/48113725/652c0f54-de9e-4ae9-a612-e5d1e42747ba)<br/>
 Task Manager: Right-Click a Column Header, Enable 3 Handles Columns
 
-Task Manager Columns: [Three Handle Categories](https://docs.microsoft.com/en-us/windows/win32/sysinfo/object-categories)
-
-* Handles: Kernel Object Handles - Process, Thread, Module, File, File Mapping, Event, Timer, ...
-* User objects: User Object Handles - Window, Menu, Icon, Cursor, ...
-* GDI objects: GDI Object Handles - Font, Region, Palette, Pen, Brush, Bitmap, Device Context, ...
-
+#### Task Manager Columns: [Three Handle Categories](https://docs.microsoft.com/en-us/windows/win32/sysinfo/object-categories) ####
 ![TaskMan-HandlesX3](https://github.com/microsoft/MSO-Scripts/assets/48113725/8067f80a-425d-4ff6-8ff8-80ea57d48be6)<br/>
 Task Manager: columns showing three types of handles
+
+> **<u>Legend</u>**<br/>
+> **Handles:** Kernel Object Handles - Process, Thread, Module, File, File Mapping, Event, Timer, ...<br/>
+> **User Objects:** User Object Handles - Window, Menu, Icon, Cursor, ...<br/>
+> **GDI Objects:** GDI Object Handles - Font, Region, Palette, Pen, Brush, Bitmap, Device Context, ...<br/>
