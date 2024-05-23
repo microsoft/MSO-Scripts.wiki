@@ -2,6 +2,7 @@
 ### [Introduction](.) ###
 ### [Frequently Asked Questions](Frequently-Asked-Questions) ###
 ### [Network Connections and Activity](Network-Activity) ###
+### [File and Disk I/O](File-and-Disk-IO) ###
 ### [Symbol Resolution](Symbol-Resolution)<br/>
 <!-- tighter spacing -->
  **• [Native Code](Symbol-Resolution#native)**<br/>
