@@ -63,8 +63,7 @@ The GDI & User Handles Chart/Table answers the question: Why are there so many G
 4. Right-click a column header and choose Select Columns.
 5. Enable: Handles, User objects, GDI objects / **OK**
 
---IMAGE--
-
+![TaskMan-Rt-Click](https://github.com/microsoft/MSO-Scripts/assets/48113725/652c0f54-de9e-4ae9-a612-e5d1e42747ba)<br/>
 Task Manager: Right-Click a Column Header, Enable 3 Handles Columns
 
 Task Manager Columns: [Three Handle Categories](https://docs.microsoft.com/en-us/windows/win32/sysinfo/object-categories)
@@ -73,8 +72,5 @@ Task Manager Columns: [Three Handle Categories](https://docs.microsoft.com/en-us
 * User objects: User Object Handles - Window, Menu, Icon, Cursor, ...
 * GDI objects: GDI Object Handles - Font, Region, Palette, Pen, Brush, Bitmap, Device Context, ...
 
---IMAGE--
-
+![TaskMan-HandlesX3](https://github.com/microsoft/MSO-Scripts/assets/48113725/8067f80a-425d-4ff6-8ff8-80ea57d48be6)<br/>
 Task Manager: columns showing three types of handles
-
-
