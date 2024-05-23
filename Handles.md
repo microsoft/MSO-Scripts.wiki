@@ -27,7 +27,8 @@ A _handle_ is a reference to one of these objects.
 The Kernel Handles Chart/Table answers the question: What kernel objects were opened, and which may be leaked?
 
 > **<u>Legend</u>**<br/>
-> **Lifetime:** AIFI = "Allocated In, Freed Inside the trace", AIFO = "Allocated In, Freed Outside the trace" (any leaks would be here), etc.<br/>
+> **Lifetime:** AIFI = "Allocated In, Freed Inside the trace",<br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;AIFO = "Allocated In, Freed Outside the trace" (any leaks would be here), etc.<br/>
 > **Handle Type:** Process, Thread, File, (Registry) Key, Event, (Memory Mapped) Section, Timer, Semaphore, etc.<br/>
 > **Object Name:** File Path (type = File), Registry Path (type = Key), Object Name, etc.<br/>
 > **Create Stack:** The execution stack which created the Kernel Handle/Object.<br/>
@@ -41,7 +42,8 @@ The Kernel Handles Chart/Table answers the question: What kernel objects were op
 The GDI & User Handles Chart/Table answers the question: Why are there so many GDI and User objects/handles created? And which may be leaked!?
 
 > **<u>Legend</u>**<br/>
-> **Lifetime:** AIFI = "Allocated In, Freed Inside the trace", AIFO = "Allocated In, Freed Outside the trace" (any leaks would be here), etc.<br/>
+> **Lifetime:** AIFI = "Allocated In, Freed Inside the trace",<br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;AIFO = "Allocated In, Freed Outside the trace" (any leaks would be here), etc.<br/>
 > **Handle Class:** GDI or USER<br/>
 > **Handle Type:** GDI: Font, Region, Palette, Pen, Brush, Bitmap, Device Context, ...; USER: Window, Menu, Icon, Cursor, ...<br/>
 > **Handle:** Numerical value of the handle when created.<br/>
