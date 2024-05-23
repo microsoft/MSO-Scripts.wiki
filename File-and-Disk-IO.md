@@ -63,7 +63,7 @@ A minifilter driver is a file system filter that intercepts and processes file s
 
 Since minifilters run code on most file I/O, their performance can significantly affect applications and the end-user experience. An ambitious (or poorly implemented) minifilter can slow the computer.
 
-Minifilter activity can also substantially increase the size of the trace. To disable its capture: `TraceFileDiskIO Start -Lean` 
+Tracing minifilter activity can add overhead and substantially increase the size of the trace file. To disable its capture: `TraceFileDiskIO Start -Lean` 
 
 **<u>LEARN MORE: Minifilters</u>**
 * [About File System Filter Drivers](https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/about-file-system-filter-drivers)
