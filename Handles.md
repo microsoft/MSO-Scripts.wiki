@@ -32,8 +32,8 @@ The Kernel Handles Chart/Table answers the question: What kernel objects were op
 > **Handle Type:** Process, Thread, File, (Registry) Key, Event, (Memory Mapped) Section, Timer, Semaphore, etc.<br/>
 > **Object Name:** File Path (type = File), Registry Path (type = Key), Object Name, etc.<br/>
 > **Create Stack:** The execution stack which created the Kernel Handle/Object.<br/>
-> **Count - Sum:** The sum total number of Kernel Handle creations.<br/>
-> **Count - Peak Outstanding:** The greatest number of Kernel Handles open at any one time (with the time stamp).
+> **Count <sub>Sum</sub> :** The sum total number of Kernel Handle creations.<br/>
+> **Count <sub>Peak Outstanding</sub> :** The greatest number of Kernel Handles open at any one time (with the time stamp).
 
 #### GDI and User Object Handles ####
 
