@@ -1,5 +1,5 @@
-Tools such as [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager) and [Process Explorer](https://sysinternals.com/downloads/process-explorer) show the number of system handles in use by each process.<br/>
-But what types of handles are they? Might some of them be leaked? What code created them?
+Tools such as [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager) and [Process Explorer](https://sysinternals.com/downloads/process-explorer) can show the number of system handles in use by each process.<br/>
+But what types of handles are they? What code created them? Might some of them be leaked!?
 
 ### <u>Short Story</u> ###
 There are [three classes of objects](https://docs.microsoft.com/en-us/windows/desktop/SysInfo/object-categories) within core Windows:
@@ -70,9 +70,26 @@ Task Manager: Right-Click a Column Header, Enable 3 Handles Columns
 
 #### Task Manager Columns: [Three Handle Categories](https://docs.microsoft.com/en-us/windows/win32/sysinfo/object-categories) ####
 ![TaskMan-HandlesX3](https://github.com/microsoft/MSO-Scripts/assets/48113725/8067f80a-425d-4ff6-8ff8-80ea57d48be6)<br/>
-Task Manager: columns showing three types of handles
+Task Manager: columns showing three types of Windows handles/objects
 
 > **<u>Legend</u>**<br/>
 > **Handles:** Kernel Object Handles - Process, Thread, Module, File, File Mapping, Event, Timer, ...<br/>
 > **User Objects:** User Object Handles - Window, Menu, Icon, Cursor, ...<br/>
 > **GDI Objects:** GDI Object Handles - Font, Region, Palette, Pen, Brush, Bitmap, Device Context, ...<br/>
+
+<br/>
+
+#### Listing Kernel Handles/Objects Using Process Explorer ####
+* Download and launch [Process Explorer](https://sysinternals.com/downloads/Process-Explorer) (a Microsoft / SysInternals tool).
+* Ensure Administrator mode: File > Show Details for All Processes (_if available, else it's already Administrator._)
+* View > Show Unnamed Handles and Mappings = ON
+* View > Show Processes From All Users = ON (_optional_)
+* View > Select Columns > Process Performance tab > Handle Count = ON (_Kernel Object Handle Count_)
+* View > Select Columns > Process Memory > GDI Objects = ON, USER Objects = ON
+* View > Select Columns > Handle tab > _Enable All Column Options_ > OK
+* Select the process of interest.
+* Press Ctrl+H (_Handles Pane: Kernel Objects_)
+* Dbl-click a handle of interest for additional info.
+
+![Process Explorer Kernel Handles](https://github.com/microsoft/MSO-Scripts/assets/48113725/576b92ae-b8e4-4b5a-bc4d-90d7715c9f68)<br/>
+Process Explorer Kernel Handles
