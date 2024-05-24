@@ -1,5 +1,5 @@
-Tools such as [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager) and [Process Explorer](https://sysinternals.com/downloads/process-explorer) can show the number of system handles in use by each process.<br/>
-But what types of handles are they? What code created them? Might some of them be leaked!?
+Tools such as [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager) and [Process Explorer](https://sysinternals.com/downloads/process-explorer) can show the number of system handles/objects in use by each process.<br/>
+But what types of object handles are they? What code created them? Might some of them be leaked!?
 
 ### <u>Short Story</u> ###
 There are [three classes of objects](https://docs.microsoft.com/en-us/windows/desktop/SysInfo/object-categories) within core Windows:
@@ -85,7 +85,7 @@ Task Manager: columns showing three types of Windows handles/objects
 * View > Show Unnamed Handles and Mappings = ON
 * View > Show Processes From All Users = ON (_optional_)
 * View > Select Columns > Process Performance tab > Handle Count = ON (_Kernel Object Handle Count_)
-* View > Select Columns > Process Memory > GDI Objects = ON, USER Objects = ON
+* View > Select Columns > Process Memory tab > GDI Objects = ON, USER Objects = ON
 * View > Select Columns > Handle tab > _Enable All Column Options_ > OK
 * Select the process of interest.
 * Press Ctrl+H (_Handles Pane: Kernel Objects_)
