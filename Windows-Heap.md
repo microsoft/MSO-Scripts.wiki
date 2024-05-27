@@ -60,6 +60,8 @@ The most detailed view of Windows Heap activity is to trace and log every single
 
 <br/>
 
+<a name="HeapTracing" />
+
 **Screenshot: Heap Tracing**
 
 ![Heap Size Chart and Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/716ef641-0c1d-4420-ae92-38581cedc967)<br/>
@@ -75,6 +77,8 @@ The Heap Chart/Table answers the question: What code is allocating memory via Wi
 > **Size<sub> Peak Outstanding </sub>:** Total size of unfreed Windows Heap allocations at the highest point, with time stamp.
 
 <br/>
+
+<a name="Snapshots" />
 
 ### 2. Heap Snapshots ###
 Imagine the Windows Heap keeping a database of all outstanding (unfreed) allocations: address, size, allocation call stack, etc.<br/>
@@ -97,7 +101,7 @@ Some of those allocations (in the final snapshot) may be _leaks_, since they're 
 > [!Tip] 
 > Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you add the `-Lean` switch to the Start command.
 
-**How to Diff two Snapshots ("Instances") in WPA:**
+**How to Diff two Heap Snapshots ("Instances") in WPA:**
 * Select two rows from different "Instances."
 * Right-click a selected row and choose: Diff
 * Scroll down to find a Difference table of the two Heap Snapshots.
@@ -107,16 +111,33 @@ Some of those allocations (in the final snapshot) may be _leaks_, since they're 
 ![Heap Snapshot](https://github.com/microsoft/MSO-Scripts/assets/48113725/db261617-7874-4df2-b10a-ab35b064d56a)<br/>
 Diff (difference) of 2 Heap Snapshots in WPA: Which allocations were added and which were deleted?
 
+**See also:** [Record a Heap Snapshot](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/record-heap-snapshot)
+
 <br/>
 
-### 3. Heap Sampling (VirtualAlloc) ###
+<a name="VirtualAlloc" />
 
+### 3. Heap Sampling (VirtualAlloc) ###
+Imagine a low overhead way to "sample" the growth of the Windows Heap within a process:
+Every heap allocation has a chance of being sampled, proportional to the size of the allocation.
+
+As the Windows Heap grows, it requests blocks of Virtual Memory via VirtualAlloc which it can then subdivide for allocation.
+Thus tracing VirtualAlloc effectively samples the growth of the Windows Heap.
+
+<u>Capture VirtualAlloc activity of all running processes</u>:
+* _MSO-Scripts_\\`TraceHeap Start -Lean`<br/>
+    _Exercise the code._
+* _MSO-Scripts_\\`TraceHeap Stop`
+* _MSO-Scripts_\\`TraceHeap View -Lean`
+
+`[TODO]`: Screenshot, Commit Stack Tag
 
 > [!TIP]
 > `TEST THIS`<br/>
 > The Office Heap Allocator (a Windows Heap wrapper) has an optimization to ignore HeapFree when shutting down.<br/>
 > If this optimization will get in the way of your analysis, you can disable it with a registry value:<br/>
 > HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common ! DisableMsoHeapInfo=3 [REG_DWORD]<br\><br/>
-> OR run: `reg add HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common /v DisableMsoHeapInfo /t REG_DWORD /d 3 /f`
+> OR run:<br/>
+> `reg add HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common /v DisableMsoHeapInfo /t REG_DWORD /d 3 /f`
 
 > https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/exploring-process-heaps-using-windows-performance-analyzer
