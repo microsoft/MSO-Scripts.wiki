@@ -43,10 +43,11 @@ The most detailed view of Windows Heap activity is to trace and log every single
 * Separately track outstanding allocations vs. freed allocations.
 * Expose the code responsible for each allocation via stackwalk.
 
-This mode of tracing is quite expensive, so you must specify which process(es) to target.
+This mode of tracing is quite expensive, so you must specify which process(es) to target.<br/>
+_Do not use this mode to trace for more than a minute or two._
 
 <u>Trace the Windows Heap activity of a running process</u>:
-* _MSO-Scripts_\\`TraceHeap Start -ProcessId <PID>`<br/>
+* _MSO-Scripts_\\`TraceHeap Start -ProcessId <PID>` &nbsp; _Get the Process ID (PID) from Task Manager or Process Explorer._<br/>
   _Exercise the code._
 * _MSO-Scripts_\\`TraceHeap Stop`
 * _MSO-Scripts_\\`TraceHeap View` &nbsp; _Launches WPA._
@@ -64,7 +65,7 @@ Imagine also that you can snapshot that Heap database: You get a view of all out
 Some of those allocations (in the final snapshot) may be _leaks_, since they're not yet freed...
 
 <u>Capture Heap Snapshots of a running process</u>:
-* _MSO-Scripts_\\`TraceHeap Start -Snap -ProcessId <PID>`<br/>
+* _MSO-Scripts_\\`TraceHeap Start -Snap -ProcessId <PID>` &nbsp; _Get the Process ID (PID) from Task Manager or Process Explorer._<br/>
   _Exercise the code._
 * _MSO-Scripts_\\`TraceHeap Stop -Snap`
 * _MSO-Scripts_\\`TraceHeap View -Snap` &nbsp; _Launches WPA._
