@@ -1,8 +1,6 @@
 
 
 ### <u>Short Story</u> ###
-> https://learn.microsoft.com/en-us/windows/win32/memory/heap-functions
-> https://learn.microsoft.com/en-us/windows/win32/memory/allocating-virtual-memory
 > https://sysinternals.com/downloads/process-explorer
 > https://learn.microsoft.com/en-us/windows/win32/memory/page-state
 
@@ -27,6 +25,17 @@ List all options:
 * _MSO-Scripts_\\`TraceHeap -?`
 
 NOTE: `TraceHeapEx` works the same way as `TraceHeap`, but it also traces [Windows Handles](https://github.com/microsoft/MSO-Scripts/wiki/Handles).
+
+### The Long Story ###
+Most applications use the [Windows Heap Manager](https://learn.microsoft.com/en-us/windows/win32/memory/heap-functions) to allocate and manage memory.
+The Heap Manager acquires blocks of Virtual Memory via the base Windows allocator, [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/memory/allocating-virtual-memory), to subdivide and distribute.
+
+There are two different ETW providers for tracing the Windows Heap Manager: Heap Tracing and Heap Snapshots<br/>
+There is also an ETW provider for tracing the base allocator VirtualAlloc.
+
+> [!NOTE]
+> Because of the way Virtual Memory works, RAM usage is only indirectly related to the _memory_ allocated by HeapAlloc / VirtualAlloc.<br/>
+> RAM usage is measured and traced as _Working Set_ or _Reference Set_. &nbsp; See: `TraceMemory` `[LINK]`
 
 ### 1. Heap Tracing ###
 
