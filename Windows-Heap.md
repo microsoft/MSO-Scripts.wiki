@@ -24,7 +24,9 @@ List all options:
 
 NOTE: `TraceHeapEx` works the same way as `TraceHeap`, but it also traces [Windows Handles](https://github.com/microsoft/MSO-Scripts/wiki/Handles).
 
-### The Long Story ###
+<br/>
+
+### <u>The Long Story</u> ###
 Most applications use the [Windows Heap Manager](https://learn.microsoft.com/en-us/windows/win32/memory/heap-functions) to allocate and manage memory.
 The Heap Manager acquires blocks of Virtual Memory via the base Windows allocator, [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/memory/allocating-virtual-memory), to subdivide and distribute. Standard C / C++ allocators (new, malloc, etc.) use the Windows Heap.
 
@@ -53,14 +55,14 @@ The most detailed view of Windows Heap activity is to trace and log every single
 
 <u>Trace the Windows Heap activity of a process as it launches</u>:
 * _MSO-Scripts_\\`TraceHeap Start -EXE <Name>.exe`<br/>
-  _Exercise the code._
+  _Launch the app._
 * _MSO-Scripts_\\`TraceHeap Stop -WPA` &nbsp; _Also launches WPA._
 
 <br/>
 
 **Screenshot: Heap Tracing**
 
-![Heap-Size-Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/716ef641-0c1d-4420-ae92-38581cedc967)<br/>
+![Heap Size Chart and Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/716ef641-0c1d-4420-ae92-38581cedc967)<br/>
 The Heap Chart/Table answers the question: What code is allocating memory via Windows Heap!?
 
 > **<u>Legend</u>**<br/>
@@ -72,6 +74,7 @@ The Heap Chart/Table answers the question: What code is allocating memory via Wi
 > **Count<sub> Peak Outstanding </sub>:** Total count of unfreed Windows Heap allocations at the highest point, with time stamp.<br/>
 > **Size<sub> Peak Outstanding </sub>:** Total size of unfreed Windows Heap allocations at the highest point, with time stamp.
 
+<br/>
 
 ### 2. Heap Snapshots ###
 Imagine the Windows Heap keeping a database of all outstanding (unfreed) allocations: address, size, allocation call stack, etc.<br/>
@@ -88,19 +91,23 @@ Some of those allocations (in the final snapshot) may be _leaks_, since they're 
 
 <u>Capture Heap Snapshots of a process as it launches</u>:
 * _MSO-Scripts_\\`TraceHeap Start -Snap -EXE <Name>.exe`<br/>
-  _Exercise the code._
+  _Launch the app._
 * _MSO-Scripts_\\`TraceHeap Stop -Snap -WPA` &nbsp; _Also launches WPA._
 
 > [!Tip] 
 > Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you add the `-Lean` switch to the Start command.
 
-<u>Diff two Snapshots ("Instances") in WPA</u>:
+**How to Diff two Snapshots ("Instances") in WPA:**
 * Select two rows from different "Instances."
 * Right-click a selected row and choose: Diff
 * Scroll down to find a Difference table of the two Heap Snapshots.
 
-[IMAGE]<br/>
-Diff of 2 Heap Snapshots in WPA
+**Screenshot: Heap Snapshot Diff**
+
+![Heap Snapshot](https://github.com/microsoft/MSO-Scripts/assets/48113725/db261617-7874-4df2-b10a-ab35b064d56a)<br/>
+Diff (difference) of 2 Heap Snapshots in WPA: Which allocations were added and which were deleted?
+
+<br/>
 
 ### 3. Heap Sampling (VirtualAlloc) ###
 
