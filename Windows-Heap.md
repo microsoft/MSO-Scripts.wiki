@@ -28,23 +28,40 @@ NOTE: `TraceHeapEx` works the same way as `TraceHeap`, but it also traces [Windo
 
 ### The Long Story ###
 Most applications use the [Windows Heap Manager](https://learn.microsoft.com/en-us/windows/win32/memory/heap-functions) to allocate and manage memory.
-The Heap Manager acquires blocks of Virtual Memory via the base Windows allocator, [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/memory/allocating-virtual-memory), to subdivide and distribute.
+The Heap Manager acquires blocks of Virtual Memory via the base Windows allocator, [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/memory/allocating-virtual-memory), to subdivide and distribute. Standard C / C++ allocators (new, malloc, etc.) use the Windows Heap.
 
 There are two different ETW providers for tracing the Windows Heap Manager: Heap Tracing and Heap Snapshots<br/>
 There is also an ETW provider for tracing the base allocator VirtualAlloc.
 
 > [!NOTE]
-> Because of the way Virtual Memory works, RAM usage is only indirectly related to the _memory_ allocated by HeapAlloc / VirtualAlloc.<br/>
+> Because of the way Virtual Memory works, RAM usage is only indirectly related to the _memory_ allocated by HeapAlloc and VirtualAlloc.
 > RAM usage is measured and traced as _Working Set_ or _Reference Set_. &nbsp; See: `TraceMemory` `[LINK]`
 
 ### 1. Heap Tracing ###
+The most detailed view of Windows Heap activity is to trace and log every single allocation and free.
+* Chart the rise and fall of Heap memory usage.
+* Separately track outstanding allocations vs. freed allocations.
+* Expose the code responsible for each allocation via stackwalk.
+
+This mode of tracing is quite expensive, so you must specify which process(es) to target.
+
+<u>Trace the Windows Heap activity of a running process</u>:
+* _MSO-Scripts_\\`TraceHeap Start -ProcessId <PID>`<br/>
+  _Exercise the code._
+* _MSO-Scripts_\\`TraceHeap Stop`
+* _MSO-Scripts_\\`TraceHeap View` &nbsp; _Launches WPA._
+
+<u>Trace the Windows Heap activity of a process as it launches</u>:
+* _MSO-Scripts_\\`TraceHeap Start -EXE <Name>.exe`<br/>
+  _Exercise the code._
+* _MSO-Scripts_\\`TraceHeap Stop -WPA` &nbsp; _Also launches WPA._
 
 ### 2. Heap Snapshots ###
-Imagine the Windows Heap keeping a database of all outstanding (unfreed) allocations: size, allocation call stack, etc.<br/>
+Imagine the Windows Heap keeping a database of all outstanding (unfreed) allocations: address, size, allocation call stack, etc.<br/>
 Each HeapAlloc goes into the database. Each HeapFree gets removed from the database.
 
-Imagine also that you can snapshot that Heap database: You get multiple views of all outstanding Heap allocations at specific points in time.<br/>
-Some of those allocations may be leaks, since they're not (yet) freed...
+Imagine also that you can snapshot that Heap database: You get a view of all outstanding Heap allocations at specific points in time.<br/>
+Some of those allocations (in the final snapshot) may be _leaks_, since they're not yet freed...
 
 <u>Capture Heap Snapshots of a running process</u>:
 * _MSO-Scripts_\\`TraceHeap Start -Snap -ProcessId <PID>`<br/>
