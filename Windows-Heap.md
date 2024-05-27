@@ -4,8 +4,6 @@
 > https://sysinternals.com/downloads/process-explorer
 > https://learn.microsoft.com/en-us/windows/win32/memory/page-state
 
-NOTE: Because of how Virtual Memory works, memory allocation via the Windows Heap or VirtualAlloc is only indirectly related to RAM usage, which can be traced independently. `LINK`
-
 ### <u>Quick Start</u> ###
 * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).
 * _MSO-Scripts_\\`TraceHeap Start <options>`<br/>
@@ -34,7 +32,7 @@ There are two different ETW providers for tracing the Windows Heap Manager: Heap
 There is also an ETW provider for tracing the base allocator VirtualAlloc.
 
 > [!NOTE]
-> Because of the way Virtual Memory works, RAM usage is only indirectly related to the _memory_ allocated by HeapAlloc and VirtualAlloc.
+> Because of the way Virtual Memory works, RAM usage is only indirectly related to the _memory_ allocated by HeapAlloc and VirtualAlloc.<br/>
 > RAM usage is measured and traced as _Working Set_ or _Reference Set_. &nbsp; See: `TraceMemory` `[LINK]`
 
 ### 1. Heap Tracing ###
@@ -43,8 +41,9 @@ The most detailed view of Windows Heap activity is to trace and log every single
 * Separately track outstanding allocations vs. freed allocations.
 * Expose the code responsible for each allocation via stackwalk.
 
-This mode of tracing is quite expensive, so you must specify which process(es) to target.<br/>
-_Do not use this mode to trace for more than a minute or two._
+> [!TIP]
+> This mode of tracing is quite expensive, so you must specify which process(es) to target.<br/>
+> _Do not use this mode to trace for more than a minute or two._
 
 <u>Trace the Windows Heap activity of a running process</u>:
 * _MSO-Scripts_\\`TraceHeap Start -ProcessId <PID>` &nbsp; _Get the Process ID (PID) from Task Manager or Process Explorer._<br/>
@@ -56,6 +55,23 @@ _Do not use this mode to trace for more than a minute or two._
 * _MSO-Scripts_\\`TraceHeap Start -EXE <Name>.exe`<br/>
   _Exercise the code._
 * _MSO-Scripts_\\`TraceHeap Stop -WPA` &nbsp; _Also launches WPA._
+
+<br/>
+
+**Screenshot: Heap Tracing**
+
+![Heap-Size-Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/716ef641-0c1d-4420-ae92-38581cedc967)<br/>
+The Heap Chart/Table answers the question: What code is allocating memory via Windows Heap!?
+
+> **<u>Legend</u>**<br/>
+> **Type:** AIFI = "Allocated In, Freed Inside the trace",<br/>
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;AIFO = "Allocated In, Freed Outside the trace" (any leaks would be included here), etc.<br/>
+> **Lifetime:** Time elapsed from HeapAlloc to HeapFree (or end of trace).<br/>
+> **Count<sub> Sum </sub>:** Total count of all Windows Heap allocations logged in that part of the trace.<br/>
+> **Size<sub> Sum </sub>:** Sum-total size of all Windows Heap allocations (the heap churn) in that part of the trace.<br/>
+> **Count<sub> Peak Outstanding </sub>:** Total count of unfreed Windows Heap allocations at the highest point, with time stamp.<br/>
+> **Size<sub> Peak Outstanding </sub>:** Total size of unfreed Windows Heap allocations at the highest point, with time stamp.
+
 
 ### 2. Heap Snapshots ###
 Imagine the Windows Heap keeping a database of all outstanding (unfreed) allocations: address, size, allocation call stack, etc.<br/>
