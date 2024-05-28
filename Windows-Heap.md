@@ -132,6 +132,18 @@ Thus tracing VirtualAlloc effectively samples the growth of the Windows Heap.
 
 `[TODO]`: Screenshot, Commit Stack Tag
 
+> **<u>Legend</u>**<br/>
+> **Type:** AIFI = "Allocated In, Freed Inside the trace",<br/>
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;AIFO = "Allocated In, Freed Outside the trace" (any leaks would be included here), etc.<br/>
+> **Commit Stack Tag:** With `View -Lean`: it's the allocation type (Windows Heap, VirtualAlloc, GDI, ...), else it's the thread type.<br/>
+> **Commit Stack:** Execution stack which used VirtualAlloc to allocated [committed virtual memory](http://blogs.microsoft.co.il/sasha/2016/01/05/windows-process-memory-usage-demystified/).<br/>
+> **Count<sub> Sum </sub>:** Total count of all virtual memory allocations logged in that part of the trace.<br/>
+> **Size<sub> Sum </sub>:** Sum-total size of all virtual memory allocations (the memory churn) in that part of the trace.<br/>
+> **Count<sub> Peak Outstanding </sub>:** Total count of unfreed virtual memory allocations at the highest point, with time stamp.<br/>
+> **Size<sub> Peak Outstanding </sub>:** Total size of unfreed virtual memory allocations at the highest point, with time stamp.<br/>
+> **Impacting Size<sub> Sum </sub>:** "Impact" implies RAM usage. This is the amount of RAM paged-in and persisted as the virtual memory was accessed (read/written).<br/>
+`REVIEW`: Is this true? Or is it simply the amount outstanding at the end of the trace!?
+
 > [!TIP]
 > `TEST THIS`<br/>
 > The Office Heap Allocator (a Windows Heap wrapper) has an optimization to ignore HeapFree when shutting down.<br/>
