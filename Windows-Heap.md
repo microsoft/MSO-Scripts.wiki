@@ -35,7 +35,7 @@ There are two different ETW providers for tracing the Windows Heap Manager: Heap
 There is also an ETW provider for tracing the base allocator VirtualAlloc.
 
 > [!NOTE]
-> Because of the way Virtual Memory works, RAM usage is only indirectly related to the _memory_ allocated by HeapAlloc and VirtualAlloc.<br/>
+> Because of the way Virtual Memory works, RAM usage is only indirectly related to the _memory_ allocated by HeapAlloc and VirtualAlloc.
 > RAM usage is measured and traced as _Working Set_ or _Reference Set_. &nbsp; See: `TraceMemory` `[LINK]`
 
 ### 1. Heap Tracing ###
@@ -85,7 +85,7 @@ The Heap Chart/Table answers the question: What code is allocating memory via Wi
 Imagine the Windows Heap keeping a database of all outstanding (unfreed) allocations: address, size, allocation call stack, etc.<br/>
 Each HeapAlloc goes into the database. Each HeapFree gets removed from the database.
 
-Imagine also that you can snapshot that Heap database: You get a view of all outstanding Heap allocations at specific points in time.<br/>
+Imagine also that you can snapshot that Heap database: You get a view of all outstanding Heap allocations at specific points in time.
 Some of those allocations (in the final snapshot) may be _leaks_, since they're not yet freed...
 
 <u>Capture Heap Snapshots of a running process</u>:
@@ -100,7 +100,7 @@ Some of those allocations (in the final snapshot) may be _leaks_, since they're 
 * _MSO-Scripts_\\`TraceHeap Stop -Snap -WPA` &nbsp; _Also launches WPA._
 
 > [!Tip] 
-> Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you trace with: `Start -Snap -Lean`
+> Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you trace with:<br/>`Start -Snap -Lean`
 
 **How to Diff two Heap Snapshots ("Instances") in WPA:**
 * Select two rows from different "Instances."
