@@ -82,7 +82,8 @@ The Heap Chart/Table answers the question: What code is allocating memory via Wi
 <a name="Snapshots" />
 
 ### 2. Heap Snapshots ###
-Imagine the Windows Heap keeping a database of all outstanding (unfreed) allocations: address, size, allocation call stack, etc.<br/>
+Imagine the Windows Heap keeping a database of all outstanding (unfreed) allocations:<br/>
+address, size, allocation call stack, etc.<br/>
 Each HeapAlloc goes into the database. Each HeapFree gets removed from the database.
 
 Imagine also that you can snapshot that Heap database: You get a view of all outstanding Heap allocations at specific points in time.
@@ -131,7 +132,8 @@ Thus tracing VirtualAlloc effectively samples the growth of the Windows Heap.
 * _MSO-Scripts_\\`TraceHeap Stop`
 * _MSO-Scripts_\\`TraceHeap View -Lean`
 
-`[TODO]`: Screenshot, Commit Stack Tag
+![VirtualAlloc Chart/Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/07e79aba-9ab6-4352-a507-832b8d9aceab)<br/>
+The VirtualAlloc Chart/Table answers the question: What code is allocating memory via VirtualAlloc using the Windows Heap, etc.? 
 
 > **<u>Legend</u>**<br/>
 > **Type:** AIFI = "Allocated In, Freed Inside the trace",<br/>
