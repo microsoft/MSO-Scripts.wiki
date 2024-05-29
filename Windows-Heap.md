@@ -10,19 +10,20 @@
   <u>options</u>:<br/>
   ◦ Trace a currently running process: `-ProcessId <PID>`<br/>
   ◦ Trace a process at launch: `-EXE <Name>.exe`<br/>
-  ◦ Trace multiple processes:  `-EXE <Name1>.exe,<Name2>.exe,...`<br/>
+  ◦ Trace multiple processes at launch: `-EXE <Name1>.exe,<Name2>.exe,...`<br/>
   ◦ Trace VirtualAlloc of all processes: `-Lean`
 
     _Exercise the code._
 * _MSO-Scripts_\\`TraceHeap Stop`
 * _MSO-Scripts_\\`TraceHeap View`
 
-    _To trace via Heap Snapshots **`LINK`**, add the `-Snap` switch to each of the commands above._
+    _To trace and analyze via [Heap Snapshots](#Snapshots), add the `-Snap` switch to each of the commands above._
 
 List all options:
 * _MSO-Scripts_\\`TraceHeap -?`
 
-NOTE: `TraceHeapEx` works the same way as `TraceHeap`, but it also traces [Windows Handles](https://github.com/microsoft/MSO-Scripts/wiki/Handles).
+> [!NOTE]
+> `TraceHeapEx` works the same way as `TraceHeap`, but it also traces [Windows Handles](https://github.com/microsoft/MSO-Scripts/wiki/Handles).
 
 <br/>
 
@@ -43,7 +44,7 @@ The most detailed view of Windows Heap activity is to trace and log every single
 * Separately track outstanding allocations vs. freed allocations.
 * Expose the code responsible for each allocation via stackwalk.
 
-> [!TIP]
+> [!IMPORTANT]
 > This mode of tracing is quite expensive, so you must specify which process(es) to target.<br/>
 > _Do not use this mode to trace for more than a minute or two._
 
@@ -99,7 +100,7 @@ Some of those allocations (in the final snapshot) may be _leaks_, since they're 
 * _MSO-Scripts_\\`TraceHeap Stop -Snap -WPA` &nbsp; _Also launches WPA._
 
 > [!Tip] 
-> Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you add the `-Lean` switch to the Start command.
+> Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you trace with: `Start -Snap -Lean`
 
 **How to Diff two Heap Snapshots ("Instances") in WPA:**
 * Select two rows from different "Instances."
