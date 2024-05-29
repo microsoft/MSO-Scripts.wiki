@@ -150,8 +150,7 @@ else it's the thread type.<br/>
 > **Size<sub> Sum </sub>:** Sum-total size of all virtual memory allocations (the memory churn) in that part of the trace.<br/>
 > **Count<sub> Peak Outstanding </sub>:** Total count of unfreed virtual memory allocations at the highest point, with time stamp.<br/>
 > **Size<sub> Peak Outstanding </sub>:** Total size of unfreed virtual memory allocations at the highest point, with time stamp.<br/>
-> **Impacting Size<sub> Sum </sub>:** "Impact" implies RAM usage. This is the amount of RAM paged-in and persisted as the virtual memory was accessed (read/written).<br/>
-`REVIEW`: Is this true? Or is it simply the amount outstanding at the end of the trace!?
+> **Impacting Size<sub> Sum </sub>:** Difference between the (outstanding) allocation size at end minus at the start of the trace (or of the current zoom window).<br/>
 
 > [!NOTE]
 > All virtual address space of a process is in [one of three states](https://learn.microsoft.com/en-us/windows/win32/memory/page-state): Committed, Reserved, Free<br/>
@@ -160,11 +159,12 @@ else it's the thread type.<br/>
 **See Also:** [Track Process Memory Allocations](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-2)
 
 <br/>
-
+<!-- This registry value does not appear to be queried in the Release version of Excel, Word, etc.
 > [!TIP]
 > `TEST THIS`<br/>
 > The Office Heap Allocator (a Windows Heap wrapper) has an optimization to ignore HeapFree when shutting down.<br/>
 > If this optimization will get in the way of your analysis, you can disable it with a registry value:<br/>
-> HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common ! DisableMsoHeapInfo=3 [REG_DWORD]<br\><br/>
+> HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common ! DisableMsoHeapInfo=3 [REG_DWORD]<br\>
 > OR run:<br/>
 > `reg add HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common /v DisableMsoHeapInfo /t REG_DWORD /d 3 /f`
+-->
