@@ -2,7 +2,6 @@
 
 ### <u>Short Story</u> ###
 > https://sysinternals.com/downloads/process-explorer
-> https://learn.microsoft.com/en-us/windows/win32/memory/page-state
 
 ### <u>Quick Start</u> ###
 * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).
@@ -35,8 +34,8 @@ There are two different ETW providers for tracing the Windows Heap Manager: Heap
 There is also an ETW provider for tracing the base allocator VirtualAlloc.
 
 > [!NOTE]
-> Because of the way Virtual Memory works, RAM usage is only indirectly related to the _memory_ allocated by HeapAlloc and VirtualAlloc.
-> RAM usage is measured and traced as _Working Set_ or _Reference Set_. &nbsp; See: `TraceMemory` `[LINK]`
+> Because of the way [Virtual Memory](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage) works, RAM usage is only indirectly related to the _memory_ allocated by HeapAlloc and VirtualAlloc.
+> RAM usage is measured and traced as [_Working Set_](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or [_Reference Set_](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set). &nbsp; See: `TraceMemory` `[LINK]`
 
 ### 1. Heap Tracing ###
 The most detailed view of Windows Heap activity is to trace and log every single allocation and free.
@@ -77,6 +76,8 @@ The Heap Chart/Table answers the question: What code is allocating memory via Wi
 > **Count<sub> Peak Outstanding </sub>:** Total count of unfreed Windows Heap allocations at the highest point, with time stamp.<br/>
 > **Size<sub> Peak Outstanding </sub>:** Total size of unfreed Windows Heap allocations at the highest point, with time stamp.
 
+**See also:** [Exploring Process Heaps using WPA](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/exploring-process-heaps-using-windows-performance-analyzer)
+
 <br/>
 
 <a name="Snapshots" />
@@ -101,7 +102,8 @@ Some of those allocations (in the final snapshot) may be _leaks_, since they're 
 * _MSO-Scripts_\\`TraceHeap Stop -Snap -WPA` &nbsp; _Also launches WPA._
 
 > [!Tip] 
-> Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you trace with:<br/>`Start -Snap -Lean`
+> Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you trace with:<br/>
+`Start -Snap -Lean ...`
 
 **How to Diff two Heap Snapshots ("Instances") in WPA:**
 * Select two rows from different "Instances."
@@ -123,7 +125,8 @@ Diff (difference) of 2 Heap Snapshots in WPA: Which allocations were added and w
 Imagine a low overhead way to "sample" the growth of the Windows Heap within a process:
 Every heap allocation has a chance of being sampled, proportional to the size of the allocation.
 
-As the Windows Heap grows, it requests blocks of Virtual Memory via VirtualAlloc which it can then subdivide for allocation.
+As the Windows Heap grows, it requests blocks of Virtual Memory via [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/memory/allocating-virtual-memory) which it can then subdivide for allocation.
+(When the requested size of a Heap allocation is greater than 64 KB, it goes directly to VirtualAlloc.)
 Thus tracing VirtualAlloc effectively samples the growth of the Windows Heap.
 
 <u>Capture VirtualAlloc activity of all running processes</u>:
@@ -132,21 +135,29 @@ Thus tracing VirtualAlloc effectively samples the growth of the Windows Heap.
 * _MSO-Scripts_\\`TraceHeap Stop`
 * _MSO-Scripts_\\`TraceHeap View -Lean`
 
+**Screenshot: Tracing VirtualAlloc**
+
 ![VirtualAlloc Chart/Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/07e79aba-9ab6-4352-a507-832b8d9aceab)<br/>
-The VirtualAlloc Chart/Table: What code is allocating memory via VirtualAlloc using the Windows Heap, etc.? 
+The VirtualAlloc Chart/Table: What code is allocating memory via VirtualAlloc by way of the Windows Heap, etc.? 
 
 > **<u>Legend</u>**<br/>
 > **Type:** AIFI = "Allocated In, Freed Inside the trace",<br/>
  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;AIFO = "Allocated In, Freed Outside the trace" (any leaks would be included here), etc.<br/>
-> **Commit Stack Tag:** With `View -Lean`: it's the allocation origin (Windows Heap, VirtualAlloc, GDI, ...),<br/>
+> **Commit Stack Tag:** With `View -Lean`: it's the allocation origin (Windows Heap, VirtualAlloc _directly_, GDI, ...),<br/>
 else it's the thread type.<br/>
-> **Commit Stack:** Execution stack which used VirtualAlloc to allocated [committed virtual memory](http://blogs.microsoft.co.il/sasha/2016/01/05/windows-process-memory-usage-demystified/).<br/>
+> **Commit Stack:** Execution stack which used VirtualAlloc to allocated [committed virtual memory](https://web.archive.org/web/20200117163439/http://blogs.microsoft.co.il/sasha/2016/01/05/windows-process-memory-usage-demystified/).<br/>
 > **Count<sub> Sum </sub>:** Total count of all virtual memory allocations logged in that part of the trace.<br/>
 > **Size<sub> Sum </sub>:** Sum-total size of all virtual memory allocations (the memory churn) in that part of the trace.<br/>
 > **Count<sub> Peak Outstanding </sub>:** Total count of unfreed virtual memory allocations at the highest point, with time stamp.<br/>
 > **Size<sub> Peak Outstanding </sub>:** Total size of unfreed virtual memory allocations at the highest point, with time stamp.<br/>
 > **Impacting Size<sub> Sum </sub>:** "Impact" implies RAM usage. This is the amount of RAM paged-in and persisted as the virtual memory was accessed (read/written).<br/>
 `REVIEW`: Is this true? Or is it simply the amount outstanding at the end of the trace!?
+
+> [!NOTE]
+> All virtual address space of a process is in [one of three states](https://learn.microsoft.com/en-us/windows/win32/memory/page-state): Committed, Reserved, Free<br/>
+> The term "Commit" in this WPA table refers to virtual address space which has been allocated as _committed_.
+
+**See Also:** [Track Process Memory Allocations](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-2)
 
 <br/>
 
@@ -157,5 +168,3 @@ else it's the thread type.<br/>
 > HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common ! DisableMsoHeapInfo=3 [REG_DWORD]<br\><br/>
 > OR run:<br/>
 > `reg add HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common /v DisableMsoHeapInfo /t REG_DWORD /d 3 /f`
-
-> https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/exploring-process-heaps-using-windows-performance-analyzer
