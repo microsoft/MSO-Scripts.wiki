@@ -1,7 +1,8 @@
+### <u>The Short Story</u> ###
+Effective memory use is essential for the performance and good behavior of any application.
+Yet _memory_ is an ambiguous term, as it has various meanings and classifications.
 
-
-### <u>Short Story</u> ###
-> https://sysinternals.com/downloads/process-explorer
+Several tools measure _memory_ usage in Windows and its applications, mainly: Task Manager, [Process Explorer](https://sysinternals.com/downloads/process-explorer), and [VMMap](https://sysinternals.com/downloads/vmmap)
 
 ### <u>Quick Start</u> ###
 * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).
@@ -28,14 +29,17 @@ List all options:
 
 ### <u>The Long Story</u> ###
 Most applications use the [Windows Heap Manager](https://learn.microsoft.com/en-us/windows/win32/memory/heap-functions) to allocate and manage memory.
-The Heap Manager acquires blocks of Virtual Memory via the base Windows allocator, [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/memory/allocating-virtual-memory), to subdivide and distribute. Standard C / C++ allocators (new, malloc, etc.) use the Windows Heap.
+The Heap Manager acquires blocks of Virtual Memory via the base Windows allocator, [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/memory/allocating-virtual-memory), to subdivide and distribute to the app/process.
+
+Standard C / C++ allocators (new, malloc, etc.) use the Windows Heap. In fact, ALL memory allocations within Windows applications will go through either the Windows Heap or ultimately through VirtualAlloc.
 
 There are two different ETW providers for tracing the Windows Heap Manager: Heap Tracing and Heap Snapshots<br/>
 There is also an ETW provider for tracing the base allocator VirtualAlloc.
 
 > [!NOTE]
 > Because of the way [Virtual Memory](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage) works, RAM usage is only indirectly related to the _memory_ allocated by HeapAlloc and VirtualAlloc.
-> RAM usage is measured and traced as [_Working Set_](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or [_Reference Set_](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set). &nbsp; See: `TraceMemory` `[LINK]`
+> RAM usage is measured and traced as [_Working Set_](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or [_Reference Set_](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set).<br/>
+> See: `TraceMemory` `[LINK]`
 
 ### 1. Heap Tracing ###
 The most detailed view of Windows Heap activity is to trace and log every single allocation and free.
@@ -90,6 +94,8 @@ Each HeapAlloc goes into the database. Each HeapFree gets removed from the datab
 Imagine also that you can snapshot that Heap database: You get a view of all outstanding Heap allocations at specific points in time.
 Some of those allocations (in the final snapshot) may be _leaks_, since they're not yet freed...
 
+And finally, imagine that you can take a _Diff_ (difference) of two Heap snapshots, revealing which allocations were added or removed during the interval.
+
 <u>Capture Heap Snapshots of a running process</u>:
 * _MSO-Scripts_\\`TraceHeap Start -Snap -ProcessId <PID>` &nbsp; _Get the Process ID (PID) from Task Manager or Process Explorer._<br/>
   _Exercise the code._
@@ -105,7 +111,7 @@ Some of those allocations (in the final snapshot) may be _leaks_, since they're 
 > Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you trace with:<br/>
 `Start -Snap -Lean ...`
 
-**How to Diff two Heap Snapshots ("Instances") in WPA:**
+**How to _Diff_ two Heap Snapshots ("Instances") in WPA:**
 * Select two rows from different "Instances."
 * Right-click a selected row and choose: Diff
 * Scroll down to find a Difference table of the two Heap Snapshots.
@@ -154,7 +160,7 @@ else it's the thread type.<br/>
 
 > [!NOTE]
 > All virtual address space of a process is in [one of three states](https://learn.microsoft.com/en-us/windows/win32/memory/page-state): Committed, Reserved, Free<br/>
-> The term "Commit" in this WPA table refers to virtual address space which has been allocated as _committed_.
+> The term "Commit" in this WPA table is shorthand for ["Commit Charge"](https://en.wikipedia.org/wiki/Commit_charge), which is the virtual address space which has been allocated as _Committed_ and is _charged to_ (or _backed by_) the system pagefile. This generally refers to dynamic allocations via VirtualAlloc (including the Windows Heap), not to the virtual address space occupied by file-backed objects such as modules or memory-mapped files.
 
 **See Also:** [Track Process Memory Allocations](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-2)
 
