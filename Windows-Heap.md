@@ -110,7 +110,7 @@ And finally, imagine that you can take a _Diff_ (difference) of two Heap snapsho
 
 > [!Tip] 
 > Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you trace with:<br/>
-`Start -Snap -Lean ...`
+`TraceHeap Start -Snap -Lean ...`
 
 **How to _Diff_ two Heap Snapshots ("Instances") in WPA:**
 * Select two rows from different "Instances."
