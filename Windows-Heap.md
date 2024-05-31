@@ -1,8 +1,9 @@
 ### <u>The Short Story</u> ###
-Effective memory use is essential for the performance and good behavior of any application.
-Yet _memory_ is an ambiguous term, as it has various meanings and classifications.
+Several tools measure amount of _memory_ currently in use within Windows and its applications, mainly: Task Manager, [Process Explorer](https://sysinternals.com/downloads/process-explorer), and [VMMap](https://sysinternals.com/downloads/vmmap)
 
-Several tools measure _memory_ usage in Windows and its applications, mainly: Task Manager, [Process Explorer](https://sysinternals.com/downloads/process-explorer), and [VMMap](https://sysinternals.com/downloads/vmmap)
+Exposing the _source_ of that memory usage requires runtime tracing via ETW (Event Tracing for Windows).
+
+Here we provide three different ways to trace Virtual Memory allocations via the [Windows Heap Manager](https://techcommunity.microsoft.com/t5/ask-the-performance-team/what-a-heap-of-part-one/ba-p/372424) as well as the Windows base memory allocator, [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/memory/allocating-virtual-memory).
 
 ### <u>Quick Start</u> ###
 * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).
@@ -36,9 +37,9 @@ Standard C / C++ allocators (new, malloc, etc.) use the Windows Heap. In fact, A
 There are two different ETW providers for tracing the Windows Heap Manager: Heap Tracing and Heap Snapshots<br/>
 There is also an ETW provider for tracing the base allocator VirtualAlloc.
 
-> [!NOTE]
-> Because of the way [Virtual Memory](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage) works, RAM usage is only indirectly related to the _memory_ allocated by HeapAlloc and VirtualAlloc.
-> RAM usage is measured and traced as [_Working Set_](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or [_Reference Set_](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set).<br/>
+> [!IMPORTANT]
+> Because of the way [Virtual Memory](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage) works, RAM usage is only indirectly related to the _memory_ allocated through HeapAlloc and VirtualAlloc.
+> Actual RAM usage is measured and traced as [_Working Set_](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or [_Reference Set_](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set).<br/>
 > See: `TraceMemory` `[LINK]`
 
 ### 1. Heap Tracing ###
@@ -119,7 +120,7 @@ And finally, imagine that you can take a _Diff_ (difference) of two Heap snapsho
 **Screenshot: Heap Snapshot Diff**
 
 ![Heap Snapshot](https://github.com/microsoft/MSO-Scripts/assets/48113725/db261617-7874-4df2-b10a-ab35b064d56a)<br/>
-Diff (difference) of 2 Heap Snapshots in WPA: Which allocations were added and which were deleted?
+Diff (difference) of 2 Heap Snapshots in WPA: Which allocations were added and which were removed?
 
 **See also:** [Record a Heap Snapshot](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/record-heap-snapshot)
 
