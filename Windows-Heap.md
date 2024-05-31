@@ -95,7 +95,7 @@ Each HeapAlloc goes into the database. Each HeapFree gets removed from the datab
 Imagine also that you can snapshot that Heap database: You get a view of all outstanding Heap allocations at specific points in time.
 Some of those allocations (in the final snapshot) may be _leaks_, since they're not yet freed...
 
-And finally, imagine that you can take a _Diff_ (difference) of two Heap snapshots, revealing which allocations were added or removed during the interval.
+And finally, imagine that you can take a _Diff_ (difference) of two Heap snapshots, revealing which allocations were added or removed during the interval between them.
 
 <u>Capture Heap Snapshots of a running process</u>:
 * _MSO-Scripts_\\`TraceHeap Start -Snap -ProcessId <PID>` &nbsp; _Get the Process ID (PID) from Task Manager or Process Explorer._<br/>
