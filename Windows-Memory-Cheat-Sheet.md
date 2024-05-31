@@ -43,3 +43,27 @@ Windows virtualizes physical RAM to appear infinitely available by way of _deman
 * When "memory" is allocated for any purpose, it occupies virtual address space _but uses NO RAM._
 * PAGED IN: When that "memory" is first accessed (read or write), the system places pages of virtualized RAM there, populated with their data/code.
 * PAGED OUT: When physical RAM is needed elsewhere, the system ensures that its current data is stored on disk before repurposing it.
+* Modified data may eventually get _paged out_ to the system pagefile, usually: c:\pagefile.sys<br/>
+(Exception: modified data which is part of a writable [Memory Mapped File](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping) will _page out_ to that file.)
+
+See also: [Virtual Address Space and Physical Storage](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage)
+
+#### <u>Committed Address Space</u> ####
+A process's virtual address space is divided into regions, each in one of three states:
+* **Free:** Currently unallocated and inaccessible.
+* **Reserved:** Currently unused and inaccessible until specifically allocated.
+* **Committed:** Allocated and accessible. (RAM will be associated with this region only on demand, as accessed.)
+
+See also: [Page State](https://learn.microsoft.com/en-us/windows/win32/memory/page-state)
+
+#### <u>Commit-Charge</u> ####
+All _committed_ regions of virtual address space must have a corresponding "backing file" on disk to effect the virtualization.
+
+...
+
+The Commit-Charge is a subset of the committed address space.
+
+> [!NOTE]
+> The Commit-Charge is sometimes referred to (ambiguously) as _Committed_ or _The Commit_.
+
+See also: [Commit-Charge](https://en.wikipedia.org/wiki/Commit_charge)
