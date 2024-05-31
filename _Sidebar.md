@@ -5,8 +5,8 @@
 ### [File and Disk I/O](File-and-Disk-IO) ###
 ### [Windows Handles](Handles) ###
 ### [Memory: Windows Heap](Windows-Heap) ###
-### [Memory: Reference Set (RAM)] ###
-### [Windows Memory Cheat Sheet] ###
+### [Memory: Reference Set (RAM)](Reference-Set) ###
+### [Windows Memory Cheat Sheet](Windows-Memory-Cheat-Sheet) ###
 ### [Symbol Resolution](Symbol-Resolution)<br/>
 <!-- tighter spacing -->
  **• [Native Code](Symbol-Resolution#native)**<br/>
