@@ -1,4 +1,9 @@
 ### <u>The Short Story</u> ###
+When a Windows process allocates _memory_, that amount of Virtual Address Space is [_committed_](https://learn.microsoft.com/en-us/windows/win32/memory/page-state) (a bookkeeping event), but Virtualized RAM is not assigned until the memory is accessed (read/written).  For example, when a module is loaded, its code is not loaded into RAM and attached to the process (_paged-in_) until it is actually executed.
+
+Thus, Virtual Address Space is _allocated_, but Virtualized RAM is _demand-paged-in_ as it is accessed.
+
+Here we focus on tracing RAM usage as its corresponding code/data is paged-in on demand.
 
 ### <u>Quick Start</u> ###
   * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
@@ -18,31 +23,61 @@
 
 ### <u>The Long Story</u> ###
 #### Measuring RAM Usage ####
+The two most common ways to measure RAM usage in Windows are [Working Set and Reference Set](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set):
+
 **Working Set** is the RAM currently in use by each process, according to the Windows Memory Manager.<br/>
-This value can rise and fall depending on application behavior and system-wide demands for RAM (_memory pressure_).<br/>
-This value is measure by several tools: Task Manager, Process Explorer, VMMap, ETW/WPA Memory Samples
+This value can rise and fall depending on application behavior and system-wide demands for physical RAM (_memory pressure_).<br/>
+This value is measure by several tools: Task Manager, [Process Explorer](https://sysinternals.com/downloads/Process-Explorer), [VMMap](https://sysinternals.com/downloads/VMMap), [ETW/WPA Memory Samples]()
 
 **Reference Set** is an accounting of RAM usage by each process over a time interval.<br/>
 It is different from Working Set in several ways:
 * It is not affected by working set "trimming" (paging out, usually due to memory pressure).
 * It may attribute Windows OS memory usage to the process which initiated its use.
 * It is unique to the Windows Performance Analyzer (WPA) as it analyzes ETW memory traces.
+* Since it is based on memory paging events, it can be attributed to running code via stackwalk.
 
 > See also:
 > * [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set)<br/>
 > * [Reference Set](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set)<br/>
 
+<a name="Sharing" />
+
 #### Windows Memory Sharing ####
 When code modules or data files are loaded by multiple processes, the RAM containing the code/data may be shared across the processes.
 
 **Reference Set** (WPA only)<br/>
-<u>SystemView</u>: RAM shared across processes is attributed only to the first process to access it within the trace.<br/>
-<u>Process View</u>: Whether RAM is shared across processes is not considered. If the RAM is accessed/paged-in, it counts.<br/>
+<u>System View</u>: RAM shared across processes is attributed only to the first process to access it within the trace.<br/>
+<u>Process View</u>: Whether RAM is shared across processes is not considered. It counts toward whichever processes access/page-in the RAM.<br/>
+(Use WPA's [View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to choose which of these columns are enabled.)
 
 **Working Set (WS)**<br/>
 <u>Private WS</u>: RAM associated with Committed Virtual Memory which CANNOT be shared across processes, such as Heap, Stack, etc.<br/>
 <u>Shareable WS</u>: RAM associated with  Committed Virtual Memory which CAN be shared across processes, such as code, read-only data, [File-backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections), etc.<br/>
-<u>Shared WS</u>: The subset of Shareable WS which IS actually shared across at two or more processes.<br/>
+<u>Shared WS</u>: The subset of Shareable WS which IS actually shared across two or more processes.<br/>
 <u>Shared Commit</u> (ie. Shareable Commit-Charge): The subset of the Committed Virtual Memory which consists of [Pagefile-backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections). (This memory can be shared across processes. Any system-wide summation should avoid double-counting.)<br/>
-<u>Total Commit</u> (ie. Total Commit-Charge): The subset of the Committed Virtual Memory which is backed by the system pagefile, such as Heap, Stack, as well as Pagefile-backed Sections. Conceptually this is the same as Private WS + Shared Commit-Charge.<br/>
+<u>Total Commit</u> (ie. Total Commit-Charge): The subset of the Committed Virtual Memory which is backed by the [system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory), such as Heap, Stack, as well as Pagefile-backed Sections. (Conceptually this is the same as Private WS + Shared Commit-Charge.)<br/>
 
+See also: [Windows Memory Cheat Sheet](https://github.com/microsoft/MSO-Scripts/wiki/Windows-Memory-Cheat-Sheet)
+
+### Screenshots ###
+**RAM Usage - Allocated**<br/>
+![RAM Usage - Allocated](https://github.com/microsoft/MSO-Scripts/assets/48113725/cfa987f5-b977-4564-96fa-fb3052396b31)<br/>
+Memory which is dynamically allocated via HeapAlloc, VirtualAlloc, etc. shows up here.
+
+> <u>Legend</u><br/>
+> * Page Category:<br/>
+>   * Win32Heap: Virtual memory used by the [Windows Heap Manager](https://docs.microsoft.com/en-us/windows/win32/memory/heap-functions).<br/>
+>   * VirtualAlloc: Lowest level [Windows virtual memory allocator](https://docs.microsoft.com/en-us/windows/win32/memory/allocating-virtual-memory) (generic allocations not associated with other subsystems).<br/>
+>   * PagedPool: Windows Kernel memory (often associated with Registry operations).<br/>
+>   * NonPagedPool: Windows Kernel memory which cannot page out (often associated with drivers).<br/>
+>   * PFMappedSection: Memory [mapped against the system pagefile](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections) (with a shareable handle).<br/>
+>   * User/Kernel Stack: Committed virtual memory allocated by threads for their stacks.<br/>
+>   * CopyOnWrite/COW: [Writable memory which is initially shared across processes until modified](https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection#copy-on-write-protection), at which point separate copies are created in RAM.<br/>
+>   * PageTable: Windows bookkeeping to manage virtual memory.<br/>
+> * Impacting Size/Stack: "Impacting" implies RAM consumption.\*
+ `TODO: TRUE?`<br/>
+> * Allocation Stack: The execution stack where the virtual memory allocation occurred. (This column is off by default.)<br/>
+> * Size<sub> Sum </sub>: Sum total size of committed virtual memory allocations (virtual memory churn, not necessarily consuming RAM).\*<br/>
+> * Size<sub> Peak Outstanding </sub>: Maximum total size of unfreed, committed virtual memory allocations (not necessarily consuming RAM), with the time stamp of the peak.\*
+
+> \* See: [Windows Memory Sharing](#Sharing): System View and Process View
