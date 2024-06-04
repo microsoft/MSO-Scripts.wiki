@@ -48,11 +48,6 @@ The most detailed view of Windows Heap activity is to trace and log every single
 * Separately track outstanding allocations vs. freed allocations.
 * Expose the code responsible for each allocation via stackwalk.
 
-> [!CAUTION]
-> This mode of tracing is quite expensive, so you must specify which process(es) to target.<br/>
-> _Do not use this mode to trace for more than a minute or two._<br/>
-> _Or run with `Start -Loop ...` to capture only the last few minutes of activity._
-
 <u>Trace the Windows Heap activity of a running process</u>:
 * _MSO-Scripts_\\`TraceHeap Start -ProcessId <PID>` &nbsp; _Get the Process ID (PID) from Task Manager or Process Explorer._<br/>
   _Exercise the code._
@@ -63,6 +58,11 @@ The most detailed view of Windows Heap activity is to trace and log every single
 * _MSO-Scripts_\\`TraceHeap Start -EXE <Name>.exe`<br/>
   _Launch the app._
 * _MSO-Scripts_\\`TraceHeap Stop -WPA` &nbsp; _Also launches WPA._
+
+> [!CAUTION]
+> This mode of tracing is quite expensive, so you must specify which process(es) to target.<br/>
+> _Do not use this mode to trace for more than a minute or two._<br/>
+> _Or run with `Start -Loop ...` to capture only the last few minutes of activity._
 
 <br/>
 
