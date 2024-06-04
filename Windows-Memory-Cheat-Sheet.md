@@ -5,7 +5,7 @@ This is a definitive guide to understanding, measuring, and tracing Windows Memo
 
 Out-of-Memory:
 * The process's virtual address space is exhausted.
-* The system's virtual address space (its "commit charge") is exhausted.
+* The [system's virtual address space (the "System Commit Charge")](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory) is exhausted.
 
 Note that RAM usage is _seldom_ related to out-of-memory issues.
 But excessive RAM usage is commonly related to system and application slowdowns:
@@ -46,7 +46,7 @@ Windows virtualizes physical RAM to appear infinitely available by way of _deman
 * When "memory" is allocated for any purpose, it occupies virtual address space _but uses NO RAM._
 * PAGED IN: When that "memory" is first accessed (read or write), the system places pages of virtualized RAM there, populated with their data/code.
 * PAGED OUT: When physical RAM is needed elsewhere, the system ensures that its current data is stored on disk before repurposing it.
-* Modified data may eventually get _paged out_ to the system pagefile, usually: c:\pagefile.sys<br/>
+* Modified data may eventually get _paged out_ to the [system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory), usually: c:\pagefile.sys<br/>
 (Exception: modified data which is part of a writable [Memory Mapped File](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping) will _page out_ to that file.)
 
 See also: [Virtual Address Space and Physical Storage](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage)
