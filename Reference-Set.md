@@ -77,13 +77,11 @@ Memory which is dynamically allocated via HeapAlloc, VirtualAlloc, etc. shows up
 > * Impacting Size/Stack: "Impacting" implies RAM consumption.\*
  `TODO: TRUE?`<br/>
 > * Allocation Stack: The execution stack where the virtual memory allocation occurred. (This column is off by default.)<br/>
-> * Size<sub> Sum </sub>: Sum total size of committed virtual memory allocations (virtual memory churn, not necessarily consuming RAM).\*<br/>
-> * Size<sub> Peak Outstanding </sub>: Maximum total size of unfreed, committed virtual memory allocations (not necessarily consuming RAM), with the time stamp of the peak.\*
+> * Size<sub> Sum </sub>: Sum total size of committed virtual memory allocations (virtual memory churn, not necessarily consuming RAM).\* `TRUE?`<br/>
+> * Size<sub> Peak Outstanding </sub>: Maximum total size of unfreed, committed virtual memory allocations (not necessarily consuming RAM), with the time stamp of the peak.\* `TRUE?`
 
 > \* See: [Windows Memory Sharing](#Sharing): System View and Process View<br/>
-> However note that the views will differ only in shareable, file-backed memory, including: modules, data files, and PFMappedSections
-
-`TODO: Sharing Allocated / Private RAM?`
+> &nbsp; However note that the views will differ only in shareable memory sections, including PFMappedSections (above).
 
 > [!NOTE]
 > Wherever you see lots of "n/a" in the `Impacting Stack` column, and `Impacting Size` ≈ 0, that is likely virtual address space which was allocated but (mostly) not paged-in. Therefore it has little impact, consuming little RAM.  To see its allocation/origin, open [the View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) (Ctrl+E) and enable the `Allocation Stack` column.
@@ -91,14 +89,14 @@ Memory which is dynamically allocated via HeapAlloc, VirtualAlloc, etc. shows up
 <br/>
 
 **RAM Usage - File**<br/>
-![RAM Usage - File](https://github.com/microsoft/MSO-Scripts/assets/48113725/0df25f8a-2f0d-4255-ad49-6ed822609200)
+When modules and data files are loaded into memory, they immediately occupy the address space of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read, written, or executed).
 
-When modules and data files are loaded into memory, they immediately occupy the [address space](https://docs.microsoft.com/en-us/windows/win32/memory/virtual-address-space) of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read or written).
+![RAM Usage - File](https://github.com/microsoft/MSO-Scripts/assets/48113725/0df25f8a-2f0d-4255-ad49-6ed822609200)
 
 > <u>Legend</u><br/>
 > * Page Category<br/>
 >   * Image: Modules<br/>
->   * MapFile: [Memory Mapped Files](https://docs.microsoft.com/en-us/windows/win32/memory/file-mapping)<br/>
+>   * MapFile: [Memory Mapped Files](https://docs.microsoft.com/en-us/windows/win32/memory/file-mapping) &nbsp; (Pagefile-mapped Section, see above: RAM Usage - Allocated)<br/>
 >   * MetaFile: Folders and Bookkeeping Structures on Disk<br/>
 > * Description: File Name and Path<br/>
 > * Impacting Stack / Size: "Impact" implies RAM consumption.\* `TODO: TRUE?`
