@@ -81,3 +81,6 @@ Memory which is dynamically allocated via HeapAlloc, VirtualAlloc, etc. shows up
 > * Size<sub> Peak Outstanding </sub>: Maximum total size of unfreed, committed virtual memory allocations (not necessarily consuming RAM), with the time stamp of the peak.\*
 
 > \* See: [Windows Memory Sharing](#Sharing): System View and Process View
+
+> [!NOTE]
+> Wherever you see lots of "n/a" in the `Impacting Stack` column, and `Impacting Size` ≈ 0, that is likely virtual address space which was allocated but (mostly) not paged-in. Therefore it has little impact, consuming little RAM.  To see its allocation/origin, open [the View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) (Ctrl+E) and enable the `Allocation Stack` column.
