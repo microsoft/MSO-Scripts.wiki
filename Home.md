@@ -1,10 +1,14 @@
-## Welcome to MSO-Scripts!
-<!-- TODO: not sections -->
-<h3><em>Why is that app so slow!?</em></h3>
-<h3><em>What is the system even doing!?</em></h3>
-<h3><em>What code / component is responsible!?</em></h3>
+## Welcome to MSO-Scripts! ##
 
-### Easily analyze the _behavior_ and _resource usage_ of Microsoft Office, Windows, and related apps:
+### Democratizing Windows Performance Analysis ###
+
+### _Why is that app so slow!?_ ###
+
+### _What is the system even doing!?_ ###
+
+### _What code / component is responsible!?_ ###
+
+### Easily analyze the _behavior_ and _resource usage_ of Microsoft Office, Windows, and related apps: ###
 * CPU
 * Network Connections and Activity
 * Memory: RAM, Heap, Virtual Address Space
@@ -37,3 +41,7 @@
 * Windows 11+, 10, 8.1
 * PowerShell 2+ (_part of Windows_)
 * Windows Performance Analyzer [[(WPA)|https://apps.microsoft.com/detail/9n0w1b2bxgnz]]
+
+**Programmers' Creed**<br/>
+I will claim credit for the functionality provided by my code.<br/>
+I will accept responsibility for the resources it consumes.
