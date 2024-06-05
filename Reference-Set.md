@@ -102,3 +102,39 @@ When modules and data files are loaded into memory, they immediately occupy the 
 > * Impacting Stack / Size: "Impact" implies RAM consumption.\* `TODO: TRUE?`
 
 > \* See: [Windows Memory Sharing](#Sharing): System View and Process View
+
+<br/>
+
+**Commit Charge**<br/>
+The subset of the Committed Virtual Address Space which is charged to (backed by) the system page file.
+
+![Commit-Charge-Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/c87eaf11-ef31-479c-9097-bd27bf0b1841)<br/>
+> <u>Legend</u>
+> * Commit Type:
+>   * Win32 Heap - The address space of the Windows Heap.
+>   * Virtual Alloc - The address space otherwise allocated through VirtualAlloc.
+>   * PFMappedSection - The address space [memory-mapped against the system page file](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections) (with a shareable handle).
+>   * Copy on Write - The address space which is shareable across processes until modified, when a separate copy is created.
+> * Count/Size<sub> Sum </sub>: The sum total count and size of commit charge memory allocations (_the churn_).
+> * Count/Size<sub> Peak Outstanding </sub>: The aggregate count and size of unfreed commit charge allocations at their peak, with the time stamp.
+> * Commit Stack: The execution stack where the commit charge allocations occurred.
+> * Impacting Size: The difference in size between the end and the start of the trace, or of the zoomed view.
+
+
+
+<br/>
+
+**Memory Samples - ½ sec**<br/>
+Every ½ second a snapshot is taken of the various categories of memory usage of all processes running on the system.
+
+![Memory-Samples-Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/fc031cc0-3735-4aa8-be8a-887836c93fc9)<br/>
+> <u>Legend</u>
+> * Process (pseudo-processes):
+>   * PagedPoolWs: Paged Pool kernel memory allocator - Working Set
+>   * SystemPteWS: System Page Table Entries (virtual memory bookkeeping) - Working Set
+>   * SystemCacheWS: System Cache Manager - Working Set
+> * Time: Timestamp of each sample relative to the start of the trace.
+> * Virtual Size: The per-process, virtual address space in use (only relevant for 32-bit processes).
+> * Working Set: The amount of RAM claimed by each process (some of it may be shared across processes).
+> * Private Working Set: The amount of RAM claimed by each process that cannot be shared across processes.
+> * Commit: The Commit Charge, committed virtual address space charged to (backed by) the system pagefile.
