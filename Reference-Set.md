@@ -27,7 +27,7 @@ The two most common ways to measure RAM usage in Windows are [Working Set and Re
 
 **Working Set** is the RAM currently in use by each process, according to the Windows Memory Manager.<br/>
 This value can rise and fall depending on application behavior and system-wide demands for physical RAM (_memory pressure_).<br/>
-This value is measure by several tools: Task Manager, [Process Explorer](https://sysinternals.com/downloads/Process-Explorer), [VMMap](https://sysinternals.com/downloads/VMMap), [ETW/WPA Memory Samples]()
+This value is measure by several tools: Task Manager, [Process Explorer](https://sysinternals.com/downloads/Process-Explorer), [VMMap](https://sysinternals.com/downloads/VMMap), [ETW/WPA Memory Samples](#samples)
 
 **Reference Set** is an accounting of RAM usage by each process over a time interval.<br/>
 It is different from Working Set in several ways:
@@ -59,7 +59,7 @@ When code modules or data files are loaded by multiple processes, the RAM contai
 
 See also: [Windows Memory Cheat Sheet](https://github.com/microsoft/MSO-Scripts/wiki/Windows-Memory-Cheat-Sheet)
 
-### Screenshots ###
+### <u>Screenshots</u> ###
 **RAM Usage - File**<br/>
 When modules and data files are loaded into memory, they immediately occupy the address space of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read, written, or executed).  _This is Reference Set._
 
@@ -111,6 +111,8 @@ Table of RAM usage associated with dynamically allocated Virtual Memory via Heap
 
 <br/>
 
+<a name="ccharge" />
+
 **Commit Charge**<br/>
 The subset of the Committed Virtual Address Space which is charged to (backed by) the system page file.<br/>
 _Commit Charge is only indirectly related to RAM Usage / Reference Set._
@@ -128,6 +130,8 @@ _Commit Charge is only indirectly related to RAM Usage / Reference Set._
 > * Impacting Size: The difference in size between the end and the start of the trace, or of the zoomed view.
 
 <br/>
+
+<a name="samples" />
 
 **Memory Samples - ½ sec**<br/>
 Every ½ second a snapshot is taken of the various categories of memory usage of all processes running on the system.
@@ -158,7 +162,7 @@ There is potential for confusion surrounding these two terms, as both may be ref
 * **Commit Charge:** the subset of the Committed Address Space which is charged to (backed by) the system page file, as opposed to a code module or data file.
 
 > [!IMPORTANT]
-> This totality of the Commit Charge across all processes cannot grow to be greater than the available [System Commit Charge???](),
+> This totality of the Commit Charge across all processes cannot grow to be greater than the available [System Commit Charge](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory),
 > which is the sum of the size of the System Page File(s) plus the size of usable Physical RAM.
 > Else the Windows Virtual Memory Allocator will throw Out-Of-Memory errors.
 
