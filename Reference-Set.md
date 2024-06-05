@@ -60,9 +60,29 @@ When code modules or data files are loaded by multiple processes, the RAM contai
 See also: [Windows Memory Cheat Sheet](https://github.com/microsoft/MSO-Scripts/wiki/Windows-Memory-Cheat-Sheet)
 
 ### Screenshots ###
+**RAM Usage - File**<br/>
+When modules and data files are loaded into memory, they immediately occupy the address space of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read, written, or executed).  _This is Reference Set._
+
+![RAM Usage - File](https://github.com/microsoft/MSO-Scripts/assets/48113725/0df25f8a-2f0d-4255-ad49-6ed822609200)<br/>
+Table of RAM usage associated with file-backed Virtual Memory such as code modules and memory-mapped data files.
+
+> <u>Legend</u><br/>
+> * Page Category<br/>
+>   * Image: Modules<br/>
+>   * MapFile: [Memory Mapped Files](https://docs.microsoft.com/en-us/windows/win32/memory/file-mapping) &nbsp; (Pagefile-mapped Section, see above: RAM Usage - Allocated)<br/>
+>   * MetaFile: Folders and Bookkeeping Structures on Disk<br/>
+> * Description: File Name and Path<br/>
+> * Impacting Stack / Size: "Impact" implies RAM consumption.\* `TODO: TRUE?`
+
+> \* See: [Windows Memory Sharing](#Sharing): **System View** and **Process View**
+
+<br/>
+
 **RAM Usage - Allocated**<br/>
+When memory is dynamically allocated, it immediately occupies the requested address space.  But RAM is consumed (paged-in) on demand, as the data is read and written.  _This is Reference Set._
+
 ![RAM Usage - Allocated](https://github.com/microsoft/MSO-Scripts/assets/48113725/cfa987f5-b977-4564-96fa-fb3052396b31)<br/>
-Memory which is dynamically allocated via HeapAlloc, VirtualAlloc, etc. shows up here.
+Table of RAM usage associated with dynamically allocated Virtual Memory via HeapAlloc, VirtualAlloc, etc.
 
 > <u>Legend</u><br/>
 > * Page Category:<br/>
@@ -80,33 +100,20 @@ Memory which is dynamically allocated via HeapAlloc, VirtualAlloc, etc. shows up
 > * Size<sub> Sum </sub>: Sum total size of committed virtual memory allocations (virtual memory churn, not necessarily consuming RAM).\* `TRUE?`<br/>
 > * Size<sub> Peak Outstanding </sub>: Maximum total size of unfreed, committed virtual memory allocations (not necessarily consuming RAM), with the time stamp of the peak.\* `TRUE?`
 
-> \* See: [Windows Memory Sharing](#Sharing): System View and Process View<br/>
-> &nbsp; However note that the views will differ only in shareable memory sections, including PFMappedSections (above).
+> \* See: [Windows Memory Sharing](#Sharing): **System View** and **Process View**<br/>
+> &nbsp; The System/Process Views will differ only in these shareable memory sections (above):<br/>
+> &nbsp; ◦ PFMappedSection (pagefile-backed, memory-mapped section)<br/>
+> &nbsp; ◦ Prefetcher (for optimizing process launch)<br/>
+> &nbsp; ◦ Driver
 
 > [!NOTE]
 > Wherever you see lots of "n/a" in the `Impacting Stack` column, and `Impacting Size` ≈ 0, that is likely virtual address space which was allocated but (mostly) not paged-in. Therefore it has little impact, consuming little RAM.  To see its allocation/origin, open [the View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) (Ctrl+E) and enable the `Allocation Stack` column.
 
 <br/>
 
-**RAM Usage - File**<br/>
-When modules and data files are loaded into memory, they immediately occupy the address space of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read, written, or executed).
-
-![RAM Usage - File](https://github.com/microsoft/MSO-Scripts/assets/48113725/0df25f8a-2f0d-4255-ad49-6ed822609200)
-
-> <u>Legend</u><br/>
-> * Page Category<br/>
->   * Image: Modules<br/>
->   * MapFile: [Memory Mapped Files](https://docs.microsoft.com/en-us/windows/win32/memory/file-mapping) &nbsp; (Pagefile-mapped Section, see above: RAM Usage - Allocated)<br/>
->   * MetaFile: Folders and Bookkeeping Structures on Disk<br/>
-> * Description: File Name and Path<br/>
-> * Impacting Stack / Size: "Impact" implies RAM consumption.\* `TODO: TRUE?`
-
-> \* See: [Windows Memory Sharing](#Sharing): System View and Process View
-
-<br/>
-
 **Commit Charge**<br/>
-The subset of the Committed Virtual Address Space which is charged to (backed by) the system page file.
+The subset of the Committed Virtual Address Space which is charged to (backed by) the system page file.<br/>
+_Commit Charge is only indirectly related to RAM Usage / Reference Set._
 
 ![Commit-Charge-Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/c87eaf11-ef31-479c-9097-bd27bf0b1841)<br/>
 > <u>Legend</u>
@@ -119,8 +126,6 @@ The subset of the Committed Virtual Address Space which is charged to (backed by
 > * Count/Size<sub> Peak Outstanding </sub>: The aggregate count and size of unfreed commit charge allocations at their peak, with the time stamp.
 > * Commit Stack: The execution stack where the commit charge allocations occurred.
 > * Impacting Size: The difference in size between the end and the start of the trace, or of the zoomed view.
-
-
 
 <br/>
 
@@ -138,3 +143,35 @@ Every ½ second a snapshot is taken of the various categories of memory usage of
 > * Working Set: The amount of RAM claimed by each process (some of it may be shared across processes).
 > * Private Working Set: The amount of RAM claimed by each process that cannot be shared across processes.
 > * Commit: The Commit Charge, committed virtual address space charged to (backed by) the system pagefile.
+
+<br/>
+
+<a name="Commit" />
+
+### Commit Charge vs. Committed Address Space ##
+There is potential for confusion surrounding these two terms, as both may be referred to as "Commit."
+
+* **Committed Address Space:** Every 4 KB page of the address space of a process will be in one of three states:
+  * **Committed:** Allocated & accessible. When accessed, the corresponding data will be demand-paged to occupy the address space.
+  * **Reserved:** Not free to allocate and cannot be accessed (until explicitly committed).
+  * **Free:** Cannot be accessed until allocated.
+* **Commit Charge:** the subset of the Committed Address Space which is charged to (backed by) the system page file, as opposed to a code module or data file.
+
+> [!IMPORTANT]
+> This totality of the Commit Charge across all processes cannot grow to be greater than the available [System Commit Charge???](),
+> which is the sum of the size of the System Page File(s) plus the size of usable Physical RAM.
+> Else the Windows Virtual Memory Allocator will throw Out-Of-Memory errors.
+
+<br/>
+
+> Consider the worst case scenario for the Windows Memory Manager:<br/>
+> Every committed memory region across all processes gets fully paged-in and modified (if writeable).<br/>
+> Then it all gets paged-out.<br/>
+> **Q:** Where does it all page-out to?<br/>
+> **A:** The part of it which would page-out to the system page file is the **Commit Charge**: the subset of the Committed Address Space which is charged to (backed by) the System Page File.<br/>
+> <br/>
+> _If the Commit Charge were to grow without bounds then eventually there could be nowhere for it to page-out to, resulting in a blue-screen virtual memory failure. For this reason the system-wide bookkeeping happens at allocation-time to prevent over-committing._<br/>
+> <br/>
+> Examples:
+> * The Windows Heap constitutes part of the Commit Charge, since its virtual memory is charged to (backed by) the system pagefile.
+> * The runtime code in a module is _not_ part of the Commit Charge, since its virtual memory is backed by its corresponding .exe/.dll file.
