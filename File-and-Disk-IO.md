@@ -56,6 +56,8 @@ WPA: Disk I/O hardware-level interaction with disk-like devices, organized by ti
 * [Video: Defrag Tools: #44 - WPT - DiskIO Analysis](https://learn.microsoft.com/en-us/shows/defrag-tools/44-wpt-diskio-analysis)
 * [Video: Defrag Tools: #45 - WPT - File & Registry Analysis](https://learn.microsoft.com/en-us/shows/defrag-tools/45-wpt-file-registry-analysis)
 
+<br/>
+
 ### Minifilters ###
 This script also captures _minifilter_ activity.
 
@@ -63,7 +65,14 @@ A minifilter driver is a file system filter that intercepts and processes file s
 
 Since minifilters run code on most file I/O, their performance can significantly affect applications and the end-user experience. An ambitious (or poorly implemented) minifilter can slow the computer.
 
-Tracing minifilter activity can add overhead and substantially increase the size of the trace file. To disable its capture: `TraceFileDiskIO Start -Lean` 
+Tracing minifilter activity can add overhead and substantially increase the size of the trace file.<br/>
+To disable its capture: `TraceFileDiskIO Start -Lean` 
+
+**MiniFilter Delays**
+![MiniFilter Delays](https://github.com/microsoft/MSO-Scripts/assets/48113725/4b4c728d-5954-4456-9261-b2e99255ec3d)<br/>
+WPA: Chart/Table of MiniFilter Delays with Call Stack
+
+<br/>
 
 **<u>LEARN MORE: Minifilters</u>**
 * [About File System Filter Drivers](https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/about-file-system-filter-drivers)
