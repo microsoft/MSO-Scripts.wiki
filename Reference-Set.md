@@ -3,7 +3,7 @@ When a Windows process allocates _memory_, that amount of Virtual Address Space 
 
 Thus, Virtual Address Space is _allocated_, but Virtualized RAM is _demand-paged-in_ as it is accessed.
 
-Here we focus on tracing RAM usage as its corresponding code/data is paged-in on demand.
+Here we focus mostly on tracing RAM usage as its corresponding code/data is paged-in on demand.
 
 ### <u>Quick Start</u> ###
   * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
@@ -14,7 +14,7 @@ Here we focus on tracing RAM usage as its corresponding code/data is paged-in on
   * _MSO-Scripts_\\`TraceMemory View <option>`<br/>
     <u>option</u>:<br/>
     `-Lean:` RAM page-in events (ReferenceSet), no stackwalk<br/>
-    `-Lite:` VirtualAlloc (Private Commit-Charge), with stackwalk<br/>
+    `-Lite:` VirtualAlloc (Private Commit Charge), with stackwalk<br/>
     `-Sample:` Capture memory stats per process every ½ second<br/>
     &nbsp; _`None:`_ All of the above, with stackwalk.<br/>
 
@@ -46,16 +46,16 @@ It is different from Working Set in several ways:
 When code modules or data files are loaded by multiple processes, the RAM containing the code/data may be shared across the processes.
 
 **Reference Set** (WPA only)<br/>
-<u>System View</u>: RAM shared across processes is attributed only to the first process to access it within the trace.<br/>
-<u>Process View</u>: Whether RAM is shared across processes is not considered. It counts toward whichever processes access/page-in the RAM.<br/>
-(Use WPA's [View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to choose which of these columns are enabled.)
+* <u>System View</u>: RAM shared across processes is attributed only to the first process to access it within the trace.<br/>
+* <u>Process View</u>: Whether RAM is shared across processes is not considered. It counts toward all processes which access/page-in the RAM.<br/>
+(Use WPA's [View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to choose whether the System View or Process View columns are enabled.)
 
 **Working Set (WS)**<br/>
-<u>Private WS</u>: RAM associated with Committed Virtual Memory which CANNOT be shared across processes, such as Heap, Stack, etc.<br/>
-<u>Shareable WS</u>: RAM associated with  Committed Virtual Memory which CAN be shared across processes, such as code, read-only data, [File-backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections), etc.<br/>
-<u>Shared WS</u>: The subset of Shareable WS which IS actually shared across two or more processes.<br/>
-<u>Shared Commit</u> (ie. Shareable Commit-Charge): The subset of the Committed Virtual Memory which consists of [Pagefile-backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections). (This memory can be shared across processes. Any system-wide summation should avoid double-counting.)<br/>
-<u>Total Commit</u> (ie. Total Commit-Charge): The subset of the Committed Virtual Memory which is backed by the [system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory), such as Heap, Stack, as well as Pagefile-backed Sections. (Conceptually this is the same as Private WS + Shared Commit-Charge.)<br/>
+* <u>Private WS</u>: RAM associated with Committed Virtual Memory which CANNOT be shared across processes, such as Heap, Stack, etc.<br/>
+* <u>Shareable WS</u>: RAM associated with  Committed Virtual Memory which CAN be shared across processes, such as code, read-only data, [File-backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections), etc.<br/>
+* <u>Shared WS</u>: The subset of Shareable WS which IS actually shared across two or more processes.<br/>
+* <u>Shared Commit</u> (ie. Shareable Commit Charge): The subset of the Committed Virtual Memory which consists of [Pagefile-backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections). (This memory can be shared across processes. Any system-wide summation should avoid double-counting.)<br/>
+* <u>Total Commit</u> (ie. Total Commit Charge): The subset of the Committed Virtual Memory which is backed by the [system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory), such as Heap, Stack, as well as Pagefile-backed Sections. (Conceptually this is the same as Private WS + Shareable Commit Charge.)<br/>
 
 See also: [Windows Memory Cheat Sheet](https://github.com/microsoft/MSO-Scripts/wiki/Windows-Memory-Cheat-Sheet)
 
@@ -114,10 +114,10 @@ Table of RAM usage associated with dynamically allocated Virtual Memory via Heap
 <a name="ccharge" />
 
 **Commit Charge**<br/>
-The subset of the Committed Virtual Address Space which is charged to (backed by) the system page file.<br/>
+The Commit Charge is the subset of the Committed Virtual Address Space which is charged to (backed by) the system page file.<br/>
 _Commit Charge is only indirectly related to RAM Usage / Reference Set._
 
-![Commit-Charge-Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/c87eaf11-ef31-479c-9097-bd27bf0b1841)<br/>
+![Commit Charge Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/c87eaf11-ef31-479c-9097-bd27bf0b1841)<br/>
 > <u>Legend</u>
 > * Commit Type:
 >   * Win32 Heap - The address space of the Windows Heap.
@@ -155,11 +155,11 @@ Every ½ second a snapshot is taken of the various categories of memory usage of
 ### Commit Charge vs. Committed Address Space ##
 There is potential for confusion surrounding these two terms, as both may be referred to as "Commit."
 
-* **Committed Address Space:** Every 4 KB page of the address space of a process will be in one of three states:
-  * **Committed:** Allocated & accessible. When accessed, the corresponding data will be demand-paged to occupy the address space.
+* **Committed Address Space:** Every 4 KB page of the address space of a process will be in one of [three states](https://learn.microsoft.com/en-us/windows/win32/memory/page-state):
+  * **Committed:** Allocated & accessible. When accessed, the corresponding data will be demand-paged-in to occupy the address space.
   * **Reserved:** Not free to allocate and cannot be accessed (until explicitly committed).
   * **Free:** Cannot be accessed until allocated.
-* **Commit Charge:** the subset of the Committed Address Space which is charged to (backed by) the system page file, as opposed to a code module or data file.
+* **Commit Charge:** the subset of the Committed Address Space which is charged to (backed by) the system page file.
 
 > [!IMPORTANT]
 > This totality of the Commit Charge across all processes cannot grow to be greater than the available [System Commit Charge](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory),
@@ -174,8 +174,12 @@ There is potential for confusion surrounding these two terms, as both may be ref
 > **Q:** Where does it all page-out to?<br/>
 > **A:** The part of it which would page-out to the system page file is the **Commit Charge**: the subset of the Committed Address Space which is charged to (backed by) the System Page File.<br/>
 > <br/>
-> _If the Commit Charge were to grow without bounds then eventually there could be nowhere for it to page-out to, resulting in a blue-screen virtual memory failure. For this reason the system-wide bookkeeping happens at allocation-time to prevent over-committing._<br/>
+> If the Commit Charge were to grow without bounds then eventually there could be nowhere for it to page-out to, resulting in a _blue-screen virtual memory failure._ For this reason the system-wide bookkeeping happens at allocation-time to prevent over-committing.<br/>
 > <br/>
 > Examples:
 > * The Windows Heap constitutes part of the Commit Charge, since its virtual memory is charged to (backed by) the system pagefile.
-> * The runtime code in a module is _not_ part of the Commit Charge, since its virtual memory is backed by its corresponding .exe/.dll file.
+> * The runtime code in a module is _not_ part of the Commit Charge, since its virtual memory is backed by the corresponding .exe/.dll file.
+> * A [memory-mapped data file](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping) is _not_ part of the Commit Charge, since its virtual memory is backed by the corresponding data file on disk.
+> * A [pagefile-backed section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections) constitutes part of the Commit Charge, since it is backed by the system pagefile.
+
+See also: [Windows Memory Cheat Sheet](Windows-Memory-Cheat-Sheet)
