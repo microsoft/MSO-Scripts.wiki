@@ -1,5 +1,6 @@
 ### <u>The Short Story</u> ###
-Several tools measure amount of _memory_ currently in use within Windows and its applications, mainly: Task Manager, [Process Explorer](https://sysinternals.com/downloads/process-explorer), and [VMMap](https://sysinternals.com/downloads/vmmap)
+Several tools measure amount of _memory_ currently in use within Windows and its applications, mainly:<br/>
+Task Manager, [Process Explorer](https://sysinternals.com/downloads/process-explorer), and [VMMap](https://sysinternals.com/downloads/vmmap)
 
 Exposing the _source_ of that memory usage requires runtime tracing via ETW (Event Tracing for Windows).
 
@@ -40,7 +41,7 @@ There is also an ETW provider for tracing the base allocator VirtualAlloc.
 > [!IMPORTANT]
 > Because of the way [Virtual Memory](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage) works, RAM usage is only indirectly related to the _memory_ allocated through HeapAlloc and VirtualAlloc.
 > Actual RAM usage is measured and traced as [_Working Set_](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or [_Reference Set_](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set).<br/>
-> See: `TraceMemory` `[LINK]`
+> See: [`TraceMemory`](Reference-Set)
 
 ### 1. Heap Tracing ###
 The most detailed view of Windows Heap activity is to trace and log every single allocation and free.
@@ -162,17 +163,8 @@ else it's the thread type.<br/>
 
 > [!NOTE]
 > All virtual address space of a process is in [one of three states](https://learn.microsoft.com/en-us/windows/win32/memory/page-state): Committed, Reserved, Free<br/>
-> The term "Commit" in this WPA table is shorthand for ["Commit Charge"](https://en.wikipedia.org/wiki/Commit_charge), which is the virtual address space which has been allocated as _Committed_ and is _charged to_ (or _backed by_) the system pagefile. This generally refers to dynamic allocations via VirtualAlloc (including the Windows Heap), not to the virtual address space occupied by file-backed objects such as modules or memory-mapped files.
+> The term "Commit" in this WPA table is shorthand for ["Commit Charge"](https://en.wikipedia.org/wiki/Commit_charge), which is the virtual address space which has been allocated as _Committed_ and is _charged to_ (or _backed by_) the system pagefile.
+> This generally refers to dynamic allocations via VirtualAlloc (including the Windows Heap), not to the virtual address space occupied by file-backed objects such as modules or memory-mapped files.<br/>
+> See: [Commit Charge vs. Committed Address Space](Reference-Set#commit)
 
 **See Also:** [Track Process Memory Allocations](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-2)
-
-<br/>
-<!-- This registry value does not appear to be queried in the Release version of Excel, Word, etc.
-> [!TIP]
-> `TEST THIS`<br/>
-> The Office Heap Allocator (a Windows Heap wrapper) has an optimization to ignore HeapFree when shutting down.<br/>
-> If this optimization will get in the way of your analysis, you can disable it with a registry value:<br/>
-> HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common ! DisableMsoHeapInfo=3 [REG_DWORD]<br\>
-> OR run:<br/>
-> `reg add HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common /v DisableMsoHeapInfo /t REG_DWORD /d 3 /f`
--->
