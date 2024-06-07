@@ -10,12 +10,13 @@ Here we focus mostly on tracing RAM usage as its corresponding code/data is page
   _Close as many applications as possible._<br/>
   * _MSO-Scripts_\\`TraceMemory Start <option>`<br/>
   _Exercise the code._
-  * _MSO-Scripts_\\`TraceMemory Stop`
+  * _MSO-Scripts_\\`TraceMemory Stop <option>`
   * _MSO-Scripts_\\`TraceMemory View <option>`<br/>
     <u>option</u>:<br/>
     `-Lean:` RAM page-in events (ReferenceSet), no stackwalk<br/>
     `-Lite:` VirtualAlloc (Private Commit Charge), with stackwalk<br/>
     `-Stats:` Capture memory stats per process every ½ second<br/>
+    `-Snap:` Capture a Resident Set memory snapshot<br/>
     &nbsp; _`None:`_ All of the above, with stackwalk.<br/>
 
   List all options:
@@ -114,8 +115,8 @@ Table of RAM usage associated with dynamically allocated Virtual Memory via Heap
 <a name="ccharge" />
 
 **Commit Charge**<br/>
-The Commit Charge is the subset of the Committed Virtual Address Space which is charged to (backed by) the system page file.<br/>
-_Commit Charge is only indirectly related to RAM Usage / Reference Set._
+The Commit Charge is the subset of the Committed Virtual Address Space which is charged to (backed by) the system page file.
+_Commit Charge, being a class of address space, is only indirectly related to RAM Usage / Reference Set._
 
 ![Commit Charge Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/c87eaf11-ef31-479c-9097-bd27bf0b1841)<br/>
 > <u>Legend</u>
@@ -150,9 +151,46 @@ Every ½ second statistics on the various categories of memory usage are capture
 
 <br/>
 
+<a name="resident" />
+
+**Resident Set**<br/>
+The Resident Set is a snapshot of the memory composition on the system.
+
+![ResidentSet](https://github.com/microsoft/MSO-Scripts/assets/48113725/37183535-da32-4b3d-ae72-97b2dd6f22d2)<br/>
+> <u>Legend</u>
+> * MMList
+>   * Active: 
+>   * Modified: 
+>   * Standby: 
+> * Page Category
+>   * Image
+>   * CopyOnWriteImage
+>   * PagedPool
+>   * NonPagedPool
+>   * MapFile
+>   * COWMapFile
+>   * PFMappedSection
+>   * COWPFMappedSection
+>   * Win32Heap
+>   * VirtualAlloc_PreTrace
+>   * VirtualAlloc
+>   * UserStack
+>   * KernelStack
+>   * Prefetcher
+>   * MetaFile
+> * Description:
+> * Page Priority: []()
+> * Pinned:
+
+See also:
+* [RAMMap](https://sysinternals.com/downloads/rammap)
+* [Resident Set Definition](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-1#:~:text=the%20Resident%20Set%20is%20the%20set%20of%20pages%20that%20currently%20reside%20in%20physical%20memory%20(RAM))
+
+<br/>
+
 <a name="Commit" />
 
-### Commit Charge vs. Committed Address Space ##
+### What is "Commit"? &nbsp; Commit Charge vs. Committed Address Space ##
 There is potential for confusion surrounding these two terms, as both may be referred to as "Commit."
 
 * **Committed Address Space:** Every 4 KB page of the address space of a process will be in one of [three states](https://learn.microsoft.com/en-us/windows/win32/memory/page-state):
