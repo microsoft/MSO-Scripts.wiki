@@ -15,7 +15,7 @@ Here we focus mostly on tracing RAM usage as its corresponding code/data is page
     <u>option</u>:<br/>
     `-Lean:` RAM page-in events (ReferenceSet), no stackwalk<br/>
     `-Lite:` VirtualAlloc (Private Commit Charge), with stackwalk<br/>
-    `-Sample:` Capture memory stats per process every ½ second<br/>
+    `-Stats:` Capture memory stats per process every ½ second<br/>
     &nbsp; _`None:`_ All of the above, with stackwalk.<br/>
 
   List all options:
@@ -27,7 +27,7 @@ The two most common ways to measure RAM usage in Windows are [Working Set and Re
 
 **Working Set** is the RAM currently in use by each process, according to the Windows Memory Manager.<br/>
 This value can rise and fall depending on application behavior and system-wide demands for physical RAM (_memory pressure_).<br/>
-This value is measure by several tools: Task Manager, [Process Explorer](https://sysinternals.com/downloads/Process-Explorer), [VMMap](https://sysinternals.com/downloads/VMMap), [ETW/WPA Memory Samples](#samples)
+This value is measure by several tools: Task Manager, [Process Explorer](https://sysinternals.com/downloads/Process-Explorer), [VMMap](https://sysinternals.com/downloads/VMMap), [ETW/WPA Memory Stats](#stats)
 
 **Reference Set** is an accounting of RAM usage by each process over a time interval.<br/>
 It is different from Working Set in several ways:
@@ -131,18 +131,18 @@ _Commit Charge is only indirectly related to RAM Usage / Reference Set._
 
 <br/>
 
-<a name="samples" />
+<a name="stats" />
 
-**Memory Samples - ½ sec**<br/>
-Every ½ second a snapshot is taken of the various categories of memory usage of all processes running on the system.
+**Memory Stats - ½ sec**<br/>
+Every ½ second statistics on the various categories of memory usage are captured for all processes running on the system.
 
-![Memory-Samples-Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/fc031cc0-3735-4aa8-be8a-887836c93fc9)<br/>
+![Memory-Stats-Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/fc031cc0-3735-4aa8-be8a-887836c93fc9)<br/>
 > <u>Legend</u>
 > * Process (pseudo-processes):
 >   * PagedPoolWs: Paged Pool kernel memory allocator - Working Set
 >   * SystemPteWS: System Page Table Entries (virtual memory bookkeeping) - Working Set
 >   * SystemCacheWS: System Cache Manager - Working Set
-> * Time: Timestamp of each sample relative to the start of the trace.
+> * Time: Timestamp of each measurement relative to the start of the trace.
 > * Virtual Size: The per-process, virtual address space in use (only relevant for 32-bit processes).
 > * Working Set: The amount of RAM claimed by each process (some of it may be shared across processes).
 > * Private Working Set: The amount of RAM claimed by each process that cannot be shared across processes.
