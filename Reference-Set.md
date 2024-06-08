@@ -11,13 +11,16 @@ Here we focus mostly on tracing RAM usage as its corresponding code/data is page
   * _MSO-Scripts_\\`TraceMemory Start <option>`<br/>
   _Exercise the code._
   * _MSO-Scripts_\\`TraceMemory Stop <option>`
-  * _MSO-Scripts_\\`TraceMemory View <option>`<br/>
+  * _MSO-Scripts_\\`TraceMemory View <option> [-FastSym]`<br/>
     <u>option</u>:<br/>
     `-Lean:` RAM page-in events (ReferenceSet), no stackwalk<br/>
     `-Lite:` VirtualAlloc (Private Commit Charge), with stackwalk<br/>
     `-Stats:` Capture memory stats per process every ½ second<br/>
     `-Snap:` Capture a Resident Set memory snapshot<br/>
     &nbsp; _`None:`_ All of the above, with stackwalk.<br/>
+
+  Note that `Stop` and `View` commands can be combined using -WPA:
+  * _MSO-Scripts_\\`TraceMemory Stop <option> -WPA [-FastSym]`
 
   List all options:
   * _MSO-Scripts_\\`TraceMemory -?`
@@ -144,17 +147,18 @@ Every ½ second statistics on the various categories of memory usage are capture
 >   * SystemPteWS: System Page Table Entries (virtual memory bookkeeping) - Working Set
 >   * SystemCacheWS: System Cache Manager - Working Set
 > * Time: Timestamp of each measurement relative to the start of the trace.
-> * Virtual Size: The per-process, virtual address space in use (only relevant for 32-bit processes).
+> * Virtual Size: The per-process, virtual address space committed or reserved (only relevant for 32-bit processes).
 > * Working Set: The amount of RAM claimed by each process (some of it may be shared across processes).
 > * Private Working Set: The amount of RAM claimed by each process that cannot be shared across processes.
-> * Commit: The Commit Charge, committed virtual address space charged to (backed by) the system pagefile.
+> * Commit (i.e. Commit Charge): The subset of committed virtual address space charged to (backed by) the system pagefile.
 
 <br/>
 
 <a name="resident" />
 
 **Resident Set**<br/>
-The Resident Set is a snapshot of the memory composition on the system.
+The Resident Set is a snapshot of how physical RAM is currently employed on the system.<br/>
+It is the set of memory pages that currently reside in physical memory.
 
 ![ResidentSet](https://github.com/microsoft/MSO-Scripts/assets/48113725/37183535-da32-4b3d-ae72-97b2dd6f22d2)<br/>
 > <u>Legend</u>
@@ -181,6 +185,11 @@ The Resident Set is a snapshot of the memory composition on the system.
 > * Description:
 > * Page Priority: []()
 > * Pinned:
+
+> [!IMPORTANT]
+> For the Resident Set view to work correctly, you _must_ launch WPA with -Snap: `TraceMemory View -Snap ...`<br/>
+> If launching WPA directly, you must omit the switch: -cliprundown<br/>
+> More info, run: `WPA -? "Event Tracing for Windows"`
 
 See also:
 * [RAMMap](https://sysinternals.com/downloads/rammap)
