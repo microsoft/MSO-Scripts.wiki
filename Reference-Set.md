@@ -168,7 +168,7 @@ It is the set of memory pages that currently reside in physical memory / RAM.
 >   * **Standby:** RAM _not_ currently in use by a process, but containing cached code or data which may soon be (re)used.
 > * **Page Category**
 >   * **Image:** RAM in use to instantiate a Module (.exe/.dll) in memory.
->   * **CopyOnWriteImage:** RAM usually representing writable global data of a module which forks a local copy when modified.
+>   * **CopyOnWriteImage:** RAM usually representing writable global data of a module _which forks a local copy when modified._
 >   * **MapFile:** RAM in use by a memory section which is mapped\* against and reflects a data file on disk.
 >   * **COWMapFile:** RAM in use by a memory section mapped\* against a data file on disk _which forks a copy when modified._
 >   * **PFMappedSection:** RAM in use by a shareable memory section mapped\* against the system pagefile.
