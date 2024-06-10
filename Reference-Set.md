@@ -1,11 +1,11 @@
-### <u>The Short Story</u> ###
+## <u>The Short Story</u> ##
 When a Windows process allocates _memory_, that amount of Virtual Address Space is [_committed_](https://learn.microsoft.com/en-us/windows/win32/memory/page-state) (a bookkeeping event), but Virtualized RAM is not assigned until the memory is accessed (read/written).  For example, when a module is loaded, its code is not loaded into RAM and attached to the process (_paged-in_) until it is actually executed.
 
 Thus, Virtual Address Space is _allocated_, but Virtualized RAM is _demand-paged-in_ as it is accessed.
 
 Here we focus mostly on tracing RAM usage as its corresponding code/data is paged-in on demand.
 
-### <u>Quick Start</u> ###
+## <u>Quick Start</u> ##
   * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
   _Close as many applications as possible._<br/>
   * _MSO-Scripts_\\`TraceMemory Start <option>`<br/>
@@ -25,8 +25,8 @@ Here we focus mostly on tracing RAM usage as its corresponding code/data is page
   List all options:
   * _MSO-Scripts_\\`TraceMemory -?`
 
-### <u>The Long Story</u> ###
-#### Measuring RAM Usage ####
+## <u>The Long Story</u> ##
+### Measuring RAM Usage ###
 The two most common ways to measure RAM usage in Windows are [Working Set and Reference Set](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set):
 
 **Working Set** is the RAM currently in use by each process, according to the Windows Memory Manager.<br/>
@@ -46,7 +46,7 @@ It is different from Working Set in several ways:
 
 <a name="Sharing" />
 
-#### Windows Memory Sharing ####
+### Windows Memory Sharing ###
 When code modules or data files are loaded by multiple processes, the RAM containing the code/data may be shared across the processes.
 
 **Reference Set** (WPA only)<br/>
@@ -58,12 +58,17 @@ When code modules or data files are loaded by multiple processes, the RAM contai
 * <u>Private WS</u>: RAM associated with Committed Virtual Memory which CANNOT be shared across processes, such as Heap, Stack, etc.<br/>
 * <u>Shareable WS</u>: RAM associated with  Committed Virtual Memory which CAN be shared across processes, such as code, read-only data, [File-backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections), etc.<br/>
 * <u>Shared WS</u>: The subset of Shareable WS which IS actually shared across two or more processes.<br/>
+
+**Commit Charge**<br/>
+The Commit Charge is not a measure of RAM usage but a measure of Committed Virtual Address Space charged to (backed by) the system pagefile.
 * <u>Shared Commit</u> (ie. Shareable Commit Charge): The subset of the Committed Virtual Memory which consists of [Pagefile-backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections). (This memory can be shared across processes. Any system-wide summation should avoid double-counting.)<br/>
-* <u>Total Commit</u> (ie. Total Commit Charge): The subset of the Committed Virtual Memory which is backed by the [system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory), such as Heap, Stack, as well as Pagefile-backed Sections. (Conceptually this is the same as Private WS + Shareable Commit Charge.)<br/>
+* <u>Total Commit</u> (ie. Total Commit Charge): The subset of the Committed Virtual Memory which is backed by the [system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory), such as Heap, Stack, as well as Pagefile-backed Sections.<br/>
 
-See also: [Windows Memory Cheat Sheet](https://github.com/microsoft/MSO-Scripts/wiki/Windows-Memory-Cheat-Sheet)
+See also:<br/>
+* [Commit Charge vs. Committed Address Space](#Commit)
+* [Windows Memory Cheat Sheet](https://github.com/microsoft/MSO-Scripts/wiki/Windows-Memory-Cheat-Sheet)
 
-### <u>Screenshots</u> ###
+## <u>Screenshots</u> ##
 **RAM Usage - File**<br/>
 When modules and data files are loaded into memory, they immediately occupy the address space of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read, written, or executed).  _This is Reference Set._
 
