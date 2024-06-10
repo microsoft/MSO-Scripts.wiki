@@ -15,8 +15,8 @@ Here we focus mostly on tracing RAM usage as its corresponding code/data is page
     <u>option</u>:<br/>
     `-Lean:` RAM page-in events (ReferenceSet), no stackwalk<br/>
     `-Lite:` VirtualAlloc (Private Commit Charge), with stackwalk<br/>
-    `-Stats:` Capture memory stats per process every ½ second<br/>
-    `-Snap:` Capture a Resident Set memory snapshot<br/>
+    `-Stats:` Capture [Memory Stats](#stats) per process every ½ second<br/>
+    `-Snap:` Capture a [Resident Set](#resident) memory snapshot<br/>
     &nbsp; _`None:`_ All of the above, with stackwalk.<br/>
 
   Note that `Stop` and `View` commands can be combined using -WPA:
@@ -157,38 +157,40 @@ Every ½ second statistics on the various categories of memory usage are capture
 <a name="resident" />
 
 **Resident Set**<br/>
-The Resident Set is a snapshot of how physical RAM is currently employed on the system.<br/>
-It is the set of memory pages that currently reside in physical memory.
+The Resident Set is a snapshot of how physical RAM is currently employed on the system, within the [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or otherwise.<br/>
+It is the set of memory pages that currently reside in physical memory / RAM.
 
 ![ResidentSet](https://github.com/microsoft/MSO-Scripts/assets/48113725/37183535-da32-4b3d-ae72-97b2dd6f22d2)<br/>
 > <u>Legend</u>
-> * MMList
->   * Active: 
->   * Modified: 
->   * Standby: 
-> * Page Category
->   * Image
->   * CopyOnWriteImage
->   * PagedPool
->   * NonPagedPool
->   * MapFile
->   * COWMapFile
->   * PFMappedSection
->   * COWPFMappedSection
->   * Win32Heap
->   * VirtualAlloc_PreTrace
->   * VirtualAlloc
->   * UserStack
->   * KernelStack
->   * Prefetcher
->   * MetaFile
-> * Description:
-> * Page Priority: []()
-> * Pinned:
+> * **MMList**
+>   * **Active:** RAM currently in use by one or more processes, or by Windows. [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set)
+>   * **Modified:** RAM containing modified data which awaits being written to its backing store / data file.
+>   * **Standby:** RAM _not_ currently in use by a process, but containing cached code or data which may soon be (re)used.
+> * **Page Category**
+>   * **Image:** RAM in use to instantiate a Module (.exe/.dll) in memory.
+>   * **CopyOnWriteImage:** RAM usually representing writable global data of a module which forks a local copy when modified.
+>   * **MapFile:** RAM in use by a memory section which is mapped\* against and reflects a data file on disk.
+>   * **COWMapFile:** RAM in use by a memory section mapped\* against a data file on disk _which forks a copy when modified._
+>   * **PFMappedSection:** RAM in use by a shareable memory section mapped\* against the system pagefile.
+>   * **COWPFMappedSection:** RAM in use by a shareable memory section mapped\* against the system pagefile _which forks a copy when modified._
+>   * **Win32Heap:** RAM in use within memory allocated by the Windows Heap Manager.
+>   * **VirtualAlloc_PreTrace:** RAM in use by generic virtual memory allocations when the trace started.
+>   * **VirtualAlloc:** RAM paged into generic virtual memory allocations as tracing proceeded.
+>   * **PagedPool:** RAM in use by the OS Kernel memory manager which may page in and out.
+>   * **NonPagedPool:** RAM in use by the OS Kernel memory manager which _cannot_ page out.
+>   * **UserStack:** RAM in use by the thread stacks of user-mode processes.
+>   * **KernelStack:** RAM in use by the thread stacks of the OS Kernel.
+>   * **Prefetcher:** RAM in use by the prefetcher to load the files: WINDOWS\Prefetch\*.pf
+>   * **MetaFile:** RAM in use for filesystem bookkeeping.
+> * **Description:** The name of the loaded module or mapped file, 
+> * **Page Priority:** [Priority for working set trimming](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-setprocessinformation#remarks:~:text=Memory%20priority%20helps%20to%20determine%20how%20long%20pages%20remain%20in%20the%20working%20set%20of%20a%20process%20before%20they%20are%20trimmed)
+> * **Pinned:** Pinned pages of RAM cannot be trimmed / paged out.
+
+> **\*** See: [File-Backed and Page-File-Backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections) and [File Mapping](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping)
 
 > [!IMPORTANT]
 > For the Resident Set view to work correctly, you _must_ launch WPA with -Snap: `TraceMemory View -Snap ...`<br/>
-> If launching WPA directly, you must omit the switch: -cliprundown<br/>
+> If launching WPA directly, you must _omit_ the switch: `-cliprundown`<br/>
 > More info, run: `WPA -? "Event Tracing for Windows"`
 
 See also:
