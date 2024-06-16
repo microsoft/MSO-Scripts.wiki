@@ -1,5 +1,5 @@
 ## <u>The Short Story</u> ##
-When a Windows process allocates _memory_, that amount of Virtual Address Space is [_committed_](https://learn.microsoft.com/en-us/windows/win32/memory/page-state) (a bookkeeping event), but Virtualized RAM is not assigned until the memory is accessed (read/written).  For example, when a module is loaded, its code is not loaded into RAM and attached to the process (_paged-in_) until it is actually executed.
+When a Windows process allocates _memory_, that amount of Virtual Address Space is [_committed_](https://learn.microsoft.com/en-us/windows/win32/memory/page-state#:~:text=committed%20page) (a bookkeeping event), but Virtualized RAM is not assigned until the memory is accessed (read/written).  For example, when a module is loaded, its code is not loaded into RAM and attached to the process (_paged-in_) until it is actually executed.
 
 Thus, Virtual Address Space is _allocated_, but Virtualized RAM is _demand-paged-in_ as it is accessed.
 
