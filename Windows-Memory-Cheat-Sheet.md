@@ -54,8 +54,7 @@ Virtually all of the **Committed Address Space** is _backed by_ file objects: mo
 
 [**Commit Charge**](https://en.wikipedia.org/wiki/Commit_charge) is the subset of the **Committed Address Space** in each process _backed by_ (_charged to_) the system pagefile.
 
-[**System Commit Charge Limit**](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory#:~:text=system%20commit%20limit) (or **System Virtual Memory Limit**) is the sum total size of all pagefiles on the system plus the size of Physical RAM.<br/>
-The sum total **Commit Charge* across the entire system _cannot exceed_ this limit.
+[**System Commit Charge Limit**](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory#:~:text=system%20commit%20limit) (or **System Virtual Memory Limit**) is the sum total size of all pagefiles on the system plus the size of Physical RAM. The sum total **Commit Charge** across the entire system _cannot exceed_ this limit.
 
 > [!NOTE]
 > In some configurations, Windows will limit the automatic growth of its pagefiles to 3X Physical RAM size, for a total **System Commit Charge Limit** of 4X installed RAM.<br/>
