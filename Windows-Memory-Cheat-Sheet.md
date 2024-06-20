@@ -87,24 +87,30 @@ Physical RAM usage can be categorized in various ways, particularly:
 * **Zeroed:** RAM containing 0000 and ready for use.
 * **Free:** RAM needing to be zeroed or loaded with data before use.
 
-See the current RAM usage using [RAMMap](https://sysinternals.com/downloads/rammap) ('Use Counts' tab) or [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager) (Performance > Memory > Memory composition).
+> [!NOTE]
+> See the current Physical RAM usage using:
+> * [RAMMap](https://sysinternals.com/downloads/rammap): &nbsp; 'Use Counts' tab
+> * [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager): &nbsp; Performance > Memory > [Memory composition bar chart](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory)
 
-CONSIDER: A process loads and pages-in a module or data file, then unloads it.<br/>
-**Q:** Where does that unloaded code/data go?<br/>
+<br/>
+
+CONSIDER:<br/>
+A process loads and pages-in a module or data file, then unloads it.<br/>
+**Q:** Where does that code/data go, once unloaded?<br/>
 **A:** It goes to the **Standby List**: RAM containing cached code/data awaiting future use.
 
 **Q:** What about a system service which speculatively preloads code/data into unused RAM (Standby List) to improve responsiveness?<br/>
 **A:** This is the [SysMain (SuperFetch)](https://answers.microsoft.com/en-us/windows/forum/all/what-is-sysmain-and-why-does-it-sometimes-use-a/1ec873ab-ae92-4935-96a2-b32c691d247a) system service, active on Desktop versions of Windows.
 
 **Q:** Can I see what code/data is currently in this 'Standby List'?<br/>
-**A:** Yes: [RAMMap](https://sysinternals.com/downloads/rammap) > File Summary > Standby column
+**A:** Yes: [RAMMap](https://sysinternals.com/downloads/rammap) > File Summary tab > Standby column
 
 **Q:** Does the 'Standby List' _compete_ with my application for available RAM?<br/>
-**A:** NO. The Standby List is prioritized, and its RAM is released whenever needed elsewhere, lowest priority first.
+**A:** NO. Its RAM is released whenever needed elsewhere. Lowest priority data is released first.
 
 > [!CAUTION]
 > Extensive memory usage by a process or driver has _opportunity cost._<br/>
-> Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness.
+> Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness via the Standby List.
 
 ______________________________________________________________________________________________<br/>
 
