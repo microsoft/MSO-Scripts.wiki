@@ -6,11 +6,11 @@ What follows is a definitive, step-by-step guide to understanding, measuring, an
 
 **The Windows Memory Manager provides for the following:**
 
-1. Every process has its own private Virtual Address Space:
+1. Every process gets its own private Virtual Address Space:
    - For 32-bit Process:   4 GB = 2^32 = ~4.3 billion  bytes / addresses, [maximum](https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases#memory-and-address-space-limits)
    - For 64-bit Process: 128 TB = 2^47 = ~140 trillion bytes / available addresses
 
-2. Every process's _entire_ address space is _potentially_ populated with Virtualized RAM (containing code/data).
+2. Every process's _entire_ Virtual Address Space is _potentially_ populated with Virtualized RAM (containing code/data).
 
 But the total Virtualized RAM in use across all processes may easily exceed the installed, Physical RAM on the device.<br/>
 Therefore...
@@ -21,7 +21,7 @@ Therefore...
 
 In order for this system to work:
 
-4. Every memory object in a process's address space is _backed by_ or _charged to_ a corresponding file on disk.
+4. Every memory object in a process's address space is _backed by_ or _charged to_ a corresponding file on disk, where code/data is also stored.
    - Code and Data in a module image is (mostly) _backed by_ the module on disk.
    - A Memory Mapped File is _backed by_ its corresponding file on disk.
    - Other memory allocations are _backed by_ and _charged to_ the [system pagefile](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage#:~:text=paging%20file%20on%20disk).
@@ -39,7 +39,7 @@ In order for this system to work:
    - **Image:** the in-memory representation of a module on disk (.exe/.dll).
    - **Section:** the in-memory representation of a data file on disk. A [memory-mapped file, or file mapping](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping).
    - **Pagefile-backed Section:** a range of memory backed by the system pagefile, with a handle which may be shared across processes.
-   - **Copy-on-Write:** data originally loaded from and backed by a file on disk, but forked to a private copy when modified.
+   - **Copy-on-Write:** data originally loaded from and backed by a file/module on disk, but forked to a private copy when modified.
 
 <br/>
 
