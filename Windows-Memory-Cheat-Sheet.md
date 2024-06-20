@@ -54,28 +54,28 @@ Virtually all of the **Committed Address Space** is _backed by_ file objects: mo
 
 [**Commit Charge**](https://en.wikipedia.org/wiki/Commit_charge) is the subset of the **Committed Address Space** in each process _backed by_ (_charged to_) the system pagefile.
 
-[**System Commit Charge Limit**](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory#:~:text=system%20commit%20limit) (or **System Virtual Memory Limit**) is the sum total size of all pagefiles on the system plus the size of Physical RAM. The sum total **Commit Charge** across the entire system _cannot exceed_ this limit.
+[**System Commit Charge Limit**](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory#:~:text=system%20commit%20limit) (or **System Virtual Memory Limit**) is the sum total size of all pagefiles on the system plus the size of Physical RAM. _The sum total **Commit Charge** across the entire system cannot exceed this limit._
 
 > [!NOTE]
 > In some configurations, Windows will limit the automatic growth of its pagefiles to 3X Physical RAM size, for a total **System Commit Charge Limit** of 4X installed RAM.<br/>
-> The size of system pagefiles can also be set manually.
+> The size of system pagefiles can also be [set manually](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows).
 
 <br/>
 
 ### Out-of-Memory Conditions (OOM) ###
-1. OOM occurs when a requested allocation would cause the sum total **Commit Charge** across all processes to exceed [the **System Commit Charge Limit**](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit).
-2. OOM occurs when there is no contiguous range within the **Address Space** of a process available to satisfy an allocation request. (Typically for a 32-bit process.)
-3. OOM faults _almost never_ occur due to insufficient RAM. Nevertheless, excessive paging due to system-wide demands on limited Physical RAM can cause substantial slowdowns.
+1. **Commit Charge:** OOM occurs when a requested allocation would cause the sum total Commit Charge across all processes to exceed [the System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit).
+2. **Virtual Address Space:** OOM occurs when there is no contiguous range within the Address Space of a process available to satisfy an allocation request. (Typically for a 32-bit process.)
+3. **Physical RAM:** OOM faults _almost never_ occur due to insufficient RAM. Nevertheless, excessive paging due to system-wide demands on limited Physical RAM can cause substantial slowdowns.
 
 TODO: Tools for these three measurements
 
 > [!IMPORTANT]
 > TRUE or FALSE?<br/>
 > **Unused Memory is _Wasted Memory._**
-> * Application: FALSE - RAM unused by an application is _not wasted_.
-> * Operating System: TRUE - The OS should put _all installed RAM_ to good use.
+> * **Application:** FALSE - RAM unused by an application is _not wasted_.
+> * **Operating System:** TRUE - The OS should put _all installed RAM_ to good use.
 >
-> The Desktop OS makes use of otherwise unused RAM to improve system responsiveness through caching.
+> The Desktop OS makes use of otherwise unused RAM to improve system responsiveness through a cache called the **Standby List.**
 
 <br/>
 
@@ -98,6 +98,9 @@ CONSIDER: A process loads and pages-in a module or data file, then unloads it.<b
 
 **Q:** Can I see what code/data is currently in this 'Standby List'?<br/>
 **A:** Yes: [RAMMap](https://sysinternals.com/downloads/rammap) > File Summary > Standby column
+
+**Q:** Does the 'Standby List' _compete_ with my application for available RAM?<br/>
+**A:** NO. The Standby List is prioritized, and its RAM is released whenever needed elsewhere, lowest priority first.
 
 > [!CAUTION]
 > Extensive memory usage by a process or driver has _opportunity cost._<br/>
