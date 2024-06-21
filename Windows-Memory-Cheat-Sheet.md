@@ -4,6 +4,8 @@
 
 What follows is a definitive, step-by-step guide to understanding, measuring, and tracing Windows Memory Management.
 
+<a name="MemoryManager" />
+
 **The Windows Memory Manager provides for the following:**
 
 1. Every process gets its own private Virtual Address Space:
@@ -26,6 +28,8 @@ In order for this system to work:
    - A Memory Mapped File is _backed by_ its corresponding file on disk.
    - Other memory allocations are _backed by_ and _charged to_ the [system pagefile](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage#:~:text=paging%20file%20on%20disk).
 
+<a name="definitions" />
+
 ### Key Definitions ###
    - **Address Space:** the totality of all numerical addresses accessible by a process. (Every byte of memory has an address.)
    - **Memory Page:** a unit of memory management. RAM and Address Space are managed as (usually) 4 KB pages.
@@ -43,6 +47,8 @@ In order for this system to work:
 
 <br/>
 
+<a name="commit" />
+
 ### Committed Address Space and "Commit Charge" ###
 
 Every page of a process's Address Space is in [one of three states](https://learn.microsoft.com/en-us/windows/win32/memory/page-state):
@@ -50,17 +56,19 @@ Every page of a process's Address Space is in [one of three states](https://lear
 * **Reserved:** inaccessible until explicitly allocated
 * **Free:** unallocated and inaccessible
 
-Virtually all of the **Committed Address Space** is _backed by_ file objects: modules, data files, the system pagefile
+Virtually all of the **Committed Address Space** is _backed by_ file objects: modules, data files, [the system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#:~:text=page%20files%20extend)
 
 [**Commit Charge**](https://en.wikipedia.org/wiki/Commit_charge) is the subset of the **Committed Address Space** in each process _backed by_ (_charged to_) the system pagefile.
 
-[**System Commit Charge Limit**](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory#:~:text=system%20commit%20limit) (or **System Virtual Memory Limit**) is the sum total size of all pagefiles on the system plus the size of Physical RAM. _The sum total **Commit Charge** across the entire system cannot exceed this limit._
+[**System Commit Charge Limit**](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory#system-committed-memory:~:text=system%20commit%20limit) (or **System Virtual Memory Limit**) is the sum total size of all pagefiles on the system plus the size of Physical RAM. _The sum total **Commit Charge** across the entire system cannot exceed this limit._
 
 > [!NOTE]
 > In some configurations, Windows will limit the automatic growth of its pagefiles to 3X Physical RAM size, for a total **System Commit Charge Limit** of 4X installed RAM.<br/>
 > The size of system pagefiles can also be [set manually](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows).
 
 <br/>
+
+<a name="OOM" />
 
 ### Out-of-Memory Conditions (OOM) ###
 1. **Commit Charge:** OOM occurs when a requested allocation would cause the sum total Commit Charge across all processes to exceed [the System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit).
@@ -79,6 +87,8 @@ TODO: Tools for these three measurements
 
 <br/>
 
+<a name="standby" />
+
 ### The Standby List: Code and Data Caching ###
 Physical RAM usage can be categorized in various ways, particularly:
 * **Active / In Use:** RAM used by processes, drivers or the operating system.
@@ -93,6 +103,8 @@ Physical RAM usage can be categorized in various ways, particularly:
 > * [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager): &nbsp; Performance > Memory > [Memory composition bar chart](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory)
 
 <br/>
+
+<a name="qanda" />
 
 CONSIDER:<br/>
 A process loads and pages-in a module or data file, then unloads it.<br/>
@@ -111,6 +123,7 @@ A process loads and pages-in a module or data file, then unloads it.<br/>
 > [!CAUTION]
 > Extensive memory usage by a process or driver has _opportunity cost._<br/>
 > Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness via the Standby List.
+
 
 ______________________________________________________________________________________________<br/>
 
