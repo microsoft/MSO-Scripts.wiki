@@ -66,6 +66,8 @@ Virtually all of the **Committed Address Space** is _backed by_ file objects: mo
 > In some configurations, Windows will limit the automatic growth of its pagefiles to 3X Physical RAM size, for a total **System Commit Charge Limit** of 4X installed RAM.<br/>
 > The size of system pagefiles can also be [set manually](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows).
 
+See also: [Commit Charge vs. Committed Address Space](Reference-Set#commit)
+
 <br/>
 
 <a name="OOM" />
@@ -127,7 +129,7 @@ A process loads and pages-in a module or data file, then unloads it.<br/>
 
 TODO:
 
-ETW: Resident Set, Reference Set (Allocated and File), Snapshots
+ETW: Resident Set, Reference Set (Allocated and File), Memory Stats, Commit Charge
 
 Process Explorer
 
