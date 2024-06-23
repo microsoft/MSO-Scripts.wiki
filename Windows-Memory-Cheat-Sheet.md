@@ -128,11 +128,15 @@ A process loads and pages-in a module or data file, then unloads it.<br/>
 
 <br/>
 
+<a name="tools" />
+
 ## MEMORY TOOLS ##
+
+<a name="vmmap" />
 
 ### VMMap ###
 
-VMMap is a Microsoft SysInternals tool which reveals the Windows memory bookkeeping for _one specific process._
+VMMap is a Microsoft [SysInternals](https://sysinternals.com) tool which reveals the Windows memory bookkeeping for _one specific process._
 
 There are many numbers and colors (categories), but each is an essential aspect of per-process memory usage.
 
@@ -140,28 +144,28 @@ There are many numbers and colors (categories), but each is an essential aspect 
 Screenshot of Sysinternals VMMap
 
 **<u>Bar Charts (top)</u>**<br/>
-**Committed:** [Committed Virtual Address Space]() of the process<br/>
-**Private Bytes:** Private [Commit Charge]()\* of the process<br/>
+**Committed:** [Committed Virtual Address Space](https://learn.microsoft.com/en-us/windows/win32/memory/page-state#:~:text=committed%20page%20) of the process<br/>
+**Private Bytes:** Private Commit Charge\* of the process<br/>
 **Working Set:** Physical RAM assigned to the process<br/>
 _Color Legend: see the Type column of the middle table._
 
 **<u>Memory Categories (middle table rows)</u>**<br/>
 **Image:** in-memory representation of an executable module (.exe/.dll)<br/>
-**Mapped File:** data file mapped into memory - [mapfile]()<br/>
-**Shareable\*:** [pagefile-mapped section](), shareable across processes<br/>
+**Mapped File:** data file mapped into memory - [mapfile](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping)<br/>
+**Shareable\*:** [pagefile-mapped section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section), shareable across processes<br/>
 &nbsp;  _In a 64-bit process, 2+ TB in the Size column is likely _reserved_ address space due to [Control Flow Guard](https://learn.microsoft.com/en-us/windows/win32/secbp/control-flow-guard)._<br/>
 **Private Data\*:** memory allocated via VirtualAlloc (except the Windows Heap)<br/>
 **Heap:** memory acquired by the Windows Heap Manager<br/>
-**Managed Heap:** memory acquired by the [CLR Managed Heap]()<br/>
-**Stack:** memory allocated/reserved for each [thread's stack]() (usually 1 MB address space)<br/>
+**Managed Heap:** memory acquired by the [CLR Managed GC Allocator](https://learn.microsoft.com/en-us/dotnet/standard/automatic-memory-management)<br/>
+**Stack:** memory allocated/reserved for each [thread's stack](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-stack-size) (usually 1 MB address space) &nbsp; _Also: [stack guard page](https://devblogs.microsoft.com/oldnewthing/20220203-00/?p=106215)_<br/>
 **Page Table:** Windows memory bookkeeping<br/>
 **Unusable:** Virtual Address Space unusable due to allocation alignment and granularity<br/>
 **Free†:** Virtual Address Space available for allocation
 
 **<u>Memory Characteristic (middle table columns)</u>**<br/>
 **Size:** total Virtual Address Space of the memory region<br/>
-**Committed:** Virtual Address Space in the [Committed state]()<br/>
-**Private\*:** the Private [Commit Charge]() of the memory region (subset of Committed)<br/>
+**Committed:** Virtual Address Space in the [Committed state](https://learn.microsoft.com/en-us/windows/win32/memory/page-state#:~:text=committed%20page%20)<br/>
+**Private\*:** the Private [Commit Charge](#commit) of the memory region (subset of Committed)<br/>
 **Total WS:** the Physical RAM assigned to the region<br/>
 **Private WS:** the Physical RAM which cannot be shared across processes (such as Heap)<br/>
 **Shareable WS:** the Physical RAM which can be shared across processes (such as executable code)<br/>
@@ -172,9 +176,9 @@ _Color Legend: see the Type column of the middle table._
 
 **† The Largest/Free value** is the largest block of contiguous Virtual Address Space available for a single new allocation, loaded module, mapped file, etc. (This is typically a concern only for 32-bit processes, where the total available address space is 4 GB.) For example, if the largest free block is less than 1 MB then thread creation (with a 1 MB stack) will fail.
 
-**\* The Commit Charge** is sometimes subdivided into **Private** and **Shareable** so that when summing across processes (to compare against the [System Commit Charge Limit]()), the Shareable section can avoid double-counting. In VMMap, the Process Commit Charge is the sum of Private Total + Committed Shareable values (middle table).<br/>
+**\* The Commit Charge** is sometimes subdivided into **Private** and **Shareable** so that when summing across processes (to compare against the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit)), the Shareable section can avoid double-counting. In VMMap, the Process Commit Charge is the sum of Private Total + Committed Shareable values (middle table).<br/>
 **Private:** usually allocated via VirtualAlloc (often through the Windows Heap)<br/>
-**Shareable:** usually a [Pagefile-mapped Section]() - a file mapping against the system pagefile, referenced by a shareable handle
+**Shareable:** usually a [Pagefile-mapped Section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section) - a file mapping against the system pagefile, referenced by a shareable handle
 
 __________________________
 
