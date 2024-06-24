@@ -134,9 +134,9 @@ A process loads and pages-in a module or data file, then unloads it.<br/>
 
 <a name="vmmap" />
 
-### VMMap ###
+### VMMap: Per-process Memory Usage ###
 
-VMMap is a Microsoft [SysInternals](https://sysinternals.com) tool which reveals the Windows memory bookkeeping for _one specific process._
+VMMap is a Microsoft [SysInternals](https://learn.microsoft.com/en-us/sysinternals/) tool which reveals the Windows memory bookkeeping for _one specific process._
 
 There are many numbers and colors (categories), but each is an essential aspect of per-process memory usage.
 
@@ -177,11 +177,55 @@ _Color Legend: see the Type column of the middle table._
 **† The Largest/Free value** is the largest block of contiguous Virtual Address Space available for a single new allocation, loaded module, mapped file, etc. (This is typically a concern only for 32-bit processes, where the total available address space is 4 GB.) For example, if the largest free block is less than 1 MB then thread creation (with a 1 MB stack) will fail.
 
 **\* The Commit Charge** is sometimes subdivided into **Private** and **Shareable** so that when summing across processes (to compare against the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit)), the Shareable section can avoid double-counting. In VMMap, the Process Commit Charge is the sum of Private Total + Committed Shareable values (middle table).<br/>
-**Private:** usually allocated via VirtualAlloc (often through the Windows Heap)<br/>
-**Shareable:** usually a [Pagefile-mapped Section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section) - a file mapping against the system pagefile, referenced by a shareable handle
+&nbsp; &nbsp; &#x2022; **Private:** usually allocated via VirtualAlloc (often through the Windows Heap)<br/>
+&nbsp; &nbsp; &#x2022; **Shareable:** usually a [Pagefile-mapped Section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section) - a file mapping against the system pagefile, referenced by a shareable handle
 
+<br/>
+
+<a name="rammap" />
+
+### RAMMap: System-wide Memory Usage ###
+
+RAMMap is another Microsoft [SysInternals](https://learn.microsoft.com/en-us/sysinternals/) tool which gives a snapshot of how Physical RAM is being employed across the system.
+
+![RAMMap Screenshot](https://github.com/microsoft/MSO-Scripts/assets/48113725/dbea43bc-15ea-4010-a418-221624d312a0)<br/>
+Screenshot of SysInternals RAMMap
+
+**<u>Use Counts tab - Columns</u>**<br/>
+**Active:** RAM in the [Working Set]() of process(es) or the system<br/>
+**Standby:** RAM containing cached [code/data cached from disk](#), not part of any Working Set<br/>
+**Modified:** RAM with modified data waiting to be flushed to its backing store on disk before reuse<br/>
+**Zeroed:** RAM cleared of data and available for use<br/>
+**Free:** RAM needing to be cleared or loaded with data before reuse (for security)<br/>
+**Bad:** RAM pages identified as defective and excluded from use
+
+**<u>Use Counts tab - Rows</u>**<br/>
+**Process Private:** RAM which cannot be shared a across processes (heap, stack, etc.)<br/>
+**Shareable:** [Pagefile-backed Section](https://learn.microsoft.com/en-us/previous-versions/ms810613(v=msdn.10)#shared-memory-in-windows-nt), shareable across processes<br/>
+**Mapped File:** [Module Images](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/modules) and [Memory-mapped datafiles](https://learn.microsoft.com/en-us/previous-versions/ms810613(v=msdn.10)#shared-memory-in-windows-nt:~:text=share%20data%20that%20is%20backed%20by%20the%20pagefile)<br/>
+**Paged Pool:** Kernel Memory Manager - pageable to disk<br/>
+**Nonpaged Pool:** Kernel Memory Manager - not pageable to disk<br/>
+**Page Table:** Windows Memory Manager bookkeeping<br/>
+**System PTE:** Page Table Entries for managing virtual memory<br/>
+**Session Private:** [Memory that is private to a particular logged in session](https://techcommunity.microsoft.com/t5/ask-the-performance-team/sessions-desktops-and-windows-stations/ba-p/372473)<br/>
+**Metafile:** [NTFS filesystem metadata](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc781134(v=ws.10)#master-file-table) (_unrelated to .wmf/.emf files_)<br/>
+**Driver Locked:** nonpageable RAM allocated by a kernel driver<br/>
+**Kernel Stack:** RAM used by kernel thread stacks<br/>
+**AWE:** [Address Windowing Extensions](https://learn.microsoft.com/en-us/windows/win32/memory/address-windowing-extensions)<br/>
+**Large Page:** [nonpageable RAM allocated and managed in much larger units](https://learn.microsoft.com/en-us/windows/win32/memory/large-page-support)<br/>
+**Unused:** Mostly zeroed and free RAM
+
+**<u>Processes tab:</u>** RAM usage associated with individual processes. (Only _Private_ memory is part of the [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set).)
+
+**<u>File Summary tab:</u>** RAM containing file/module code/data. (Only _Active_ memory is part of a Working Set.)
+
+**<u>See Also:</u>**
+* [Introduction to the SysInternals Tool: **RAMMap**](https://techcommunity.microsoft.com/t5/ask-the-performance-team/introduction-to-the-new-sysinternals-tool-rammap/ba-p/374717)
+* [**Process Explorer**](https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer) > View > System Information
+* [**Process Explorer** / Memory](https://learn.microsoft.com/en-us/shows/defrag-tools/2-process-explorer#time=09m00s) (Video)
+* [**Resource Monitor**](https://techcommunity.microsoft.com/t5/ask-the-performance-team/using-resource-monitor-to-troubleshoot-windows-performance/ba-p/375008) > Memory tab
+* [**Task Manager**](https://learn.microsoft.com/en-us/shows/inside/task-manager#time=01m37s) > Performance > Memory (Video)
 __________________________
-
 
 <u>TODO:</u>
 
@@ -189,12 +233,11 @@ ETW: Resident Set, Reference Set (Allocated and File), Memory Stats, Commit Char
 
 Process Explorer
 
-RAMMap
-
-VMMap
-
 Task Manager
+__________________________
 
-Modern C++: What You Need to Know (Herb Sutter, Build 2014)<br/>
-Memory Locality often drives Performance<br/>
-https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s
+### More to Explore ###
+
+* [Where did my memory go!?](https://techcommunity.microsoft.com/t5/ask-the-performance-team/mystery-memory-leak-where-did-my-memory-go/ba-p/1675369)
+* [Explore Support and Diagnostic Tools](https://learn.microsoft.com/en-us/training/modules/explore-support-diagnostic-tools/)
+* [Memory Locality often drives Performance!](https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s), _Modern C++: What You Need to Know_, Herb Sutter, Build 2014
