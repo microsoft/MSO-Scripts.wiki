@@ -236,9 +236,6 @@ __________________________
 
 ETW: Resident Set, Reference Set (Allocated and File), Memory Stats, Commit Charge
 
-Process Explorer
-
-Task Manager
 __________________________
 
 ### More to Explore ###
@@ -246,3 +243,4 @@ __________________________
 * [Where did my memory go!?](https://techcommunity.microsoft.com/t5/ask-the-performance-team/mystery-memory-leak-where-did-my-memory-go/ba-p/1675369)
 * [Explore Support and Diagnostic Tools](https://learn.microsoft.com/en-us/training/modules/explore-support-diagnostic-tools/)
 * [Memory Locality often drives Performance!](https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s), _Modern C++: What You Need to Know_, Herb Sutter, Build 2014
+* [CPU Caches and Why You Care](https://www.youtube.com/watch?v=WDIkqP4JbkE), Scott Meyers, code::dive conference 2014
