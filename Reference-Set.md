@@ -69,6 +69,9 @@ See also:<br/>
 * [Windows Memory Cheat Sheet](https://github.com/microsoft/MSO-Scripts/wiki/Windows-Memory-Cheat-Sheet)
 
 ## <u>Screenshots</u> ##
+
+<a name="reference-set" />
+
 **RAM Usage - File**<br/>
 When modules and data files are loaded into memory, they immediately occupy the address space of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read, written, or executed).  _This is Reference Set._
 
@@ -81,7 +84,8 @@ Table of RAM usage associated with file-backed Virtual Memory such as code modul
 >   * MapFile: [Memory Mapped Files](https://docs.microsoft.com/en-us/windows/win32/memory/file-mapping) &nbsp; (Pagefile-mapped Section, see above: RAM Usage - Allocated)<br/>
 >   * MetaFile: Folders and Bookkeeping Structures on Disk<br/>
 > * Description: File Name and Path<br/>
-> * Impacting Stack / Size: "Impact" implies RAM consumption.\* `TODO: TRUE?`
+> * Access Stack: Stackwalk (execution path) leading to RAM being accessed and paged-in.<br/>
+> * Impact Size: Difference in size between the end and the start of the trace (or of the current zoom window). \*<br/>
 
 > \* See: [Windows Memory Sharing](#Sharing): **System View** and **Process View**
 
@@ -103,8 +107,8 @@ Table of RAM usage associated with dynamically allocated Virtual Memory via Heap
 >   * User/Kernel Stack: Committed virtual memory allocated by threads for their stacks.<br/>
 >   * CopyOnWrite/COW: [Writable memory which is initially shared across processes until modified](https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection#copy-on-write-protection), at which point separate copies are created in RAM.<br/>
 >   * PageTable: Windows bookkeeping to manage virtual memory.<br/>
-> * Impacting Size/Stack: "Impacting" implies RAM consumption.\*
- `TODO: TRUE?`<br/>
+> * Access Stack: Stackwalk (execution path) leading to RAM being accessed and paged-in.<br/>
+> * Impact Size: Difference in size between the end and the start of the trace (or of the current zoom window). \*<br/>
 > * Allocation Stack: The execution stack where the virtual memory allocation occurred. (This column is off by default.)<br/>
 > * Size<sub> Sum </sub>: Sum total size of committed virtual memory allocations (virtual memory churn, not necessarily consuming RAM).\* `TRUE?`<br/>
 > * Size<sub> Peak Outstanding </sub>: Maximum total size of unfreed, committed virtual memory allocations (not necessarily consuming RAM), with the time stamp of the peak.\* `TRUE?`
