@@ -230,6 +230,30 @@ Screenshot of SysInternals RAMMap
 * [**Process Explorer** / Memory](https://learn.microsoft.com/en-us/shows/defrag-tools/2-process-explorer#time=09m00s) (Video)
 * [**Resource Monitor**](https://techcommunity.microsoft.com/t5/ask-the-performance-team/using-resource-monitor-to-troubleshoot-windows-performance/ba-p/375008) > Memory tab
 * [**Task Manager**](https://learn.microsoft.com/en-us/shows/inside/task-manager#time=01m37s) > Performance > Memory (Video)
+
+<br/>
+
+<a name="etw" />
+
+### ETW: Event Tracing for Windows ###
+
+ETW provides various ways to capture memory snapshots and traces.
+
+**<u>Memory Stats per process every ½ second</u>**
+
+[Memory Stats](Reference-Set#stats)
+
+**<u>Resident Set: Snapshot of Physical RAM Usage</u>**
+
+[Resident Set](Reference-Set#resident)
+
+**<u>Commit Charge: Trace of Virtual Memory Allocations Charged to the System Pagefile</u>**
+
+[Commit Charge](Reference-Set#ccharge)
+
+**<u>Reference Set: Trace of RAM Acquisition</u>**
+
+[Reference Set](Reference-Set#reference-set)
 __________________________
 
 <u>TODO:</u>
