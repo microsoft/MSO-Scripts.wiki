@@ -178,7 +178,12 @@ _Color Legend: see the Type column of the middle table._
 
 **\* The Commit Charge** is sometimes subdivided into **Private** and **Shareable** so that when summing across processes (to compare against the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit)), the Shareable section can avoid double-counting. In VMMap, the Process Commit Charge is the sum of Private Total + Committed Shareable values (middle table).<br/>
 &nbsp; &nbsp; &#x2022; **Private:** usually allocated via VirtualAlloc (often through the Windows Heap)<br/>
-&nbsp; &nbsp; &#x2022; **Shareable:** usually a [Pagefile-mapped Section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section) - a file mapping against the system pagefile, referenced by a shareable handle
+&nbsp; &nbsp; &#x2022; **Shareable:** usually a [Pagefile-mapped Section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section) - a file mapping against the system pagefile, with a shareable handle
+
+**<u>See Also:</u>**
+* [VMMap - A Peek Inside Virtual Memory](https://techcommunity.microsoft.com/t5/ask-the-performance-team/vmmap-a-peek-inside-virtual-memory/ba-p/374502)
+* [VMMap](https://learn.microsoft.com/en-us/shows/defrag-tools/7-vmmap) (Video)
+* [Process Explorer](https://learn.microsoft.com/en-us/shows/defrag-tools/2-process-explorer#time=39m57s) > Process > Properties > Performance
 
 <br/>
 
