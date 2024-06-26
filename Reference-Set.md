@@ -72,7 +72,7 @@ See also:<br/>
 
 <a name="reference-set" />
 
-**RAM Usage - File**<br/>
+**RAM Usage - File Reference Set**<br/>
 When modules and data files are loaded into memory, they immediately occupy the address space of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read, written, or executed).  _This is Reference Set._
 
 ![RAM Usage - File](https://github.com/microsoft/MSO-Scripts/assets/48113725/0df25f8a-2f0d-4255-ad49-6ed822609200)<br/>
@@ -91,7 +91,7 @@ Table of RAM usage associated with file-backed Virtual Memory such as code modul
 
 <br/>
 
-**RAM Usage - Allocated**<br/>
+**RAM Usage - Allocated / Dynamic Reference Set**<br/>
 When memory is dynamically allocated, it immediately occupies the requested address space.  But RAM is consumed (paged-in) on demand, as the data is read and written.  _This is Reference Set._
 
 ![RAM Usage - Allocated](https://github.com/microsoft/MSO-Scripts/assets/48113725/cfa987f5-b977-4564-96fa-fb3052396b31)<br/>
