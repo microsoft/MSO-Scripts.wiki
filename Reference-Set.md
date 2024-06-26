@@ -85,9 +85,9 @@ Table of RAM usage associated with file-backed Virtual Memory such as code modul
 >   * MetaFile: Folders and Bookkeeping Structures on Disk<br/>
 > * Description: File Name and Path<br/>
 > * Access Stack: Stackwalk (execution path) leading to RAM being accessed and paged-in.<br/>
-> * Impact Size: Difference in size between the end and the start of the trace (or of the current zoom window). \*<br/>
+> * Impact Size\*: Difference in size between the end and the start of the trace (or of the current zoom window).<br/>
 
-> \* See: [Windows Memory Sharing](#Sharing): **System View** and **Process View**
+> **\*** See: [Windows Memory Sharing](#Sharing): **System View** and **Process View**
 
 <br/>
 
@@ -108,19 +108,18 @@ Table of RAM usage associated with dynamically allocated Virtual Memory via Heap
 >   * CopyOnWrite/COW: [Writable memory which is initially shared across processes until modified](https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection#copy-on-write-protection), at which point separate copies are created in RAM.<br/>
 >   * PageTable: Windows bookkeeping to manage virtual memory.<br/>
 > * Access Stack: Stackwalk (execution path) leading to RAM being accessed and paged-in.<br/>
-> * Impact Size: Difference in size between the end and the start of the trace (or of the current zoom window). \*<br/>
-> * Allocation Stack: The execution stack where the virtual memory allocation occurred. (This column is off by default.)<br/>
-> * Size<sub> Sum </sub>: Sum total size of committed virtual memory allocations (virtual memory churn, not necessarily consuming RAM).\* `TRUE?`<br/>
-> * Size<sub> Peak Outstanding </sub>: Maximum total size of unfreed, committed virtual memory allocations (not necessarily consuming RAM), with the time stamp of the peak.\* `TRUE?`
+> * Impact Size\*: Difference in size between the end and the start of the trace (or of the current zoom window).<br/>
+> * Size<sub> Sum</sub>\* : Sum total size of acquired RAM (independent of release) &#x2013; the _memory churn._<br/>
+> * Size<sub> Peak Outstanding</sub>\* : Peak size of acquired RAM, with the time stamp of the peak.
 
-> \* See: [Windows Memory Sharing](#Sharing): **System View** and **Process View**<br/>
+> **\*** See: [Windows Memory Sharing](#Sharing): **System View** and **Process View**<br/>
 > &nbsp; The System/Process Views will differ only in these shareable memory sections (above):<br/>
 > &nbsp; ◦ PFMappedSection (pagefile-backed, memory-mapped section)<br/>
 > &nbsp; ◦ Prefetcher (for optimizing process launch)<br/>
 > &nbsp; ◦ Driver
 
 > [!NOTE]
-> Wherever you see lots of "n/a" in the `Impacting Stack` column, and `Impacting Size` ≈ 0, that is likely virtual address space which was allocated but (mostly) not paged-in. Therefore it has little impact, consuming little RAM.  To see its allocation/origin, open [the View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) (Ctrl+E) and enable the `Allocation Stack` column.
+> Wherever you see lots of "n/a" in the Stack column, open [the View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) (Ctrl+E) and enable another Stack column: Access, Allocation, Impacting Stack
 
 <br/>
 
