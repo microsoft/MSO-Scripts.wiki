@@ -72,7 +72,12 @@ See also:<br/>
 
 <a name="reference-set" />
 
-**RAM Usage - File Reference Set**<br/>
+### Reference Set ###
+
+Run: `TraceMemory Start [-Lean] ...`
+
+**RAM Usage - File Reference Set**
+
 When modules and data files are loaded into memory, they immediately occupy the address space of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read, written, or executed).  _This is Reference Set._
 
 ![RAM Usage - File](https://github.com/microsoft/MSO-Scripts/assets/48113725/0df25f8a-2f0d-4255-ad49-6ed822609200)<br/>
@@ -91,7 +96,8 @@ Table of RAM usage associated with file-backed Virtual Memory such as code modul
 
 <br/>
 
-**RAM Usage - Allocated / Dynamic Reference Set**<br/>
+**RAM Usage - Allocated / Dynamic Reference Set**
+
 When memory is dynamically allocated, it immediately occupies the requested address space.  But RAM is consumed (paged-in) on demand, as the data is read and written.  _This is Reference Set._
 
 ![RAM Usage - Allocated](https://github.com/microsoft/MSO-Scripts/assets/48113725/cfa987f5-b977-4564-96fa-fb3052396b31)<br/>
@@ -125,9 +131,13 @@ Table of RAM usage associated with dynamically allocated Virtual Memory via Heap
 
 <a name="ccharge" />
 
-**Commit Charge**<br/>
+**Commit Charge**
+
 The Commit Charge is the subset of the Committed Virtual Address Space which is charged to (backed by) the system page file.
+
 _Commit Charge, being a class of address space, is only indirectly related to RAM Usage / Reference Set._
+
+Run: `TraceMemory Start [-Lite] ...`
 
 ![Commit Charge Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/c87eaf11-ef31-479c-9097-bd27bf0b1841)<br/>
 > <u>Legend</u>
@@ -145,8 +155,11 @@ _Commit Charge, being a class of address space, is only indirectly related to RA
 
 <a name="stats" />
 
-**Memory Stats - ½ sec**<br/>
-Every ½ second statistics on the various categories of memory usage are captured for all processes running on the system.
+**Memory Stats - ½ sec**
+
+Every ½ second capture statistics on the various categories of memory usage for all processes running on the system.
+
+Run: `TraceMemory Start [-Stats|-Lite] ...`
 
 ![Memory-Stats-Table](https://github.com/microsoft/MSO-Scripts/assets/48113725/fc031cc0-3735-4aa8-be8a-887836c93fc9)<br/>
 > <u>Legend</u>
@@ -158,15 +171,19 @@ Every ½ second statistics on the various categories of memory usage are capture
 > * Virtual Size: The per-process, virtual address space committed or reserved (only relevant for 32-bit processes).
 > * Working Set: The amount of RAM claimed by each process (some of it may be shared across processes).
 > * Private Working Set: The amount of RAM claimed by each process that cannot be shared across processes.
-> * Commit (i.e. Commit Charge): The subset of committed virtual address space charged to (backed by) the system pagefile.
+> * Commit: Private Commit Charge - a subset of committed virtual address space charged to (backed by) the system pagefile, _in MB._
+> * Shared Commit: Shareable Commit Charge - mostly shareable, [pagefile-backed sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section), _in Bytes_.
 
 <br/>
 
 <a name="resident" />
 
-**Resident Set**<br/>
+**Resident Set**
+
 The Resident Set is a snapshot of how physical RAM is currently employed on the system, within the [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or otherwise.<br/>
 It is the set of memory pages that currently reside in physical memory / RAM.
+
+Run: `TraceMemory Start [-Snap] ...`
 
 ![ResidentSet](https://github.com/microsoft/MSO-Scripts/assets/48113725/37183535-da32-4b3d-ae72-97b2dd6f22d2)<br/>
 > <u>Legend</u>
@@ -198,11 +215,11 @@ It is the set of memory pages that currently reside in physical memory / RAM.
 
 > [!IMPORTANT]
 > For the Resident Set view to work correctly, you _must_ launch WPA with -Snap: `TraceMemory View -Snap ...`<br/>
-> If launching WPA directly, you must _omit_ the switch: `-cliprundown`<br/>
+> If launching WPA directly, the Resident Set is part of the _rundown_, so _omit_ the switch: `-cliprundown`<br/>
 > More info, run: `WPA -? "Event Tracing for Windows"`
 
 See also:
-* [RAMMap](https://sysinternals.com/downloads/rammap)
+* [RAMMap](Windows-Memory-Cheat-Sheet#rammap)
 * [Resident Set Definition](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-1#:~:text=the%20Resident%20Set%20is%20the%20set%20of%20pages%20that%20currently%20reside%20in%20physical%20memory%20(RAM))
 
 <br/>
@@ -237,6 +254,6 @@ There is potential for confusion surrounding these two terms, as both may be ref
 > * The Windows Heap constitutes part of the Commit Charge, since its virtual memory is charged to (backed by) the system pagefile.
 > * The runtime code in a module is _not_ part of the Commit Charge, since its virtual memory is backed by the corresponding .exe/.dll file.
 > * A [memory-mapped data file](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping) is _not_ part of the Commit Charge, since its virtual memory is backed by the corresponding data file on disk.
-> * A [pagefile-backed section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections) constitutes part of the Commit Charge, since it is backed by the system pagefile.
+> * A [pagefile-backed section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section) constitutes part of the Commit Charge, since it is backed by the system pagefile.
 
 See also: [Windows Memory Cheat Sheet](Windows-Memory-Cheat-Sheet)
