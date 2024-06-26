@@ -56,15 +56,14 @@ Every page of a process's Address Space is in [one of three states](https://lear
 * **Reserved:** inaccessible until explicitly allocated
 * **Free:** unallocated and inaccessible
 
-Virtually all of the **Committed Address Space** is _backed by_ file objects: modules, data files, [the system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#:~:text=page%20files%20extend)
+Virtually all of the **Committed Address Space** is _backed by_ file objects: modules, data files, or [the system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#:~:text=page%20files%20extend)
 
 [**Commit Charge**](https://en.wikipedia.org/wiki/Commit_charge) is the subset of the **Committed Address Space** in each process _backed by_ (_charged to_) the system pagefile.
 
 [**System Commit Charge Limit**](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory#system-committed-memory:~:text=system%20commit%20limit) (or **System Virtual Memory Limit**) is the sum total size of all pagefiles on the system plus the size of Physical RAM. _The sum total **Commit Charge** across the entire system cannot exceed this limit._
 
 > [!NOTE]
-> In some configurations, Windows will limit the automatic growth of its pagefiles to 3X Physical RAM size, for a total **System Commit Charge Limit** of 4X installed RAM.<br/>
-> The size of system pagefiles can also be [set manually](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows).
+> In some configurations, Windows will limit the automatic growth of its pagefiles to 3X Physical RAM size, for a total **System Commit Charge Limit** of 4X installed RAM. The size of system pagefiles can also be [set manually](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows).
 
 See also: [Commit Charge vs. Committed Address Space](Reference-Set#commit)
 
@@ -75,9 +74,7 @@ See also: [Commit Charge vs. Committed Address Space](Reference-Set#commit)
 ### Out-of-Memory Conditions (OOM) ###
 1. **Commit Charge:** OOM occurs when a requested allocation would cause the sum total Commit Charge across all processes to exceed [the System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit).
 2. **Virtual Address Space:** OOM occurs when there is no contiguous range within the Address Space of a process available to satisfy an allocation request. (Typically for a 32-bit process.)
-3. **Physical RAM:** OOM faults _almost never_ occur due to insufficient RAM. Nevertheless, excessive paging due to system-wide demands on limited Physical RAM can cause substantial slowdowns.
-
-TODO: Tools for these three measurements
+3. **Physical RAM:** OOM failures _almost never_ occur due to insufficient RAM. Nevertheless, excessive paging due to system-wide demands on limited Physical RAM can cause substantial slowdowns.
 
 > [!IMPORTANT]
 > TRUE or FALSE?<br/>
@@ -136,7 +133,7 @@ A process loads and pages-in a module or data file, then unloads it.<br/>
 
 ### VMMap: Per-process Memory Usage ###
 
-VMMap is a Microsoft [SysInternals](https://learn.microsoft.com/en-us/sysinternals/) tool which reveals the Windows memory bookkeeping for _one specific process._
+[VMMap](https://sysinternals.com/downloads/vmmap) is a Microsoft [SysInternals](https://learn.microsoft.com/en-us/sysinternals/) tool which reveals the Windows memory bookkeeping for _one specific process._
 
 There are many numbers and colors (categories), but each is an essential aspect of per-process memory usage.
 
@@ -152,7 +149,7 @@ _Color Legend: see the Type column of the middle table._
 **<u>Memory Categories (middle table rows)</u>**<br/>
 **Image:** in-memory representation of an executable module (.exe/.dll)<br/>
 **Mapped File:** data file mapped into memory - [mapfile](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping)<br/>
-**Shareable\*:** [pagefile-mapped section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section), shareable across processes<br/>
+**Shareable\*:** [pagefile-backed section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section), shareable across processes<br/>
 &nbsp;  _In a 64-bit process, 2+ TB in the Size column is likely _reserved_ address space due to [Control Flow Guard](https://learn.microsoft.com/en-us/windows/win32/secbp/control-flow-guard)._<br/>
 **Private Data\*:** memory allocated via VirtualAlloc (except the Windows Heap)<br/>
 **Heap:** memory acquired by the Windows Heap Manager<br/>
@@ -178,7 +175,7 @@ _Color Legend: see the Type column of the middle table._
 
 **\* The Commit Charge** is sometimes subdivided into **Private** and **Shareable** so that when summing across processes (to compare against the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit)), the Shareable section can avoid double-counting. In VMMap, the Process Commit Charge is the sum of Private Total + Committed Shareable values (middle table).<br/>
 &nbsp; &nbsp; &#x2022; **Private:** usually allocated via VirtualAlloc (often through the Windows Heap)<br/>
-&nbsp; &nbsp; &#x2022; **Shareable:** usually a [Pagefile-mapped Section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section) - a file mapping against the system pagefile, with a shareable handle
+&nbsp; &nbsp; &#x2022; **Shareable:** usually a [Pagefile-backed Section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section) - a file mapping against the system pagefile, with a shareable handle
 
 **<u>See Also:</u>**
 * [VMMap - A Peek Inside Virtual Memory](https://techcommunity.microsoft.com/t5/ask-the-performance-team/vmmap-a-peek-inside-virtual-memory/ba-p/374502)
@@ -191,7 +188,7 @@ _Color Legend: see the Type column of the middle table._
 
 ### RAMMap: System-wide Memory Usage ###
 
-RAMMap is another Microsoft [SysInternals](https://learn.microsoft.com/en-us/sysinternals/) tool which gives a snapshot of how Physical RAM is being employed across the system.
+[RAMMap](https://sysinternals.com/downloads/rammap) is another Microsoft [SysInternals](https://learn.microsoft.com/en-us/sysinternals/) tool which gives a snapshot of how Physical RAM is being employed across the system.
 
 ![RAMMap Screenshot](https://github.com/microsoft/MSO-Scripts/assets/48113725/dbea43bc-15ea-4010-a418-221624d312a0)<br/>
 Screenshot of SysInternals RAMMap
@@ -258,7 +255,11 @@ __________________________
 
 <u>TODO:</u>
 
-ETW: Resident Set, Reference Set (Allocated and File), Memory Stats, Commit Charge
+Topic: Memory and Performance
+* Mark Russinovich's quote
+* The Time/Space Tradeoff
+* Paging
+* Caching
 
 __________________________
 
