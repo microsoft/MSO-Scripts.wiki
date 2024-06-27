@@ -134,8 +134,10 @@ Table of RAM usage associated with dynamically allocated Virtual Memory via Heap
 **Commit Charge**
 
 The Commit Charge is the subset of the Committed Virtual Address Space which is charged to (backed by) the system page file.
+The sum total Commit Charge across the system cannot exceed the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory).
 
-_Commit Charge, being a class of address space, is only indirectly related to RAM Usage / Reference Set._
+_Commit Charge, being a class of address space, is only indirectly related to RAM Usage / Reference Set._<br/>
+See: [Commit Charge vs. Committed Address Space](#commit)
 
 Run: `TraceMemory Start [-Lite] ...`
 
@@ -180,8 +182,7 @@ Run: `TraceMemory Start [-Stats|-Lite] ...`
 
 **Resident Set**
 
-The Resident Set is a snapshot of how physical RAM is currently employed on the system, within the [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or otherwise.<br/>
-It is the set of memory pages that currently reside in physical memory / RAM.
+The Resident Set is a snapshot of how physical RAM is currently employed on the system, within the [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or otherwise. It is the set of memory pages that currently reside in physical memory / RAM.
 
 Run: `TraceMemory Start [-Snap] ...`
 
@@ -224,7 +225,7 @@ See also:
 
 <br/>
 
-<a name="Commit" />
+<a name="commit" />
 
 ### What is "Commit"? &nbsp; Commit Charge vs. Committed Address Space ##
 There is potential for confusion surrounding these two terms, as both may be referred to as "Commit."
