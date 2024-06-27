@@ -45,7 +45,7 @@ In order for this system to work:
    - **Pagefile-backed Section:** a range of memory backed by the system pagefile, with a handle which may be shared across processes.
    - **Copy-on-Write:** data originally loaded from and backed by a file/module on disk, but forked to a private copy when modified.
 
-<br/>
+__________________________
 
 <a name="commit" />
 
@@ -67,7 +67,7 @@ Virtually all of the **Committed Address Space** is _backed by_ file objects: mo
 
 See also: [Commit Charge vs. Committed Address Space](Reference-Set#commit)
 
-<br/>
+__________________________
 
 <a name="OOM" />
 
@@ -84,7 +84,7 @@ See also: [Commit Charge vs. Committed Address Space](Reference-Set#commit)
 >
 > The Desktop OS makes use of otherwise unused RAM to improve system responsiveness through a cache called the **Standby List.**
 
-<br/>
+__________________________
 
 <a name="standby" />
 
@@ -105,7 +105,7 @@ Physical RAM usage can be categorized in various ways, particularly:
 
 <a name="qanda" />
 
-CONSIDER:<br/>
+**CONSIDER:**<br/>
 A process loads and pages-in a module or data file, then unloads it.<br/>
 **Q:** Where does that code/data go, once unloaded?<br/>
 **A:** It goes to the **Standby List**: RAM containing cached code/data awaiting future use.
@@ -123,7 +123,7 @@ A process loads and pages-in a module or data file, then unloads it.<br/>
 > Extensive memory usage by a process or driver has _opportunity cost._<br/>
 > Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness via the Standby List.
 
-<br/>
+__________________________
 
 <a name="tools" />
 
@@ -182,7 +182,7 @@ _Color Legend: see the Type column of the middle table._
 * [VMMap](https://learn.microsoft.com/en-us/shows/defrag-tools/7-vmmap) (Video)
 * [Process Explorer](https://learn.microsoft.com/en-us/shows/defrag-tools/2-process-explorer#time=39m57s) > Process > Properties > Performance
 
-<br/>
+__________________________
 
 <a name="rammap" />
 
@@ -228,7 +228,7 @@ Screenshot of SysInternals RAMMap
 * [**Resource Monitor**](https://techcommunity.microsoft.com/t5/ask-the-performance-team/using-resource-monitor-to-troubleshoot-windows-performance/ba-p/375008) > Memory tab
 * [**Task Manager**](https://learn.microsoft.com/en-us/shows/inside/task-manager#time=01m37s) > Performance > Memory (Video)
 
-<br/>
+__________________________
 
 <a name="etw" />
 
@@ -251,21 +251,26 @@ The [Commit Charge](Reference-Set#ccharge) is the subset of the Committed Virtua
 **<u>Reference Set: Trace of RAM Acquisition</u>**
 
 [Reference Set](Reference-Set#reference-set) is a trace and accounting of RAM acquisition by each process over a time interval.
+
 __________________________
 
-<u>TODO:</u>
-
-Topic: Memory and Performance
+## Memory and Performance ##
+TODO
 * Mark Russinovich's quote
+"Out of CPU, memory and disk, memory [RAM] is typically the most important for overall system performance. The more, the better." -[Mark Russinovich](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674)
 * The Time/Space Tradeoff
 * Paging
 * Caching
 
+See: [Memory Locality often drives Performance!](https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s), _Modern C++: What You Need to Know_, Herb Sutter, Build 2014
+
+See [CPU Caches and Why You Care](https://www.youtube.com/watch?v=WDIkqP4JbkE), Scott Meyers, code::dive conference 2014
+
 __________________________
 
-### More to Explore ###
+## More to Explore ##
 
 * [Where did my memory go!?](https://techcommunity.microsoft.com/t5/ask-the-performance-team/mystery-memory-leak-where-did-my-memory-go/ba-p/1675369)
 * [Explore Support and Diagnostic Tools](https://learn.microsoft.com/en-us/training/modules/explore-support-diagnostic-tools/)
-* [Memory Locality often drives Performance!](https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s), _Modern C++: What You Need to Know_, Herb Sutter, Build 2014
-* [CPU Caches and Why You Care](https://www.youtube.com/watch?v=WDIkqP4JbkE), Scott Meyers, code::dive conference 2014
+* [Pushing the Limits of Windows: Physical Memory](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674)
+* [Pushing the Limits of Windows: Virtual Memory](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-virtual-memory/ba-p/723750)
