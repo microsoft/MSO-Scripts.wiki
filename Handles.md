@@ -93,3 +93,11 @@ Task Manager: columns showing three types of Windows handles/objects
 
 ![Process Explorer Kernel Handles](https://github.com/microsoft/MSO-Scripts/assets/48113725/576b92ae-b8e4-4b5a-bc4d-90d7715c9f68)<br/>
 Process Explorer Kernel Handles
+
+<br/>
+
+### See Also: ###
+
+* [Pushing the Limits of Windows: Handles](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-handles/ba-p/723848)
+* [Pushing the Limits of Windows: User Objects](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-user-and-gdi-objects-8211-part-1/ba-p/723881)
+* [Pushing the Limits of Windows: GDI Objects](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-user-and-gdi-objects-8211-part-2/ba-p/723897)
