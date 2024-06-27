@@ -133,7 +133,7 @@ Table of RAM usage associated with dynamically allocated Virtual Memory via Heap
 
 **Commit Charge**
 
-The Commit Charge is the subset of the Committed Virtual Address Space which is charged to (backed by) the system page file.
+The Commit Charge is the subset of the Committed Virtual Address Space which is charged to (backed by) the system pagefile.
 The sum total Commit Charge across the system cannot exceed the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory).
 
 _Commit Charge, being a class of address space, is only indirectly related to RAM Usage / Reference Set._<br/>
@@ -146,7 +146,7 @@ Run: `TraceMemory Start [-Lite] ...`
 > * Commit Type:
 >   * Win32 Heap - The address space of the Windows Heap.
 >   * Virtual Alloc - The address space otherwise allocated through VirtualAlloc.
->   * PFMappedSection - The address space [memory-mapped against the system page file](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections) (with a shareable handle).
+>   * PFMappedSection - The address space [memory-mapped against the system pagefile](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections) (with a shareable handle).
 >   * Copy on Write - The address space which is shareable across processes until modified, when a separate copy is created.
 > * Count/Size<sub> Sum </sub>: The sum total count and size of commit charge memory allocations (_the churn_).
 > * Count/Size<sub> Peak Outstanding </sub>: The aggregate count and size of unfreed commit charge allocations at their peak, with the time stamp.
@@ -234,11 +234,11 @@ There is potential for confusion surrounding these two terms, as both may be ref
   * **Committed:** Allocated & accessible. When accessed, the corresponding data will be demand-paged-in to occupy the address space.
   * **Reserved:** Not free to allocate and cannot be accessed (until explicitly committed).
   * **Free:** Cannot be accessed until allocated.
-* **Commit Charge:** the subset of the Committed Address Space which is charged to (backed by) the system page file.
+* **Commit Charge:** the subset of the Committed Address Space which is charged to (backed by) the system pagefile.
 
 > [!IMPORTANT]
 > This totality of the Commit Charge across all processes cannot grow to be greater than the available [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory),
-> which is the sum of the size of the System Page File(s) plus the size of usable Physical RAM.
+> which is the sum of the size of the System Pagefile(s) plus the size of usable Physical RAM.
 > Else the Windows Virtual Memory Allocator will throw Out-Of-Memory errors.
 
 <br/>
@@ -247,7 +247,7 @@ There is potential for confusion surrounding these two terms, as both may be ref
 > Every committed memory region across all processes gets fully paged-in and modified (if writeable).<br/>
 > Then it all gets paged-out.<br/>
 > **Q:** Where does it all page-out to?<br/>
-> **A:** The part of it which would page-out to the system page file is the **Commit Charge**: the subset of the Committed Address Space which is charged to (backed by) the System Page File.<br/>
+> **A:** The part of it which would page-out to the system pagefile is the **Commit Charge**: the subset of the Committed Address Space which is charged to (backed by) the System Pagefile.<br/>
 > <br/>
 > If the Commit Charge were to grow without bounds then eventually there could be nowhere for it to page-out to, resulting in a _blue-screen virtual memory failure._ For this reason the system-wide bookkeeping happens at allocation-time to prevent over-committing.<br/>
 > <br/>
