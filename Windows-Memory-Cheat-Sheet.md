@@ -173,7 +173,7 @@ _Color Legend: see the Type column of the middle table._
 
 **† The Largest/Free value** is the largest block of contiguous Virtual Address Space available for a single new allocation, loaded module, mapped file, etc. (This is typically a concern only for 32-bit processes, where the total available address space is 4 GB.) For example, if the largest free block is less than 1 MB then thread creation (with a 1 MB stack) will fail.
 
-**\* The Commit Charge** is sometimes subdivided into **Private** and **Shareable** so that when summing across processes (to compare against the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit)), the Shareable section can avoid double-counting. In VMMap, the Process Commit Charge is the sum of Private Total + Committed Shareable values (middle table).<br/>
+**\* The Commit Charge** is sometimes subdivided into **Private** and **Shareable** so that when summing across processes (to compare against the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit)), the Shareable section can avoid double-counting. In VMMap, the Process Commit Charge is roughly the sum of Private Total + Committed Shareable values (middle table).<br/>
 &nbsp; &nbsp; &#x2022; **Private:** usually allocated via VirtualAlloc (often through the Windows Heap)<br/>
 &nbsp; &nbsp; &#x2022; **Shareable:** usually a [Pagefile-backed Section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section) - a file mapping against the system pagefile, with a shareable handle
 
@@ -238,19 +238,19 @@ ETW provides various ways to capture memory snapshots and traces.
 
 **<u>Memory Stats per process every ½ second</u>**
 
-[Memory Stats](Reference-Set#stats)
+Every ½ second [capture statistics](Reference-Set#stats) on the various categories of memory usage for all running processes: Working Set, Commit Charge, Process Virtual Size
 
 **<u>Resident Set: Snapshot of Physical RAM Usage</u>**
 
-[Resident Set](Reference-Set#resident)
+The [Resident Set](Reference-Set#resident) is a detailed snapshot of how physical RAM is currently employed on the system and distributed across the running processes, including the modules and data files.
 
-**<u>Commit Charge: Trace of Virtual Memory Allocations Charged to the System Pagefile</u>**
+**<u>Commit Charge: Trace of charges to the System Pagefile</u>**
 
-[Commit Charge](Reference-Set#ccharge)
+The [Commit Charge](Reference-Set#ccharge) is the subset of the Committed Virtual Address Space which is charged to (backed by) the system page file. The sum total Commit Charge across the system cannot exceed the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory).
 
 **<u>Reference Set: Trace of RAM Acquisition</u>**
 
-[Reference Set](Reference-Set#reference-set)
+[Reference Set](Reference-Set#reference-set) is a trace and accounting of RAM acquisition by each process over a time interval.
 __________________________
 
 <u>TODO:</u>
