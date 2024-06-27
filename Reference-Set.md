@@ -236,7 +236,7 @@ There is potential for confusion surrounding these two terms, as both may be ref
 * **Commit Charge:** the subset of the Committed Address Space which is charged to (backed by) the system page file.
 
 > [!IMPORTANT]
-> This totality of the Commit Charge across all processes cannot grow to be greater than the available [System Commit Charge](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory),
+> This totality of the Commit Charge across all processes cannot grow to be greater than the available [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory),
 > which is the sum of the size of the System Page File(s) plus the size of usable Physical RAM.
 > Else the Windows Virtual Memory Allocator will throw Out-Of-Memory errors.
 
