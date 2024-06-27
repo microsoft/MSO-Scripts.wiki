@@ -255,17 +255,23 @@ The [Commit Charge](Reference-Set#ccharge) is the subset of the Committed Virtua
 __________________________
 
 ## Memory and Performance ##
+"Out of CPU, memory and disk, memory [RAM] is typically the most important for overall system performance. The more, the better."<br/>
+-[Mark Russinovich](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674)
+
 TODO
-* Mark Russinovich's quote
-"Out of CPU, memory and disk, memory [RAM] is typically the most important for overall system performance. The more, the better." -[Mark Russinovich](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674)
 * The Time/Space Tradeoff
 * Paging
 * Caching
+* Data Locality
+* Code Locality
+
+[PGO](https://devblogs.microsoft.com/cppblog/profile-guided-optimization-pgo-under-the-hood/)
 
 See: [Memory Locality often drives Performance!](https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s), _Modern C++: What You Need to Know_, Herb Sutter, Build 2014
 
 See [CPU Caches and Why You Care](https://www.youtube.com/watch?v=WDIkqP4JbkE), Scott Meyers, code::dive conference 2014
 
+See [Native Code Performance and Memory](https://www.youtube.com/watch?v=kUpKE2F2lHc), Eric Brumer, Build 2013
 __________________________
 
 ## More to Explore ##
