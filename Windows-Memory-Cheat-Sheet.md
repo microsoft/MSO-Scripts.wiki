@@ -236,27 +236,27 @@ __________________________
 
 ETW provides various ways to capture memory snapshots and traces.
 
-**<u>Memory Stats per process every ½ second</u>**
+**<u>Memory Stats:</u>** per process every ½ second
 
 Every ½ second [capture statistics](Reference-Set#stats) on the various categories of memory usage for all running processes: Working Set, Commit Charge, Process Virtual Size
 
-**<u>Resident Set: Snapshot of Physical RAM Usage</u>**
+**<u>Resident Set:</u>** snapshot of physical RAM usage
 
-The [Resident Set](Reference-Set#resident) is a detailed snapshot of how physical RAM is currently employed on the system and distributed across the running processes, including the modules and data files.
+The [Resident Set](Reference-Set#resident) is a detailed, single snapshot of how physical RAM is currently employed on the system and distributed across the running processes, including the modules and data files.
 
-**<u>Commit Charge: Trace of charges to the System Pagefile</u>**
+**<u>Commit Charge:</u>** trace of charges to the System Pagefile
 
-The [Commit Charge](Reference-Set#ccharge) is the subset of the Committed Virtual Address Space which is charged to (backed by) the system page file. The sum total Commit Charge across the system cannot exceed the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory).
+The [Commit Charge](Reference-Set#ccharge) is the subset of the Committed Virtual Address Space which is charged to (backed by) the system pagefile. The sum total Commit Charge across the system cannot exceed the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory).
 
-**<u>Reference Set: Trace of RAM Acquisition</u>**
+**<u>Reference Set:</u>** trace of RAM acquisition
 
-[Reference Set](Reference-Set#reference-set) is a trace and accounting of RAM acquisition by each process over a time interval.
+[Reference Set](Reference-Set#reference-set) is a trace and accounting of RAM acquisition on demand by each process over a time interval.
 
 __________________________
 
 ## Memory and Performance ##
-"Out of CPU, memory and disk, memory [RAM] is typically the most important for overall system performance. The more, the better."<br/>
--[Mark Russinovich](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674)
+> "Out of CPU, memory and disk, memory [RAM] is typically the most important for overall system performance. The more, the better."<br/>
+-[Mark Russinovich](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674#toc-hId-1717272885:~:text=memory%20is%20typically%20the%20most%20important)
 
 TODO
 * The Time/Space Tradeoff
@@ -265,7 +265,7 @@ TODO
 * Data Locality
 * Code Locality
 
-[PGO](https://devblogs.microsoft.com/cppblog/profile-guided-optimization-pgo-under-the-hood/)
+Profile Guided Optimization (PGO) - [Basic Block Optimization](https://learn.microsoft.com/en-us/cpp/build/profile-guided-optimizations#:~:text=Basic%20Block%20Optimization) or [Basic Block Reordering](https://devblogs.microsoft.com/cppblog/pogo/#:~:text=Basic%20Block%20Reordering)
 
 See: [Memory Locality often drives Performance!](https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s), _Modern C++: What You Need to Know_, Herb Sutter, Build 2014
 
