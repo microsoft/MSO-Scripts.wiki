@@ -14,14 +14,14 @@ What follows is a definitive, step-by-step guide to understanding, measuring, an
 
 2. Every process's _entire_ Virtual Address Space is _potentially_ populated with Virtualized RAM (containing code/data).
 
-But the total Virtualized RAM in use across all processes may easily exceed the installed, Physical RAM on the device.<br/>
-Therefore...
+&nbsp; But the total Virtualized RAM in use across all processes may easily exceed the installed, Physical RAM on the device.<br/>
+&nbsp; Therefore...
 
 3. 'Memory' in Windows is _demand-paged:_<br/>
    - Loading a module, mapping a data file, or allocating a range of memory is simply a _bookkeeping event._
    - The corresponding code/data is paged-into the address space of the process _only as it is accessed_ (read or written) by the executing program.
 
-In order for this system to work:
+&nbsp; In order for this system to work:
 
 4. Every memory object in a process's address space is _backed by_ or _charged to_ a corresponding file on disk, where code/data is also stored.
    - Code and Data in a module image is (mostly) _backed by_ the module on disk.
@@ -45,8 +45,9 @@ In order for this system to work:
    - **Pagefile-backed Section:** a range of memory backed by the system pagefile, with a handle which may be shared across processes.
    - **Copy-on-Write:** data originally loaded from and backed by a file/module on disk, but forked to a private copy when modified.
 
-__________________________
+<br/>
 
+__________________________
 <a name="commit" />
 
 ### Committed Address Space and "Commit Charge" ###
@@ -60,29 +61,38 @@ Virtually all of the **Committed Address Space** is _backed by_ file objects: mo
 
 [**Commit Charge**](https://en.wikipedia.org/wiki/Commit_charge) is the subset of the **Committed Address Space** in each process _backed by_ (_charged to_) the system pagefile.
 
-[**System Commit Charge Limit**](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory#system-committed-memory:~:text=system%20commit%20limit) (or **System Virtual Memory Limit**) is the sum total size of all pagefiles on the system plus the size of Physical RAM. _The sum total **Commit Charge** across the entire system cannot exceed this limit._
+[**System Commit Charge Limit**](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory#system-committed-memory:~:text=system%20commit%20limit) (or **System Virtual Memory Limit**) is the sum total size of all pagefiles on the system plus the size of Available Physical RAM. _The sum total **Commit Charge** across the entire system cannot exceed this limit._
+
+<br/>
 
 > [!NOTE]
 > In some configurations, Windows will limit the automatic growth of its pagefiles to 3X Physical RAM size, for a total **System Commit Charge Limit** of 4X installed RAM. The size of system pagefiles can also be [set manually](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows).
 
 See also: [Commit Charge vs. Committed Address Space](Reference-Set#commit)
 
+<br/>
+
 __________________________
 
 <a name="OOM" />
 
 ### Out-of-Memory Conditions (OOM) ###
+
 1. **Commit Charge:** OOM occurs when a requested allocation would cause the sum total Commit Charge across all processes to exceed [the System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit).
-2. **Virtual Address Space:** OOM occurs when there is no contiguous range within the Address Space of a process available to satisfy an allocation request. (Typically for a 32-bit process.)
-3. **Physical RAM:** OOM failures _almost never_ occur due to insufficient RAM. Nevertheless, excessive paging due to system-wide demands on limited Physical RAM can cause substantial slowdowns.
+
+2. **Virtual Address Space:** OOM occurs when there is no contiguous range within the Virtual Address Space of a process available to satisfy an allocation request. (Typically for a 32-bit process: 4 GB max)
+
+3. **Physical RAM:** OOM failures _almost never_ occur due to insufficient RAM. Nevertheless, excessive paging due to system-wide demands on limited Physical RAM can cause [substantial slowdowns](#performance).
 
 > [!IMPORTANT]
 > TRUE or FALSE?<br/>
 > **Unused Memory is _Wasted Memory._**
-> * **Application:** FALSE - RAM unused by an application is _not wasted_.
-> * **Operating System:** TRUE - The OS should put _all installed RAM_ to good use.
+> * **Application:** FALSE - RAM left unused by an application is _not wasted_.
+> * **Operating System:** TRUE - The OS should put _all Physical RAM_ to good use.
 >
-> The Desktop OS makes use of otherwise unused RAM to improve system responsiveness through a cache called the **Standby List.**
+> The Desktop OS makes use of otherwise unused RAM to improve system responsiveness through a cache called the [Standby List](#standby).
+
+<br/>
 
 __________________________
 
@@ -96,32 +106,80 @@ Physical RAM usage can be categorized in various ways, particularly:
 * **Zeroed:** RAM containing 0000 and ready for use.
 * **Free:** RAM needing to be zeroed or loaded with data before use.
 
-> [!NOTE]
-> See the current Physical RAM usage using:
-> * [RAMMap](https://sysinternals.com/downloads/rammap): &nbsp; 'Use Counts' tab
-> * [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager): &nbsp; Performance > Memory > [Memory composition bar chart](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory)
-
 <br/>
 
 <a name="qanda" />
 
 **CONSIDER:**<br/>
 A process loads and pages-in a module or data file, then unloads it.<br/>
-**Q:** Where does that code/data go, once unloaded?<br/>
-**A:** It goes to the **Standby List**: RAM containing cached code/data awaiting future use.
+**Q:** &nbsp;Where does that code/data go, once unloaded?<br/>
+**A:** &nbsp;It goes to the **Standby List**: RAM containing cached code/data awaiting future use.
 
-**Q:** What about a system service which speculatively preloads code/data into unused RAM (Standby List) to improve responsiveness?<br/>
-**A:** This is the [SysMain (SuperFetch)](https://answers.microsoft.com/en-us/windows/forum/all/what-is-sysmain-and-why-does-it-sometimes-use-a/1ec873ab-ae92-4935-96a2-b32c691d247a) system service, active on Desktop versions of Windows.
+**Q:** &nbsp;What about a system service which speculatively preloads code/data from disk into unused RAM (Standby List) to improve responsiveness?<br/>
+**A:** &nbsp;This is the [SysMain (SuperFetch)](https://answers.microsoft.com/en-us/windows/forum/all/what-is-sysmain-and-why-does-it-sometimes-use-a/1ec873ab-ae92-4935-96a2-b32c691d247a) system service, active on Desktop versions of Windows.
 
-**Q:** Can I see what code/data is currently in this 'Standby List'?<br/>
-**A:** Yes: [RAMMap](https://sysinternals.com/downloads/rammap) > File Summary tab > Standby column
+**Q:** &nbsp;Can I see what code/data is currently in this 'Standby List'?<br/>
+**A:** &nbsp;Yes: [RAMMap](https://sysinternals.com/downloads/rammap) > File Summary tab > Standby column
 
-**Q:** Does the 'Standby List' _compete_ with my application for available RAM?<br/>
-**A:** NO. Its RAM is released whenever needed elsewhere. Lowest priority data is released first.
+**Q:** &nbsp;Does the 'Standby List' _compete_ with my application for available RAM?<br/>
+**A:** &nbsp;**No!** Its RAM is released whenever needed elsewhere. Lowest priority data is released first.
 
 > [!CAUTION]
 > Extensive memory usage by a process or driver has _opportunity cost._<br/>
 > Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness via the Standby List.
+
+> [!NOTE]
+> See the current Physical RAM usage using:
+> * [RAMMap](https://sysinternals.com/downloads/rammap): &nbsp; 'Use Counts' tab
+> * [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager): &nbsp; Performance > Memory > [Memory composition bar chart](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory)
+> * [Resource Monitor](https://techcommunity.microsoft.com/t5/ask-the-performance-team/using-resource-monitor-to-troubleshoot-windows-performance/ba-p/375008#:~:text=physical%20memory): &nbsp; Memory tab > Physical Memory bar chart
+> * [ETW - Resident Set](Reference-Set#resident): &nbsp;a snapshot of physical RAM usage
+
+<br/>
+
+__________________________
+
+<a name="performance" />
+
+## Memory and Performance ##
+
+> "Out of CPU, memory and disk, memory [RAM] is typically the most important for overall system performance. The more, the better."<br/>
+-[Mark Russinovich](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674#toc-hId-1717272885:~:text=memory%20is%20typically%20the%20most%20important)
+
+Memory virtualization and caching are transparent to the application as it executes. But that transparency cannot hide substantial **latency and slowdowns** when memory is accessed haphazardly or inefficiently.
+
+#### Memory is fastest when its usage is <u>Limited</u>, <u>Local</u>, and <u>Sequential</u>. ####
+
+1. **Limited:**
+   * **Data-filled RAM requires time and energy to write and read.** Therefore, in general, _the greater the Working Set (RAM usage) of a process, the slower it launches and runs._  ([Time/Space Tradeoff](https://en.wikipedia.org/wiki/Space%E2%80%93time_tradeoff) describes a narrow set of algorithms where using _more_ memory can sometimes result in _faster_ execution. _So measure it!_)
+   * **Memory usage has _opportunity costs._** Large amounts of RAM used by an application could have been used by Windows' [Standby List](#standby) (file cache) to improve system responsiveness.
+   * **[Memory Pressure](https://techcommunity.microsoft.com/t5/ask-the-performance-team/an-overview-of-troubleshooting-memory-issues/ba-p/372673#:~:text=memory%20pressure) induces [paging delays](https://techcommunity.microsoft.com/t5/ask-the-performance-team/an-overview-of-troubleshooting-memory-issues-part-two/ba-p/372679#:~:text=Page%20Faults%2e)** when the Memory Manager must _trim_ Physical RAM from other processes to satisfy new demands.
+
+2. **Local:**
+   * **Data Locality** organizes data elements to be cached and accessed together, speeding execution by reducing latency.
+   * **Code Locality** uses tools (such as PGO) to optimize code layout so as to load fewer memory pages along common execution paths.<br/>
+   _See: Profile Guided Optimization (PGO) - [Basic Block Optimization](https://learn.microsoft.com/en-us/cpp/build/profile-guided-optimizations#:~:text=Basic%20Block%20Optimization) or [Basic Block Reordering](https://devblogs.microsoft.com/cppblog/pogo/#:~:text=Basic%20Block%20Reordering)_
+
+3. **Sequential:**<br/>
+   Sequential data access is _far faster_ than random access. This is true for accessing data on disk ([SDD or HDD](https://support.microsoft.com/en-us/windows/all-about-ssd-hdd-and-storage-types-9c6c7c59-7d1c-4611-9ba9-676d53cc0ff1)), in RAM, and via CPU caches. (cf. [Burst Mode](https://www.techopedia.com/definition/298/burst-mode))<br/>
+   * **Disk:** To test your own disk's Sequential vs. Random Access speed, run (Admin): `winsat -read -seq` _and_ `winsat -read -ran`
+   * **RAM:** Physical RAM delivers data usually in 64-byte blocks (cache lines), and [adjacent blocks in rapid succession via Burst Mode](https://www.youtube.com/watch?v=9BjVUmaXaCQ&t=413s).
+   * **CPU:** Modern CPUs predict regular, sequential data access patterns [to prefetch the caches](https://en.wikipedia.org/wiki/Cache_prefetching#:~:text=Data%20prefetching%20fetches%20data%20before%20it%20is%20needed).
+
+   _Therefore, traversing data structures which rely on 'pointer chasing' to access separately allocated nodes (eg. linked lists, trees, ...) may be **far slower** than traversing adjacent array elements. (!)_
+
+* **Practical Guidance** (Video):
+
+   * **[Memory Locality often drives Performance!](https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s)**, _Modern C++: What You Need to Know_, Herb Sutter, Build 2014<br/>
+   _"Assume your CPU has a prefetcher. If you're not using it, your code is not as efficient as it could be!"_ (0:40:39)
+
+   * **[CPU Caches and Why You Care](https://www.youtube.com/watch?v=WDIkqP4JbkE&t=47s)**, Scott Meyers, code::dive conference 2014<br/>
+   _"CPU caches ultimately determine the performance of your program. It does not matter what programming language you are using. ..."_ (0:00:51)
+
+   * **[Native Code Performance and Memory](https://www.youtube.com/watch?v=kUpKE2F2lHc)**, Eric Brumer, Build 2013<br/>
+   _"Memory really matters: Working Set, Caching, Spatial and Temporal Locality of Access."_ (0:01:29)
+
+<br/>
 
 __________________________
 
@@ -182,6 +240,8 @@ _Color Legend: see the Type column of the middle table._
 * [VMMap](https://learn.microsoft.com/en-us/shows/defrag-tools/7-vmmap) (Video)
 * [Process Explorer](https://learn.microsoft.com/en-us/shows/defrag-tools/2-process-explorer#time=39m57s) > Process > Properties > Performance
 
+<br/>
+
 __________________________
 
 <a name="rammap" />
@@ -225,8 +285,10 @@ Screenshot of SysInternals RAMMap
 * [Introduction to the SysInternals Tool: **RAMMap**](https://techcommunity.microsoft.com/t5/ask-the-performance-team/introduction-to-the-new-sysinternals-tool-rammap/ba-p/374717)
 * [**Process Explorer**](https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer) > View > System Information
 * [**Process Explorer** / Memory](https://learn.microsoft.com/en-us/shows/defrag-tools/2-process-explorer#time=09m00s) (Video)
-* [**Resource Monitor**](https://techcommunity.microsoft.com/t5/ask-the-performance-team/using-resource-monitor-to-troubleshoot-windows-performance/ba-p/375008) > Memory tab
+* [**Resource Monitor**](https://techcommunity.microsoft.com/t5/ask-the-performance-team/using-resource-monitor-to-troubleshoot-windows-performance/ba-p/375008#:~:text=physical%20memory): Memory tab
 * [**Task Manager**](https://learn.microsoft.com/en-us/shows/inside/task-manager#time=01m37s) > Performance > Memory (Video)
+
+<br/>
 
 __________________________
 
@@ -252,43 +314,8 @@ The [Commit Charge](Reference-Set#ccharge) is the subset of the Committed Virtua
 
 [Reference Set](Reference-Set#reference-set) is a trace and accounting of RAM acquisition on demand by each process over a time interval.
 
-__________________________
+<br/>
 
-<a name="performance" />
-
-## Memory and Performance ##
-> "Out of CPU, memory and disk, memory [RAM] is typically the most important for overall system performance. The more, the better."<br/>
--[Mark Russinovich](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674#toc-hId-1717272885:~:text=memory%20is%20typically%20the%20most%20important)
-
-Memory virtualization and caching are transparent to the application as it executes. But that transparency cannot hide substantial **latency and slowdowns** when memory is accessed haphazardly or inefficiently.
-
-Memory is fastest when its usage is **Limited, Local, and Sequential**.
-
-1. **Limited:**
-   * **Data-filled RAM requires time and energy to write and read.** Therefore, in general, _the greater the Working Set (RAM usage) of a process, the slower it launches and runs._  ([Time/Space Tradeoff](https://en.wikipedia.org/wiki/Space%E2%80%93time_tradeoff) describes a narrow set of algorithms where using _more_ memory can sometimes result in _faster_ execution. _So measure it!_)
-   * **Memory usage has _opportunity costs._** Large amounts of RAM used by an application could have been used by Windows' [Standby List](#standby) (file cache) to improve system responsiveness.
-   * **[Memory Pressure](https://techcommunity.microsoft.com/t5/ask-the-performance-team/an-overview-of-troubleshooting-memory-issues/ba-p/372673#:~:text=memory%20pressure) induces [paging delays](https://techcommunity.microsoft.com/t5/ask-the-performance-team/an-overview-of-troubleshooting-memory-issues-part-two/ba-p/372679#:~:text=Page%20Faults%2e)** when the Memory Manager must _trim_ Physical RAM from other processes to satisfy new demands.
-
-2. **Local:**
-   * **Data Locality** organizes data elements to be cached and accessed together, speeding execution by reducing latency.
-   * **Code Locality** uses tools (such as PGO) to optimize code layout so as to load fewer memory pages along common execution paths.<br/>
-   _See: Profile Guided Optimization (PGO) - [Basic Block Optimization](https://learn.microsoft.com/en-us/cpp/build/profile-guided-optimizations#:~:text=Basic%20Block%20Optimization) or [Basic Block Reordering](https://devblogs.microsoft.com/cppblog/pogo/#:~:text=Basic%20Block%20Reordering)_
-
-3. **Sequential:**<br/>
-   Sequential data access is _far faster_ than random access. This is true for accessing data on disk ([SDD or HDD](https://support.microsoft.com/en-us/windows/all-about-ssd-hdd-and-storage-types-9c6c7c59-7d1c-4611-9ba9-676d53cc0ff1)), in RAM, and via CPU caches. (cf. [Burst Mode](https://www.techopedia.com/definition/298/burst-mode))<br/>
-   * **Disk:** To test your own disk's Sequential vs. Random Access speed, run (Admin): `winsat -read -seq` _and_ `winsat -read -ran`
-   * **RAM:** Physical RAM delivers data usually in 64-byte blocks (cache lines), and [adjacent blocks in rapid succession via Burst Mode](https://www.youtube.com/watch?v=9BjVUmaXaCQ&t=413s).
-   * **CPU:** Modern CPUs predict regular, sequential data access patterns [to prefetch the caches](https://en.wikipedia.org/wiki/Cache_prefetching#:~:text=Data%20prefetching%20fetches%20data%20before%20it%20is%20needed).
-
-   _Therefore, traversing data structures which rely on 'pointer chasing' to access separately allocated nodes (eg. linked lists, trees, ...) may be **far slower** than traversing adjacent array elements. (!)_
-
-* **Practical Guidance** (Video):
-   * **[Memory Locality often drives Performance!](https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s)**, _Modern C++: What You Need to Know_, Herb Sutter, Build 2014<br/>
-   _"Assume your CPU has a prefetcher. If you're not using it, your code is not as efficient as it could be!"_ (0:40:39)
-   * **[CPU Caches and Why You Care](https://www.youtube.com/watch?v=WDIkqP4JbkE&t=47s)**, Scott Meyers, code::dive conference 2014<br/>
-   _"CPU caches ultimately determine the performance of your program. It does not matter what programming language you are using. ..."_ (0:00:51)
-   * **[Native Code Performance and Memory](https://www.youtube.com/watch?v=kUpKE2F2lHc)**, Eric Brumer, Build 2013<br/>
-   _"Memory really matters: Working Set, Caching, Spatial and Temporal Locality of Access."_ (0:01:29)
 __________________________
 
 ## More to Explore ##
