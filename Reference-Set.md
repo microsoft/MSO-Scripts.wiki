@@ -5,6 +5,8 @@ Thus, Virtual Address Space is _allocated_, but Virtualized RAM is _demand-paged
 
 Here we focus mostly on tracing RAM usage as its corresponding code/data is paged-in on demand.
 
+<br/>
+
 ## <u>Quick Start</u> ##
   * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
   _Close as many applications as possible._<br/>
@@ -25,6 +27,8 @@ Here we focus mostly on tracing RAM usage as its corresponding code/data is page
   List all options:
   * _MSO-Scripts_\\`TraceMemory -?`
 
+<br/>
+
 ## <u>The Long Story</u> ##
 ### Measuring RAM Usage ###
 The two most common ways to measure RAM usage in Windows are [Working Set and Reference Set](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set):
@@ -43,6 +47,8 @@ It is different from Working Set in several ways:
 > See also:
 > * [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set)<br/>
 > * [Reference Set](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set)<br/>
+
+<br/>
 
 <a name="Sharing" />
 
@@ -67,6 +73,8 @@ The Commit Charge is not a measure of RAM usage but a measure of Committed Virtu
 See also:<br/>
 * [Commit Charge vs. Committed Address Space](#Commit)
 * [Windows Memory Cheat Sheet](https://github.com/microsoft/MSO-Scripts/wiki/Windows-Memory-Cheat-Sheet)
+
+<br/>
 
 ## <u>Screenshots</u> ##
 
@@ -225,6 +233,8 @@ See also:
 
 <br/>
 
+___________________
+
 <a name="commit" />
 
 ### What is "Commit"? &nbsp; Commit Charge vs. Committed Address Space ##
@@ -257,4 +267,6 @@ There is potential for confusion surrounding these two terms, as both may be ref
 > * A [memory-mapped data file](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping) is _not_ part of the Commit Charge, since its virtual memory is backed by the corresponding data file on disk.
 > * A [pagefile-backed section](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections#:~:text=page%2dfile%2dbacked%20section) constitutes part of the Commit Charge, since it is backed by the system pagefile.
 
-See also: [Windows Memory Cheat Sheet](Windows-Memory-Cheat-Sheet)
+<br/>
+
+See also: [**Windows Memory Cheat Sheet**](Windows-Memory-Cheat-Sheet)
