@@ -39,7 +39,7 @@ In order for this system to work:
    - **Soft Page-in:** page(s) of RAM are _already cached_ with code/data, or contain zeros, upon entering the process's address space.
    - **Working Set:** the system's accounting of how RAM is currently assigned to each process.
    - **Trimming:** removing Virtualized RAM from one or more processes so that it may be used elsewhere. (This reduces the Working Set.)
-   - **Memory Pressure:** demand for Virtualized RAM which exceeds available Physical RAM, requiring trimming.
+   - **Memory Pressure:** demand for Virtualized RAM which exceeds available Physical RAM, [requiring trimming](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set).
    - **Image:** the in-memory representation of an executable module on disk (.exe/.dll).
    - **Section:** the in-memory representation of a data file on disk. A [memory-mapped file, or file mapping](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping).
    - **Pagefile-backed Section:** a range of memory backed by the system pagefile, with a handle which may be shared across processes.
@@ -254,29 +254,47 @@ The [Commit Charge](Reference-Set#ccharge) is the subset of the Committed Virtua
 
 __________________________
 
+<a name="performance" />
+
 ## Memory and Performance ##
 > "Out of CPU, memory and disk, memory [RAM] is typically the most important for overall system performance. The more, the better."<br/>
 -[Mark Russinovich](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674#toc-hId-1717272885:~:text=memory%20is%20typically%20the%20most%20important)
 
-TODO
-* The Time/Space Tradeoff
-* Paging
-* Caching
-* Data Locality
-* Code Locality
+Memory virtualization and caching are transparent to the application as it executes. But that transparency cannot hide substantial **latency and slowdowns** when memory is accessed haphazardly or inefficiently.
 
-Profile Guided Optimization (PGO) - [Basic Block Optimization](https://learn.microsoft.com/en-us/cpp/build/profile-guided-optimizations#:~:text=Basic%20Block%20Optimization) or [Basic Block Reordering](https://devblogs.microsoft.com/cppblog/pogo/#:~:text=Basic%20Block%20Reordering)
+Memory is fastest when its usage is **Limited, Local, and Sequential**.
 
-See: [Memory Locality often drives Performance!](https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s), _Modern C++: What You Need to Know_, Herb Sutter, Build 2014
+1. **Limited:**
+   * **Data-filled RAM requires time and energy to write and read.** Therefore, in general, _the greater the Working Set (RAM usage) of a process, the slower it launches and runs._  ([Time/Space Tradeoff](https://en.wikipedia.org/wiki/Space%E2%80%93time_tradeoff) describes a narrow set of algorithms where using _more_ memory can sometimes result in _faster_ execution. _So measure it!_)
+   * **Memory usage has _opportunity costs._** Large amounts of RAM used by an application could have been used by Windows' [Standby List](#standby) (file cache) to improve system responsiveness.
+   * **[Memory Pressure](https://techcommunity.microsoft.com/t5/ask-the-performance-team/an-overview-of-troubleshooting-memory-issues/ba-p/372673#:~:text=memory%20pressure) induces [paging delays](https://techcommunity.microsoft.com/t5/ask-the-performance-team/an-overview-of-troubleshooting-memory-issues-part-two/ba-p/372679#:~:text=Page%20Faults%2e)** when the Memory Manager must _trim_ Physical RAM from other processes to satisfy new demands.
 
-See [CPU Caches and Why You Care](https://www.youtube.com/watch?v=WDIkqP4JbkE), Scott Meyers, code::dive conference 2014
+2. **Local:**
+   * **Data Locality** organizes data elements to be cached and accessed together, speeding execution by reducing latency.
+   * **Code Locality** uses tools (such as PGO) to optimize code layout so as to load fewer memory pages along common execution paths.<br/>
+   _See: Profile Guided Optimization (PGO) - [Basic Block Optimization](https://learn.microsoft.com/en-us/cpp/build/profile-guided-optimizations#:~:text=Basic%20Block%20Optimization) or [Basic Block Reordering](https://devblogs.microsoft.com/cppblog/pogo/#:~:text=Basic%20Block%20Reordering)_
 
-See [Native Code Performance and Memory](https://www.youtube.com/watch?v=kUpKE2F2lHc), Eric Brumer, Build 2013
+3. **Sequential:**<br/>
+   Sequential data access is _far faster_ than random access. This is true for accessing data on disk ([SDD or HDD](https://support.microsoft.com/en-us/windows/all-about-ssd-hdd-and-storage-types-9c6c7c59-7d1c-4611-9ba9-676d53cc0ff1)), in RAM, and via CPU caches. (cf. [Burst Mode](https://www.techopedia.com/definition/298/burst-mode))<br/>
+   * **Disk:** To test your own disk's Sequential vs. Random Access speed, run (Admin): `winsat -read -seq` _and_ `winsat -read -ran`
+   * **RAM:** Physical RAM delivers data usually in 64-byte blocks (cache lines), and [adjacent blocks in rapid succession via Burst Mode](https://www.youtube.com/watch?v=9BjVUmaXaCQ&t=413s).
+   * **CPU:** Modern CPUs predict regular, sequential data access patterns [to prefetch the caches](https://en.wikipedia.org/wiki/Cache_prefetching#:~:text=Data%20prefetching%20fetches%20data%20before%20it%20is%20needed).
+
+   _Therefore, traversing data structures which rely on 'pointer chasing' to access separately allocated nodes (eg. linked lists, trees, ...) may be **far slower** than traversing adjacent array elements. (!)_
+
+* **Practical Guidance** (Video):
+   * **[Memory Locality often drives Performance!](https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s)**, _Modern C++: What You Need to Know_, Herb Sutter, Build 2014<br/>
+   _"Assume your CPU has a prefetcher. If you're not using it, your code is not as efficient as it could be!"_ (0:40:39)
+   * **[CPU Caches and Why You Care](https://www.youtube.com/watch?v=WDIkqP4JbkE&t=47s)**, Scott Meyers, code::dive conference 2014<br/>
+   _"CPU caches ultimately determine the performance of your program. It does not matter what programming language you are using. ..."_ (0:00:51)
+   * **[Native Code Performance and Memory](https://www.youtube.com/watch?v=kUpKE2F2lHc)**, Eric Brumer, Build 2013<br/>
+   _"Memory really matters: Working Set, Caching, Spatial and Temporal Locality of Access."_ (0:01:29)
 __________________________
 
 ## More to Explore ##
 
 * [Where did my memory go!?](https://techcommunity.microsoft.com/t5/ask-the-performance-team/mystery-memory-leak-where-did-my-memory-go/ba-p/1675369)
-* [Explore Support and Diagnostic Tools](https://learn.microsoft.com/en-us/training/modules/explore-support-diagnostic-tools/)
 * [Pushing the Limits of Windows: Physical Memory](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674)
 * [Pushing the Limits of Windows: Virtual Memory](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-virtual-memory/ba-p/723750)
+* [Physical and Virtual Memory in Windows 10](https://answers.microsoft.com/en-us/windows/forum/all/physical-and-virtual-memory-in-windows-10/e36fb5bc-9ac8-49af-951c-e7d39b979938)
+* [Explore Support and Diagnostic Tools](https://learn.microsoft.com/en-us/training/modules/explore-support-diagnostic-tools/)
