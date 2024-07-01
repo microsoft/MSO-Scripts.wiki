@@ -21,6 +21,8 @@ In brief:
 
 <br/>
 
+<a name="contents" />
+
 ## Contents ##
 
 * [The Windows Memory Manager](#MemoryManager)
@@ -198,7 +200,7 @@ Memory virtualization and caching are transparent to the application as it execu
 
 2. **Local:**
    * **Data Locality** organizes data elements to be cached and accessed together, speeding execution by reducing latency.
-   * **Code Locality** uses tools (such as PGO) to optimize code layout so as to load fewer memory pages along common execution paths.<br/>
+   * **Code Locality** requires tools (such as PGO) to optimize code layout so as to load fewer memory pages along common execution paths.<br/>
    _See: Profile Guided Optimization (PGO) - [Basic Block Optimization](https://learn.microsoft.com/en-us/cpp/build/profile-guided-optimizations#:~:text=Basic%20Block%20Optimization) or [Basic Block Reordering](https://devblogs.microsoft.com/cppblog/pogo/#:~:text=Basic%20Block%20Reordering)_
 
 3. **Sequential:**<br/>
