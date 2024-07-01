@@ -1,31 +1,66 @@
-## UNDER CONSTRUCTION ##
+## The Short Story ##
 
-"Memory" is an ambiguous term, with various meanings, classes and categories that are often misunderstood.<br/>
+"Memory" is an ambiguous term, with various classes and categories that are often misunderstood.
 
-What follows is a definitive, step-by-step guide to understanding, measuring, and tracing Windows Memory Management.
+What follows is a definitive, step-by-step guide to understanding, measuring, and tracing Windows Memory.
+
+In brief:
+- Windows provides to each running Process a private **Virtual Address Space** entirely filled with available **Virtualized RAM**.
+
+- To facilitate virtualization, every object in **Virtual Memory** is _backed by_ (_charged to_) a corresponding file on disk: module, data file, or **pagefile**.
+
+- **Out-of-Memory** occurs after **a)** a process's Virtual Address Space is fully allocated, or **b)** when the system's **pagefile** is fully committed.
+
+- **Memory Pressure** occurs when demands for **Virtualized RAM** exceed the available **Physical RAM**, causing delays due to **paging** (repurposing Physical RAM).
+
+- Windows uses unoccupied **Physical RAM** as a file cache called the **Standby List** to improve system and application responsiveness.
+
+- **Memory Latency** is an underappreciated source of execution slowness. Memory is fastest when its usage is **limited**, **local**, and **sequential**.
+
+- Various **Software Tools** exist to measure and attribute memory usage. **Event Tracing for Windows (ETW)** can trace memory activity over time and identify the responsible code.
+
+<br/>
+
+## Contents ##
+
+* [The Windows Memory Manager](#MemoryManager)
+* [Committed Address Space and Commit Charge](#commit)
+* [Out-of-Memory Conditions (OOM)](#OOM)
+* [The Standby List: Code and Data Caching](#standby)
+* [Memory and Performance](#performance)
+* [Memory Tools](#tools)
+  * [Snapshot of Process Memory Usage](#vmmap) (VMMap, etc.)
+  * [Snapshot of System RAM Usage](#rammap) (RAMMap, etc.)
+  * [ETW Traces of Memory Usage](#etw)
+* [More to Explore](#explore)
+<br/>
+
+__________________________
+
+## The Long Story ##
 
 <a name="MemoryManager" />
 
 **The Windows Memory Manager provides for the following:**
 
 1. Every process gets its own private Virtual Address Space:
-   - For 32-bit Process:   4 GB = 2^32 = ~4.3 billion  bytes / addresses, [maximum](https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases#memory-and-address-space-limits)
-   - For 64-bit Process: 128 TB = 2^47 = ~140 trillion bytes / available addresses
+   - For 32-bit Process: &nbsp; &nbsp; 4 GB = 2<sup>32</sup> = ~4.3 billion  bytes / addresses, [maximum](https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases#memory-and-address-space-limits)
+   - For 64-bit Process: 128 TB = 2<sup>47</sup> = ~140 trillion bytes / available addresses
 
 2. Every process's _entire_ Virtual Address Space is _potentially_ populated with Virtualized RAM (containing code/data).
 
 &nbsp; But the total Virtualized RAM in use across all processes may easily exceed the installed, Physical RAM on the device.<br/>
 &nbsp; Therefore...
 
-3. 'Memory' in Windows is _demand-paged:_<br/>
+3. 'Memory' in Windows is _demand-paged:_
    - Loading a module, mapping a data file, or allocating a range of memory is simply a _bookkeeping event._
    - The corresponding code/data is paged-into the address space of the process _only as it is accessed_ (read or written) by the executing program.
 
 &nbsp; In order for this system to work:
 
 4. Every memory object in a process's address space is _backed by_ or _charged to_ a corresponding file on disk, where code/data is also stored.
-   - Code and Data in a module image is (mostly) _backed by_ the module on disk.
-   - A Memory Mapped File is _backed by_ its corresponding file on disk.
+   - Code and Data in a module image is (mostly) _backed by_ the module on disk (.exe/.dll).
+   - A [Memory Mapped File](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping) is _backed by_ its corresponding file on disk.
    - Other memory allocations are _backed by_ and _charged to_ the [system pagefile](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage#:~:text=paging%20file%20on%20disk).
 
 <a name="definitions" />
@@ -35,19 +70,20 @@ What follows is a definitive, step-by-step guide to understanding, measuring, an
    - **Memory Page:** a unit of memory management. RAM and Address Space are managed as (usually) 4 KB pages.
    - **Paging (Swapping):** moving code/data into and out of a process's address space via [Virtualized RAM](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage).
    - **System Pagefile:** backing file(s) for virtualized data not otherwise backed by a module or data file. Usually: c:\pagefile.sys
-   - **Hard Page-in:** page(s) of RAM must be populated with code/data _from disk_ before entering the process's address space.
-   - **Soft Page-in:** page(s) of RAM are _already cached_ with code/data, or contain zeros, upon entering the process's address space.
-   - **Working Set:** the system's accounting of how RAM is currently assigned to each process.
-   - **Trimming:** removing Virtualized RAM from one or more processes so that it may be used elsewhere. (This reduces the Working Set.)
-   - **Memory Pressure:** demand for Virtualized RAM which exceeds available Physical RAM, [requiring trimming](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set).
+   - **Hard Page Fault:** page(s) of RAM must be [populated with code/data _from disk_](https://techcommunity.microsoft.com/t5/ask-the-performance-team/the-basics-of-page-faults/ba-p/373120#:~:text=hard%20page%20faults%20and%20soft%20page%20faults) before entering the process's address space.
+   - **Soft Page Fault:** page(s) of RAM are _already cached_ with code/data, or contain zeros, upon entering the process's address space.
+   - **Working Set:** the system's accounting of [how RAM is currently assigned](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) to each process.
+   - **Trimming:** removing Physical RAM from one or more processes so that it may be used elsewhere. (This reduces thef Working Set.)
+   - **Memory Pressure:** demand for Virtualized RAM exceeds available Physical RAM, [requiring trimming](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set).
    - **Image:** the in-memory representation of an executable module on disk (.exe/.dll).
    - **Section:** the in-memory representation of a data file on disk. A [memory-mapped file, or file mapping](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping).
    - **Pagefile-backed Section:** a range of memory backed by the system pagefile, with a handle which may be shared across processes.
-   - **Copy-on-Write:** data originally loaded from and backed by a file/module on disk, but forked to a private copy when modified.
+   - **Copy-on-Write:** data originally loaded from and backed by a file or module on disk, but forked to a private copy when modified.
 
 <br/>
 
 __________________________
+
 <a name="commit" />
 
 ### Committed Address Space and "Commit Charge" ###
@@ -61,7 +97,9 @@ Virtually all of the **Committed Address Space** is _backed by_ file objects: mo
 
 [**Commit Charge**](https://en.wikipedia.org/wiki/Commit_charge) is the subset of the **Committed Address Space** in each process _backed by_ (_charged to_) the system pagefile.
 
-[**System Commit Charge Limit**](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory#system-committed-memory:~:text=system%20commit%20limit) (or **System Virtual Memory Limit**) is the sum total size of all pagefiles on the system plus the size of Available Physical RAM. _The sum total **Commit Charge** across the entire system cannot exceed this limit._
+[**System Commit Charge Limit**](https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory#system-committed-memory:~:text=system%20commit%20limit) (or **System Virtual Memory Limit**) is the sum total size of all pagefiles on the system plus the size of Available Physical RAM.
+
+_The sum total **Commit Charge** across the entire system cannot exceed the **System Commit Charge Limit**._
 
 <br/>
 
@@ -102,7 +140,7 @@ __________________________
 Physical RAM usage can be categorized in various ways, particularly:
 * **Active / In Use:** RAM used by processes, drivers or the operating system.
 * **Modified:** RAM whose contents must be flushed to disk before being reused.
-* **Standby:** RAM containing cached code/data not currently in use.
+* **Standby:** RAM containing cached code/data not currently in use. &#x25C4; &#x25C4; &#x25C4;
 * **Zeroed:** RAM containing 0000 and ready for use.
 * **Free:** RAM needing to be zeroed or loaded with data before use.
 
@@ -111,7 +149,8 @@ Physical RAM usage can be categorized in various ways, particularly:
 <a name="qanda" />
 
 **CONSIDER:**<br/>
-A process loads and pages-in a module or data file, then unloads it.<br/>
+A process loads and pages-in a module or data file, then unloads it.
+
 **Q:** &nbsp;Where does that code/data go, once unloaded?<br/>
 **A:** &nbsp;It goes to the **Standby List**: RAM containing cached code/data awaiting future use.
 
@@ -126,7 +165,9 @@ A process loads and pages-in a module or data file, then unloads it.<br/>
 
 > [!CAUTION]
 > Extensive memory usage by a process or driver has _opportunity cost._<br/>
-> Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness via the Standby List.
+> Stage 1: Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness via the Standby List.
+> Stage 2: Using large amounts of RAM in one process can causing [trimming and paging](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set) in others, inducing delays.<br/>
+> Stage 3: When two or more processes or drivers compete for a substantial fraction of available Physical RAM, [thrashing](https://en.wikipedia.org/wiki/Memory_paging#Thrashing) may occur, slowing the system substantially.
 
 > [!NOTE]
 > See the current Physical RAM usage using:
@@ -151,7 +192,7 @@ Memory virtualization and caching are transparent to the application as it execu
 #### Memory is fastest when its usage is <u>Limited</u>, <u>Local</u>, and <u>Sequential</u>. ####
 
 1. **Limited:**
-   * **Data-filled RAM requires time and energy to write and read.** Therefore, in general, _the greater the Working Set (RAM usage) of a process, the slower it launches and runs._  ([Time/Space Tradeoff](https://en.wikipedia.org/wiki/Space%E2%80%93time_tradeoff) describes a narrow set of algorithms where using _more_ memory can sometimes result in _faster_ execution. _So measure it!_)
+   * **Data-filled RAM requires time and energy to write and read.** Therefore, in general, _the greater the Working Set (RAM usage) of a process, the slower it launches and runs._  ([Time/Space Tradeoff](https://en.wikipedia.org/wiki/Space%E2%80%93time_tradeoff) describes a narrow set of algorithms where using _more_ memory can sometimes result in _faster_ execution. _[So measure it](#tools)!_)
    * **Memory usage has _opportunity costs._** Large amounts of RAM used by an application could have been used by Windows' [Standby List](#standby) (file cache) to improve system responsiveness.
    * **[Memory Pressure](https://techcommunity.microsoft.com/t5/ask-the-performance-team/an-overview-of-troubleshooting-memory-issues/ba-p/372673#:~:text=memory%20pressure) induces [paging delays](https://techcommunity.microsoft.com/t5/ask-the-performance-team/an-overview-of-troubleshooting-memory-issues-part-two/ba-p/372679#:~:text=Page%20Faults%2e)** when the Memory Manager must _trim_ Physical RAM from other processes to satisfy new demands.
 
@@ -298,25 +339,27 @@ __________________________
 
 ETW provides various ways to capture memory snapshots and traces.
 
-**<u>Memory Stats:</u>** per process every ½ second
+**<u>Memory Stats</u>:** per process every ½ second
 
 Every ½ second [capture statistics](Reference-Set#stats) on the various categories of memory usage for all running processes: Working Set, Commit Charge, Process Virtual Size
 
-**<u>Resident Set:</u>** snapshot of physical RAM usage
+**<u>Resident Set</u>:** snapshot of physical RAM usage
 
 The [Resident Set](Reference-Set#resident) is a detailed, single snapshot of how physical RAM is currently employed on the system and distributed across the running processes, including the modules and data files.
 
-**<u>Commit Charge:</u>** trace of charges to the System Pagefile
+**<u>Commit Charge</u>:** trace of charges to the System Pagefile
 
 The [Commit Charge](Reference-Set#ccharge) is the subset of the Committed Virtual Address Space which is charged to (backed by) the system pagefile. The sum total Commit Charge across the system cannot exceed the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory).
 
-**<u>Reference Set:</u>** trace of RAM acquisition
+**<u>Reference Set</u>:** trace of RAM acquisition
 
 [Reference Set](Reference-Set#reference-set) is a trace and accounting of RAM acquisition on demand by each process over a time interval.
 
 <br/>
 
 __________________________
+
+<a name="explore" />
 
 ## More to Explore ##
 
