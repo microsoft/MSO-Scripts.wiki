@@ -9,11 +9,11 @@ In brief:
 
 - To facilitate virtualization, every object in **Virtual Memory** is _backed by_ (_charged to_) a corresponding file on disk: module, data file, or **pagefile**.
 
-- **Out-of-Memory** occurs after **a)** a process's Virtual Address Space is fully allocated, or **b)** when the system's **pagefile** is fully committed.
+- **Out-of-Memory** occurs after **a)** a process's Virtual Address Space is fully allocated, or **b)** the system's **pagefile** is fully committed.
 
-- **Memory Pressure** occurs when demands for **Virtualized RAM** exceed the available **Physical RAM**, causing delays due to **paging** (repurposing Physical RAM).
+- **Memory Pressure** occurs when demands for **Virtualized RAM** exceed the available **Physical RAM**, causing delays due to **paging** (disk I/O to repurpose Physical RAM).
 
-- Windows uses unoccupied **Physical RAM** as a file cache called the **Standby List** to improve system and application responsiveness.
+- Windows uses otherwise unoccupied **Physical RAM** as a file cache called the **Standby List** to improve system and application responsiveness.
 
 - **Memory Latency** is an underappreciated source of execution slowness. Memory is fastest when its usage is **limited**, **local**, and **sequential**.
 
@@ -211,7 +211,7 @@ Memory virtualization and caching are transparent to the application as it execu
 
    _Therefore, traversing data structures which rely on 'pointer chasing' to access separately allocated nodes (eg. linked lists, trees, ...) may be **far slower** than traversing adjacent array elements. (!)_
 
-* **Practical Guidance** (Video):
+* **Practical Guidance** (Videos):
 
    * **[Memory Locality often drives Performance!](https://www.youtube.com/watch?v=TJHgp1ugKGM&t=1410s)**, _Modern C++: What You Need to Know_, Herb Sutter, Build 2014<br/>
    _"Assume your CPU has a prefetcher. If you're not using it, your code is not as efficient as it could be!"_ (0:40:39)
