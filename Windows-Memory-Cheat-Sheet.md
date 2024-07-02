@@ -370,3 +370,7 @@ __________________________
 * [Pushing the Limits of Windows: Virtual Memory](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-virtual-memory/ba-p/723750)
 * [Physical and Virtual Memory in Windows 10](https://answers.microsoft.com/en-us/windows/forum/all/physical-and-virtual-memory-in-windows-10/e36fb5bc-9ac8-49af-951c-e7d39b979938)
 * [Explore Support and Diagnostic Tools](https://learn.microsoft.com/en-us/training/modules/explore-support-diagnostic-tools/)
+* [Mysteries of Memory Management Revealed (Part 1: Virtual Memory)](https://www.youtube.com/watch?v=AjTl53I_qzY) (Tech-Ed 2011 Video)
+* [Mysteries of Memory Management Revealed (Part 2: Physical Memory)](https://www.youtube.com/watch?v=6KZdNsq1YV4) (Tech-Ed 2011 Video)
+* [SysInternals Video Library](https://www.youtube.com/playlist?list=PL96F5PDvO1HHuVewlKWQDzzTUrhMm-wGS) (Video Playlist)
+* [SysInternals at 25](https://www.youtube.com/playlist?list=PL96F5PDvO1HHRbaGiDmcI0v92nb4yIcm3) (Video Playlist)
