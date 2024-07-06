@@ -59,10 +59,12 @@ On occasion you need more visibility into a trace's symbol information, perhaps 
 * WPA's **'Symbols Hub'** table (Windows menu) lists symbols found within the trace, filterable by name or by status.
 * WPA's **'Images' (Modules)** table lists each module per process with detailed information.
 * WPA does not launch, or is acting strangely: reset its caches.<br/>
-Run the script: `ResetWPA [-All]`
+Run the script: _MSO-Scripts_\\`ResetWPA [-All]`
 * WPA fails to download a very large symbol file. Could it have timed out?<br/>
 Set the environment variable (in seconds): `set SYMSRV_HTTP_RECEIVE_TIMEOUT=240`
-* [SymChk](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-symchk) finds and downloads PDB symbol files for specific modules.
+* **GetSymbols†** finds and downloads symbols of modules referenced within a given ETW Trace Log (.ETL):
+  * Run: _MSO-Scripts_\\`BETA\GetSymbols.bat /?`
+* [SymChk](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-symchk) finds and downloads PDB symbol files for specific modules on your machine:
   * Get SymChk.exe : [Install _only_ the Windows WDK](https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk#download-icon-for-wdk-step-3-install-wdk).<br/>
 Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
   * Ensure the environment variable: [_NT_SYMBOL_PATH](https://learn.microsoft.com/en-us/windows/win32/debug/using-symsrv#setting-the-symbol-path)<br/>
