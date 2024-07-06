@@ -73,18 +73,25 @@ Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
 <a name="deeper"/>
 
 ## Digging Deeper ##
-[XPerf.exe](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-toolkit-technical-reference) can perform module/symbol operations on an ETL trace. (XPerf.exe is often adjacent to WPA.exe, or [available in the ADK / Windows Performance Toolkit](https://aka.ms/adk).)
+[XPerf.exe](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-toolkit-technical-reference) can perform module/symbol operations on an ETL trace.<br/>
+(XPerf.exe is often adjacent to WPA.exe, or [available in the ADK / Windows Performance Toolkit](https://aka.ms/adk).)
  * List module names with timestamp & date:<br/>
 `xperf -i <TRACE>.etl -a symcache -imageid`
  * List .PDB names with signature (Name + GUID + Age):<br/>
 `xperf -i <TRACE>.etl -a symcache -dbgid`
- * (Re)download PDB files and translate to SymCache all referenced symbols using the [environment variables](Symbol-Resolution#native): _NT_SYMBOL_PATH and _NT_SYMCACHE_PATH<br/>
+ * Download PDB files and translate to SymCache† all referenced symbols using the [environment variables](Symbol-Resolution#native): _NT_SYMBOL_PATH and _NT_SYMCACHE_PATH<br/>
 `xperf -i <TRACE>.etl -symbols -a symcache -build`
- * Full diagnostic output:<br/>
-(Re)download PDB files and translate to SymCache all referenced symbols using the [environment variables](Symbol-Resolution#native).<br/>
-`xperf -i <TRACE>.etl -symbols verbose >nul`
+ * Download PDB files and translate to SymCache† the symbols of _specific modules_ using the [environment variables](Symbol-Resolution#native):<br/>
+`xperf -i <TRACE>.etl -symbols -a symcache -build -image <Module1> <Module2> ...`<br/>
+`xperf -i <TRACE>.etl -symbols verbose -a symcache -build -image <Module1> <Module2> ...`  // _with full diagnostic output_
  * More info on the trace requirements and environment variables:<br/>
 `xperf -help symbols`
+
  > [!NOTE]
  > If XPerf complains of _lost events_ then add (before -i): `-tle`<br/>
  > If XPerf complains of _time inversions_ then add (before -i): `-tti`
+
+ > [!TIP]
+ > **†** Use the **GetSymbols** script to pre-download symbols for all or specific modules in a given ETW trace log (.ETL):<br/>
+ > Run:&nbsp; _MSO-Scripts_\\`BETA\GetSymbols.bat mypath\mytrace.etl Module1.exe Module2.dll ...`<br/>
+ > Run:&nbsp; _MSO-Scripts_\\`BETA\GetSymbols.bat /?`
