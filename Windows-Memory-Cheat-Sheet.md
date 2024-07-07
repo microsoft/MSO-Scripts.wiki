@@ -167,7 +167,7 @@ A process loads and pages-in a module or data file, then unloads it.
 
 > [!CAUTION]
 > Extensive memory usage by a process or driver has _opportunity cost._<br/>
-> Stage 1: Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness via the Standby List.
+> Stage 1: Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness via the Standby List.<br/>
 > Stage 2: Using large amounts of RAM in one process can causing [trimming and paging](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set) in others, inducing delays.<br/>
 > Stage 3: When two or more processes or drivers compete for a substantial fraction of available Physical RAM, [thrashing](https://en.wikipedia.org/wiki/Memory_paging#Thrashing) may occur, slowing the system substantially.
 
@@ -205,7 +205,8 @@ Memory virtualization and caching are transparent to the application as it execu
 
 3. **Sequential:**<br/>
    Sequential data access is _far faster_ than random access. This is true for accessing data on disk ([SDD or HDD](https://support.microsoft.com/en-us/windows/all-about-ssd-hdd-and-storage-types-9c6c7c59-7d1c-4611-9ba9-676d53cc0ff1)), in RAM, and via CPU caches. (cf. [Burst Mode](https://www.techopedia.com/definition/298/burst-mode))<br/>
-   * **Disk:** To test your own disk's Sequential vs. Random Access speed, run (Admin): `winsat -read -seq` _and_ `winsat -read -ran`
+   * **Disk:** To test your own disk's Sequential vs. Random Access speed, run (Admin):<br/>
+   `winsat -read -seq` _and_ `winsat -read -ran`
    * **RAM:** Physical RAM delivers data usually in 64-byte blocks (cache lines), and [adjacent blocks in rapid succession via Burst Mode](https://www.youtube.com/watch?v=9BjVUmaXaCQ&t=413s).
    * **CPU:** Modern CPUs predict regular, sequential data access patterns [to prefetch the caches](https://en.wikipedia.org/wiki/Cache_prefetching#:~:text=Data%20prefetching%20fetches%20data%20before%20it%20is%20needed).
 
@@ -297,8 +298,8 @@ __________________________
 Screenshot of SysInternals RAMMap
 
 **<u>Use Counts tab - Columns</u>**<br/>
-**Active:** RAM in the [Working Set]() of process(es) or the system<br/>
-**Standby:** RAM containing cached [code/data cached from disk](#), not part of any Working Set<br/>
+**Active:** RAM in the [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) of process(es) or the system<br/>
+**Standby:** RAM containing cached [code/data cached from disk](#standby), not part of any Working Set<br/>
 **Modified:** RAM with modified data waiting to be flushed to its backing store on disk before reuse<br/>
 **Zeroed:** RAM cleared of data and available for use<br/>
 **Free:** RAM needing to be cleared or loaded with data before reuse (for security)<br/>
