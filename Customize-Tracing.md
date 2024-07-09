@@ -29,7 +29,7 @@ _XPerf.exe is often adjacent to WPA.exe, or part of the [ADK](https://aka.ms/ADK
 <a name="envvar"/>
 
 ## Environment Variables ##
-Extra ETW providers can be enabled without modifying scripts by way of two environment variables:
+Extra ETW providers can be enabled (without modifying scripts) by way of two environment variables:
 
 **<u>WPT_XPERF</u>** = _a list of ETW Event Provider definitions in ['XPerf -on' format](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/start#parameters), separated by '+'_
 
@@ -42,8 +42,8 @@ Format: `Name|GUID : KeywordFlags : Level : Stack` (_with additional definitions
 **Example:** `Microsoft-Windows-TCPIP + Microsoft-Windows-RPC:::Stack + e53c6823-7bb8-44bb-90dc-3f86090d48a6:0x00A4:4:Stack`<br/>
 **Interpretation:** _Add 3 ETW providers: TCPIP + RPC with stackwalk + Winsock-AFD with stackwalk, level 4, keyword 0x00A4_
 
-**<u>WPT_WPRP</u>** = _a list of WPR Recording Profile descriptions; semicolon-separated_
-
+**<u>WPT_WPRP</u>** = _a list of WPR Recording Profile descriptions; semicolon-separated<br/>
+in any of these formats:_
 * Full path with profile name: `c:\MyProfiles\MyProfile.wprp!ProfileName`<br/>
 _To see a list of available Profile Names, run:_ `WPR -Profiles c:\MyProfiles\MyProfile.wprp`
 * Relative path with profile name: `.\WPRP\OtherProfile.wprp!ProfileName` (_relative to the script's folder_)<br/>
@@ -52,7 +52,7 @@ or `..\WPRP\OtherProfile.wprp!ProfileName` (_relative to the root script folder_
 _To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
 > [!NOTE]
 > Separate WPRP Recording Profiles can create separate recording sessions, which may record duplicate copies of certain events, and could max out WPR's session limit. MSO-Scripts avoids this by giving all `<EventCollector>` elements the same name: "MSO Event Collector"<br/>
-> See: [Controlling the Event Session Name](https://devblogs.microsoft.com/performance-diagnostics/controlling-the-event-session-name-with-the-instance-name/)]
+> See: [Controlling the Event Session Name](https://devblogs.microsoft.com/performance-diagnostics/controlling-the-event-session-name-with-the-instance-name/#the-session-name-in-wpr)]
 
 <a name="modify"/>
 
