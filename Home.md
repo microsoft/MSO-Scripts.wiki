@@ -22,9 +22,9 @@
 * JavaScript: Chromium / Chakra
 
 ### How does it do it? ###
-* Uses Event Tracing for Windows [[(ETW)|https://learn.microsoft.com/en-us/windows/win32/etw/event-tracing-portal]] and Microsoft's Windows Performance Analyzer [[(WPA)|https://apps.microsoft.com/detail/9n0w1b2bxgnz]]
+* Uses Event Tracing for Windows [(ETW)](https://learn.microsoft.com/en-us/windows/win32/etw/event-tracing-portal) and Microsoft's Windows Performance Analyzer [(WPA)](https://apps.microsoft.com/detail/9n0w1b2bxgnz)
 * Pre-configured to expose usage of common resources over time.
-* Reveals the names of the modules and functions responsible ([[symbolic call stacks|https://www.techopedia.com/definition/25586/call-stack-c]]).
+* Reveals the names of the modules and functions responsible ([symbolic call stacks](https://www.techopedia.com/definition/25586/call-stack-c)).
 * Handles all the tricky cases with a few simple commands.
 * Highly Customizable: 1000s of resource types are traceable.
 * Straightforward Documentation gets you up-to-speed.
@@ -33,12 +33,12 @@
 #### Capture the Trace ####
 * Windows 11+, 10, 8.x, 7
 * PowerShell 2+ (_part of Windows_)
-* Windows Performance Recorder (WPR) (_part of Windows 10+, or the [[Windows ADK|https://aka.ms/ADK]]_)
+* Windows Performance Recorder [(WPR)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) (_part of Windows 10+, or the [Windows ADK](https://aka.ms/ADK)_)
 * Adminstrator access
 #### Analyze the Trace ####
 * Windows 11+, 10, 8.1
 * PowerShell 2+ (_part of Windows_)
-* Windows Performance Analyzer [[(WPA)|https://apps.microsoft.com/detail/9n0w1b2bxgnz]]
+* Windows Performance Analyzer [(WPA)](https://apps.microsoft.com/detail/9n0w1b2bxgnz)
 
 <br/>
 
