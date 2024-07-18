@@ -26,7 +26,7 @@
 * Pre-configured to expose usage of common resources over time.
 * Reveals the names of the modules and functions responsible ([[symbolic call stacks|https://www.techopedia.com/definition/25586/call-stack-c]]).
 * Handles all the tricky cases with a few simple commands.
-* Customizable: 1000s of resource types are traceable.
+* Highly Customizable: 1000s of resource types are traceable.
 * Straightforward Documentation gets you up-to-speed.
 
 ### What are the requirements? ###
