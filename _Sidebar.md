@@ -6,7 +6,7 @@
 ### [Windows Handles](Handles) ###
 ### [Memory: Windows Heap](Windows-Heap) ###
 ### [Memory: Reference Set (RAM)](Reference-Set) ###
-### [Trace Office Applications](Trace-Office-Apps) ###
+### [MS Office Applications: Tracing and Logging](Trace-Office-Apps) ###
 ### [Windows Memory Cheat Sheet](Windows-Memory-Cheat-Sheet) ###
 ### [Symbol Resolution](Symbol-Resolution)<br/>
 <!-- tighter spacing -->
