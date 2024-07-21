@@ -2,6 +2,7 @@
 ### [Introduction](.) ###
 ### [Frequently Asked Questions](Frequently-Asked-Questions) ###
 ### [Network Connections and Activity](Network-Activity) ###
+### [CPU and Threads](CPU-and-Threads) ###
 ### [File and Disk I/O](File-and-Disk-IO) ###
 ### [Windows Handles](Handles) ###
 ### [Memory: Windows Heap](Windows-Heap) ###
