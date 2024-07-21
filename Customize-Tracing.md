@@ -134,9 +134,8 @@ and follow the instructions at the end.
 * [Recording PMU Events](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-pmu-events)
 * [Recording Hardware Performance (PMU) Events with Complete Examples](https://devblogs.microsoft.com/performance-diagnostics/recording-hardware-performance-pmu-events-with-complete-examples/)
 * [Intel CPU Metrics Reference](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-1/cpu-metrics-reference.html)
+* [**TraceEvent** – Monitoring and Diagnostics for the Cloud](https://devblogs.microsoft.com/dotnet/announcing-traceevent-monitoring-and-diagnostics-for-the-cloud/)
 
 <!-- LLC = Last Level Cache ; PMC = Processor Monitor Counter ? ; PMU = Processor Monitor Unit ? -->
-
-<!-- WPR -pmcsources -->
 
 <!-- WPA: https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/ -->
