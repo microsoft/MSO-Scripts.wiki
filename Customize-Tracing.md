@@ -78,8 +78,9 @@ _To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
 
 * Modify an existing WPR Recording Profile (WPRP\\*.wprp file):
   * Find and add to the `<EventProvider>` and `<EventProviderId>` records.
-  * Find and add to the `<SystemProvider>` and `<SystemProviderId>` records.<br/>
-See [System and Event Provider Definitions](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/2-system-and-event-provider-definitions)
+  * Find and add to the `<SystemProvider>` and `<SystemProviderId>` records.
+
+  See: [System and Event Provider Definitions](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/2-system-and-event-provider-definitions) and [ETW Providers](#providers) (above)
 
 <a name="pmu"/>
 
