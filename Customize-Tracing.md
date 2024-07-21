@@ -19,12 +19,17 @@ You can easily customize this in a variety of ways.
 
 Available **System Providers** are [listed here](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/keyword-%2Din-systemprovider%2D#remarks), and their corresponding [stackwalk options](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/stack-wpa#remarks).
 
-Each of these commands creates a list of registered **Event Providers**:
+Each of these commands creates a list of **Event Providers** registered on the current system:
+* `WPR -providers`
 * `XPerf -providers`<br/>
 _XPerf.exe is often adjacent to WPA.exe, or part of the [ADK](https://aka.ms/ADK)._
-* `WPR -providers`
 * `LogMan query providers`
-* `wevtutil ep`
+* `wevtutil ep` and `wevtutil gp <Name of Provider>`
+* PowerShell: `Get-NetEventProvider -ShowInstalled | Format-Table -Property Name,GUID`
+
+> [!Note]
+> Certain applications make available many additional ETW **Event Providers** by way of [TraceLogging](https://learn.microsoft.com/en-us/windows/win32/tracelogging/trace-logging-portal).
+> These are discovered via documentation.
 
 <a name="envvar"/>
 
