@@ -85,7 +85,7 @@ A common scenario? Apps run in a Standard User environment, but ETW traces requi
 * [**What is the Enable Logging (Troubleshooting) Option in MS Outlook?**](https://support.microsoft.com/en-us/office/what-is-the-enable-logging-troubleshooting-option-0fdc446d-d1d4-42c7-bd73-74ffd4034af5)
 * [Diagnostic Log Collection in Support and Recovery Assistant](https://learn.microsoft.com/en-us/microsoft-365/troubleshoot/diagnostic-logs/diagnostic-log-collection-in-support-and-recovery-assistant)
 * [Scan Outlook using MS Support and Recovery Assistant](https://learn.microsoft.com/en-US/outlook/troubleshoot/performance/how-to-scan-outlook-by-using-microsoft-support-and-recovery-assistant)
-* [Log Files for Updates](https://learn.microsoft.com/en-us/archive/msdn-technet-forums/f22ab205-3dda-4d94-ab8c-3e04b82a12ab)
+* [Log Files for Office Updates](https://learn.microsoft.com/en-us/archive/msdn-technet-forums/f22ab205-3dda-4d94-ab8c-3e04b82a12ab)
 * [Troubleshoot Setup Problems in MS Office](https://learn.microsoft.com/en-us/office/troubleshoot/installation/office-setup-issues)
 * [Overview of Diagnostic Log Files for MS Office](https://support.microsoft.com/en-us/office/overview-of-diagnostic-log-files-for-office-fba86aac-70dc-4858-ae1f-ec2034346cdf)
 * [Diagnostic Data in Microsoft 365](https://support.microsoft.com/en-us/office/diagnostic-data-in-microsoft-365-f409137d-15d3-4803-a8ae-d26fcbfc91dd)
