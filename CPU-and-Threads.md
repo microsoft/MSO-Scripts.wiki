@@ -1,5 +1,3 @@
-## Under Construction ##
-
 Why is the CPU running? ... And why is it not?
 
 ## <u>The Short Story</u> ##
@@ -69,7 +67,7 @@ The CPU Samples Chart/Table answers the question: **Why is the CPU running?**
 
 ### Wait Analysis ###
 
-Every time a thread switches in or out (gets scheduled or blocked), the execution state and call stack are captured in the trace.
+Every time a thread switches becomes blocked (enters the _Wait_ state) or gets unblocked (enters the _Ready_ state), the execution state and stackwalk are captured in the trace.
 In the Windows Performance Analyzer (WPA) we can tell where and why each thread blocked / switched out, how long it stayed switched out, and what event allowed it to switch back in.
 
 ![CPU-WaitAnalysis-Table](https://github.com/user-attachments/assets/ecc36e5a-30bb-4d8f-95a6-5dae90d1cdd0)<br/>
@@ -77,30 +75,94 @@ The Wait Analysis Chart/Table answers the question: **Why is the CPU NOT running
 
 **<u>Legend</u>**<br/>
 **New Process/Thread:** The thread which was blocked / switched out, but is now unblocked / switching back in.<br/>
-**Ready(ing) Process/Thread:** The thread which triggered the event that allowed the New Thread to unblock and switch back in.<br/>
+**Ready(ing) Process/Thread:** The thread which triggered the event that allowed the **New Thread** to unblock and switch back in.<br/>
 **Thread Start Module/Function:** Identifies the [ThreadProc](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms686736(v=vs.85)) of each thread.<br/>
-**New Thread Stack:** The call stack(s) where the New Thread had been blocked.<br/>
-**Ready Thread Stack:** The call stack(s) where the Ready Thread executed that allowed the New Thread to unblock (eg. SetEvent, LeaveCriticalSection, etc.).<br/>
-**Wait (ms) <sub>Sum</sub> :** The amount of time the New Thread spent blocked / switched out.<br/>
-**Wait (ms) <sub>Max</sub> :** The amount of time of the longest single Wait period for the New Thread.<br/>
-**Count: Waits:** The number of times that the New Thread blocked / waited.<br/>
-**Count:** A super-set of "Count: Waits" which also includes the number of times the New Thread was preempted.<br/>
-**Ready (ms) <sub>Sum</sub> :** The amount of time the New Thread spent not blocked, but was ready to be scheduled.<br/>
-**Ready (ms) <sub>Max</sub> :** The amount of time of the longest single period where the New Thread was not blocked, but was ready to be scheduled.
+**New Thread Stack:** The call stack(s) where the **New Thread** had been blocked.<br/>
+**Ready Thread Stack:** The call stack(s) where the **Ready Thread** executed that allowed the **New Thread** to unblock (eg. SetEvent, LeaveCriticalSection, etc.).<br/>
+**Wait (ms) <sub>Sum</sub> :** The amount of time the **New Thread** spent blocked / switched out.<br/>
+**Wait (ms) <sub>Max</sub> :** The longest single Wait period for the **New Thread**.<br/>
+**Count: Waits:** The number of times that the **New Thread** blocked / waited.<br/>
+**Count:** A super-set of "Count: Waits" which also includes the number of times the **New Thread** was preempted.<br/>
+**Ready (ms) <sub>Sum</sub> :** The amount of time the **New Thread** spent not blocked, but was ready to be scheduled.<br/>
+**Ready (ms) <sub>Max</sub> :** The longest single time period where the **New Thread** was not blocked, but was ready to be scheduled.
 
 <br/>
 
 **Lifecycle of a Thread**<br/>
-<img src="https://github.com/user-attachments/assets/d5ad581c-4925-4eed-a3b0-7566f6424e02" width="65%" /><br/>
-The **"New" Thread** is transitioning from _Waiting → Ready → Scheduled/Running._<br/>
-The **"Ready" Thread** signaled/released the **"New" Thread** to enter the _Ready_ state.
+<img src="https://github.com/user-attachments/assets/d5ad581c-4925-4eed-a3b0-7566f6424e02" width="800px" /><br/>
+The **New Thread** (represented here) transitions from _Waiting → Ready → Scheduled/Running._<br/>
+The **Ready Thread** signaled/released the **New Thread** to exit the _Waiting_ state.
 
 <br/>
 
+### Diagnose Blocking/Waiting Code ###
+
+**Q:** Why was that thread blocked, consuming no CPU and making no progress (until it eventually unblocked)!?<br/>
+**A:** Use WPA to do the Wait Analysis, step-by-step:
+
+1. Filter to the process and thread of interest:
+   1. Select the Wait Analysis tab.
+   2. Right-click on your process of interest and _Filter to Selection._
+   3. Identify the New Thread of interest by its [ThreadProc](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms686736(v=vs.85)) (New Thread Start Module/Function)<br/>
+   or by its Stack Tag (turn on the New Thread Stack Tag column).<br/>
+   Right-click that row and _Filter to Selection._
+   4. Give yourself some more room: Shrink or turn off the columns to the left of New Thread Stack.
+
+2. Zoom the timeline chart to the time range of interest (optional):
+   1. Identify the begin/end time of interest.<br/>
+   Example 1:<br/>
+   &nbsp; In the table, find and select the function which begins idle processing. (Everything before that is app-launch.)<br/>
+   &nbsp; In the timeline chart, click-drag the cursor to select the app-launch time range before the idle processing.<br/>
+   Example 2:<br/>
+   &nbsp; In the table find and select some other long-running function of interest.<br/>
+   &nbsp; The graph/chart will select its time range, highlighted in light-blue.
+   2. Right click within the light blue selection of the graph/chart and choose Zoom.<br/>
+   ![WPA Select Chart](https://github.com/user-attachments/assets/ab4edf14-ac59-420c-8eeb-9fb9e02885e5)<br/>
+
+3. Expand the call stack to reveal the blocking code.
+   1. Make sure that the table is sorted descending by the 'Wait (ms) <sub>Max</sub>' column.
+   - The 'Wait (ms) <sub>Sum</sub>' column shows the sum of the time that the thread blocked under that call stack.
+   - The 'Wait (ms) <sub>Max</sub>' column shows the longest individual blocking occurrence under that call stack.
+   - The 'Count: Waits' column shows the total number of blocking occurrences under that call stack.
+   2. Select a row / function of interest, and press the right-arrow key on the keyboard until the selection stops moving.
+   3. Observe the Ready Thread Stack to find the code which unblocked the New Thread, ex: LeaveCriticalSection, SetEvent, etc.
+
+   <br/>![Reveal Blocker](https://github.com/user-attachments/assets/c69ef9ab-84d3-40ed-b4b4-d1372ae7299c)<br/>
+   Expand the selection to reveal the blocking call.
+
+4. Move to the next largest blocking code.<br/>
+   Once a blocking call has been analyzed, either filter it out or annotate it away:
+   * Filter it out: Right-click a row of the blocking stack and choose: Filter Out Selection
+   * [Annotate it away](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/annotations#legacy-annotation): Right-click a row of the blocking stack and choose: Annotate Selection > Legacy Annotate > _Give it a label._
+
+5. Return to step 3 ↑ to reveal another section of blocking code.
+
+   Find additional analysis tips here: [Navigating the Windows Performance Analyzer (WPA)](https://www.owiki.ms/wiki/Performance/MSO-Scripts/NavigatingWPA)
+
+> [!NOTE]
+> When you see "Dpc" ([Delayed/Deferred Procedure Call](https://en.wikipedia.org/wiki/Deferred_Procedure_Call)) in any Stack column,
+> it is work being injected into that thread by the kernel.
+
 <br/>
 
-![Reveal Blocker](https://github.com/user-attachments/assets/c69ef9ab-84d3-40ed-b4b4-d1372ae7299c)<br/>
-Expand the selection to reveal the blocking call.
+### Expose Deadlocks ###
+
+TraceCPU captures (usually) a rundown of stackwalks for all threads at the start and end of each tracing session.
+Therefore, if you suspect that a thread was blocked/deadlocked at the start or end of the trace, examine its Start Rundown or End Rundown Stack.
+To do this ensure WPA's 'Thread Info' tab is open. (This is automatic if you launched WPA with: `TraceCPU View -Hang` )
+
+To manually [open the WPA View Profile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/apply-a-view-profile) for 'Thread Info':
+1. In WPA: Profiles > Apply... > Browse... > _MSO-Scripts_\WPAP\Threads.wpaProfile
+2. In WPA's [View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor):
+   - Enable the columns: <u>Start</u> Rundown Stack/Tag (and the intervening Thread ID?)
+   - OR enable the columns: <u>End</u> Rundown Stack/Tag, etc.
+3. Find the Process, Thread, and the deadlocked(?) thread's stackwalk of interest.
+
+> [!NOTE]
+> * To trace _only_ stackwalks for Thread Rundown and Process/Thread Creation, run: `TraceCPU Start -Hang`
+> * Otherwise, TraceCPU may NOT capture a start/end rundown of thread stackwalks when the number of threads on the system exceeds 2500, or when the thread count for any process exceeds 500. When this happens, it will warn you. Close as many apps as possible and try again.
+> * WPR requires between 0.1 and 400 ms to capture the rundown stackwalk of each thread. The 400 ms value is an arbitrary, default limit set by this registry value: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Trace!StackCaptureTimeout (REG_DWORD in ms)
+> * The 'Creation Stack/Tag' columns ('Thread Info' tab) also reveal the stackwalk of the call to CreateThread (from within some other thread) which launched the selected thread.
 
 <br/>
 
@@ -109,4 +171,5 @@ Expand the selection to reveal the blocking call.
 * [CPU Analysis in WPA](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/cpu-analysis)
 * [CPU Scheduling and Threads](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/optimizing-performance-and-responsiveness#cpu-scheduling-and-threads)
 * [Understanding Critical Path and Wait Analysis](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/optimizing-performance-and-responsiveness-exercise-3)
+* [Windows Performance Analyzer (WPA) Usage Guide](https://github.com/microsoft/terminal/wiki/Windows-Performance-Analyzer-(WPA)-Usage-Guide)
 * [Critical Path Analysis with Windows Performance Analyzer](https://learn.microsoft.com/en-us/shows/defrag-tools/156-critical-path-analysis-windows-performance-analyzer) - Video
