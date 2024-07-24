@@ -40,6 +40,13 @@ Why is the CPU running? ... And why is it not?
 At every 1 ms interval ([configurable](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#profint)), a snapshot is captured of each of the Logical CPUs: the execution context (process, thread, module, function), with call stacks.
 The Windows Performance Analyzer (WPA) aggregates these together to reveal the most active code paths.
 
+> [!CAUTION]
+> Because of its high data logging rate, **do not run this script for more than a minute or two** without adding a limiting switch:<br/>
+> `-Lean` : CPU samples only, no stackwalk.<br/>
+> `-Lite` : CPU samples only, with stackwalk.<br/>
+> `-Hang` : Stackwalk all threads at Start and Stop.<br/>
+> `-Loop` : Record only the last few minutes (circular tracing buffer).
+
 ![CPU Samples Table](https://github.com/user-attachments/assets/949b0831-1a79-48e7-82c4-af25685ad4e3)<br/>
 The CPU Samples Chart/Table answers the question: **Why is the CPU running?**
 
@@ -51,23 +58,44 @@ The CPU Samples Chart/Table answers the question: **Why is the CPU running?**
 
 > [!TIP]
 > The first/main thread of the process has Module = *.exe [eg. Excel.exe], and its call stack contains the function *WinMain*.<br/>
-> Use [the View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to enable the [Stack Tag](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/stack-tags) column to apply predefined labels to each thread.
-
-> [!CAUTION]
-> Because of its high data logging rate, **do not run this script for more than a minute or two** without adding a limiting switch:
-> -Lean, -Lite, -Hang
+> To apply predefined labels to each thread, use [the View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to enable the [Stack Tag](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/stack-tags) column.
 
 > [!NOTE]
-> At each sample event a stackwalk (optional) and a location (module, code address) are recorded.<br/>
-> To view the concentration of active code, independent of the callers:<br/>
-> In WPA, CPU Samples tab, use [the View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to turn off the "Stack" column, and turn on the "Module" and "Function" columns.
+> Each sample event records a stackwalk (except with `-Lean`) and the execution location (code address / module).<br/>
+> To view the concentration of the most active functions / modules, independent of the callers:<br/>
+> In WPA, the CPU Samples tab, use [the View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to turn off the "Stack" column, and turn on the "Module" and "Function" columns.
 
 <br/>
 
 ### Wait Analysis ###
 
+Every time a thread switches in or out (gets scheduled or blocked), the execution state and call stack are captured in the trace.
+In the Windows Performance Analyzer (WPA) we can tell where and why each thread blocked / switched out, how long it stayed switched out, and what event allowed it to switch back in.
+
 ![CPU-WaitAnalysis-Table](https://github.com/user-attachments/assets/ecc36e5a-30bb-4d8f-95a6-5dae90d1cdd0)<br/>
 The Wait Analysis Chart/Table answers the question: **Why is the CPU NOT running?**
+
+**<u>Legend</u>**<br/>
+**New Process/Thread:** The thread which was blocked / switched out, but is now unblocked / switching back in.<br/>
+**Ready(ing) Process/Thread:** The thread which triggered the event that allowed the New Thread to unblock and switch back in.<br/>
+**Thread Start Module/Function:** Identifies the [ThreadProc](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms686736(v=vs.85)) of each thread.<br/>
+**New Thread Stack:** The call stack(s) where the New Thread had been blocked.<br/>
+**Ready Thread Stack:** The call stack(s) where the Ready Thread executed that allowed the New Thread to unblock (eg. SetEvent, LeaveCriticalSection, etc.).<br/>
+**Wait (ms) <sub>Sum</sub> :** The amount of time the New Thread spent blocked / switched out.<br/>
+**Wait (ms) <sub>Max</sub> :** The amount of time of the longest single Wait period for the New Thread.<br/>
+**Count: Waits:** The number of times that the New Thread blocked / waited.<br/>
+**Count:** A super-set of "Count: Waits" which also includes the number of times the New Thread was preempted.<br/>
+**Ready (ms) <sub>Sum</sub> :** The amount of time the New Thread spent not blocked, but was ready to be scheduled.<br/>
+**Ready (ms) <sub>Max</sub> :** The amount of time of the longest single period where the New Thread was not blocked, but was ready to be scheduled.
+
+<br/>
+
+**Lifecycle of a Thread**<br/>
+<img src="https://github.com/user-attachments/assets/d5ad581c-4925-4eed-a3b0-7566f6424e02" width="65%" /><br/>
+The **"New" Thread** is transitioning from _Waiting → Ready → Scheduled/Running._<br/>
+The **"Ready" Thread** signaled/released the **"New" Thread** to enter the _Ready_ state.
+
+<br/>
 
 <br/>
 
