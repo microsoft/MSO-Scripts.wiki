@@ -96,3 +96,5 @@ TODO: Minification?
 
 ### See Also ###
 * [Advanced Symbol Resolution Topics](Advanced-Symbols)
+* [Loading Symbols](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols)
+* [Load Symbols or Configure Symbol Paths](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/load-symbols-or-configure-symbol-paths)
