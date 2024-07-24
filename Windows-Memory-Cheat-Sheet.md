@@ -375,3 +375,4 @@ __________________________
 * [Mysteries of Memory Management Revealed (Part 2: Physical Memory)](https://www.youtube.com/watch?v=6KZdNsq1YV4) (Tech-Ed 2011 Video)
 * [SysInternals Video Library](https://www.youtube.com/playlist?list=PL96F5PDvO1HHuVewlKWQDzzTUrhMm-wGS) (Video Playlist)
 * [SysInternals at 25](https://www.youtube.com/playlist?list=PL96F5PDvO1HHRbaGiDmcI0v92nb4yIcm3) (Video Playlist)
+* [Memory Footprint and Leaks](https://learn.microsoft.com/en-us/shows/defrag-tools/154-memory-footprint-leaks) (Video)
