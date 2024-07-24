@@ -75,7 +75,7 @@ The Wait Analysis Chart/Table answers the question: **Why is the CPU NOT running
 
 **<u>Legend</u>**<br/>
 **New Process/Thread:** The thread which was blocked / switched out, but is now unblocked / switching back in.<br/>
-**Ready(ing) Process/Thread:** The thread which triggered the event that allowed the **New Thread** to unblock and switch back in.<br/>
+**Ready(ing) Process/Thread:** The thread which triggered the event allowing the **New Thread** to unblock and switch in.<br/>
 **Thread Start Module/Function:** Identifies the [ThreadProc](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms686736(v=vs.85)) of each thread.<br/>
 **New Thread Stack:** The call stack(s) where the **New Thread** had been blocked.<br/>
 **Ready Thread Stack:** The call stack(s) where the **Ready Thread** executed that allowed the **New Thread** to unblock (eg. SetEvent, LeaveCriticalSection, etc.).<br/>
