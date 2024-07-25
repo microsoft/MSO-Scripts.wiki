@@ -19,7 +19,7 @@
  **• [Share Symbols with Others](Advanced-Symbols#share)**<br/>
  **• [Troubleshoot Symbols Resolution](Advanced-Symbols#troubleshoot)**<br/>
  **• [Digging Deeper](Advanced-Symbols#deeper)**<br/>
- **• [Missing Stackwalks](Advance-Symbols#stackwalk)**
+ **• [Missing Stackwalks](Advanced-Symbols#stackwalk)**
 ### [Customize Tracing](Customize-Tracing) ###
  **• [ETW Providers](Customize-Tracing#providers)**<br/>
  **• [Environment Variables](Customize-Tracing#envvar)**<br/>
