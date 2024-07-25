@@ -24,6 +24,10 @@ This works by launching WPA with: _-symbols -symcacheonly_
 &nbsp; &nbsp; In WPA: Trace > Configure Symbol Paths > Load Settings tab > Enable: Load symbols per the following restrictions:<br/>
 &nbsp; &nbsp; &nbsp; &nbsp; "Load symbols for the following processes:"<br/>
 &nbsp; &nbsp; &nbsp; &nbsp; _Add the binary names of the processes of interest: Outlook.exe, Excel.exe, etc._
+* Resolve symbols _asynchronously._<br/>
+&nbsp; &nbsp; - Use [the GetSymbols script](#get-symbols) to resolve symbols in the background against all or specific modules.<br/>
+&nbsp; &nbsp; - Or launch a separate WPA on a _trial_ .ETL file to resolve its symbols in the background.<br/>
+&nbsp; &nbsp; - To load background-resolved symbols into WPA (launched with -FastSym): Trace > Load Symbols - turn off and on
 * Windows Defender has been observed to scan and slow symbol downloads.<br/>
 You can control this using the SymbolScan script:<br/>
 &nbsp; &nbsp; - To exclude WPA symbol/trace files from Defender scans, run: `SymbolScan -Prevent`<br/>
@@ -92,6 +96,8 @@ Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
  > [!NOTE]
  > If XPerf complains of _lost events_ then add (before -i): `-tle`<br/>
  > If XPerf complains of _time inversions_ then add (before -i): `-tti`
+
+<a name="get-symbols" />
 
  > [!TIP]
  > **†** Use the **GetSymbols** script to pre-download symbols for all or specific modules in a given ETW trace log (.ETL):<br/>
