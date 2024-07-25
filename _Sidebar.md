@@ -2,7 +2,13 @@
 ### [Introduction](.) ###
 ### [Frequently Asked Questions](Frequently-Asked-Questions) ###
 ### [Network Connections and Activity](Network-Activity) ###
-### [CPU and Threads](CPU-and-Threads) ###
+### [CPU and Threads](CPU-and-Threads)<br/>
+<!-- tighter spacing -->
+ **• [CPU Execution Sampling](CPU-and-Threads#sampling)**<br/>
+ **• [Wait Analysis](CPU-and-Threads#wait-analysis)**<br/>
+ **• [Blocking/Waiting Code](CPU-and-Threads#blocking)**<br/>
+ **• [Deadlocks](CPU-and-Threads#deadlocks)**<br/>
+ **• [Deep Dive](CPU-and-Threads#deep-dive)**<br/>
 ### [File and Disk I/O](File-and-Disk-IO) ###
 ### [Windows Handles](Handles) ###
 ### [Memory: Windows Heap](Windows-Heap) ###
