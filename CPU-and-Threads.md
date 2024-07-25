@@ -1,4 +1,4 @@
-Why is the CPU running? ... And why is it not?
+#### Why is the CPU running? ... And why is it not? ####
 
 ## <u>The Short Story</u> ##
 
@@ -33,6 +33,8 @@ Why is the CPU running? ... And why is it not?
 
 ## <u>The Long Story</u> ##
 
+<a name="sampling" />
+
 ### CPU Execution Sampling ###
 
 At every 1 ms interval ([configurable](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#profint)), a snapshot is captured of each of the Logical CPUs: the execution context (process, thread, module, function), with call stacks.
@@ -65,6 +67,8 @@ The CPU Samples Chart/Table answers the question: **Why is the CPU running?**
 
 <br/>
 
+<a name="wait-analysis" />
+
 ### Wait Analysis ###
 
 Every time a thread switches becomes blocked (enters the _Wait_ state) or gets unblocked (enters the _Ready_ state), the execution state and stackwalk are captured in the trace.
@@ -88,12 +92,16 @@ The Wait Analysis Chart/Table answers the question: **Why is the CPU NOT running
 
 <br/>
 
+<a name="thread-lifecycle" />
+
 **Lifecycle of a Thread**<br/>
 <img src="https://github.com/user-attachments/assets/d5ad581c-4925-4eed-a3b0-7566f6424e02" width="800px" /><br/>
 The **New Thread** (represented here) transitions from _Waiting → Ready → Scheduled/Running._<br/>
 The **Ready Thread** signaled/released the **New Thread** to exit the _Waiting_ state.
 
 <br/>
+
+<a name="blocking" />
 
 ### Diagnose Blocking/Waiting Code ###
 
@@ -145,6 +153,8 @@ The **Ready Thread** signaled/released the **New Thread** to exit the _Waiting_ 
 
 <br/>
 
+<a name="deadlocks" />
+
 ### Expose Deadlocks ###
 
 TraceCPU captures (usually) a rundown of stackwalks for all threads at the start and end of each tracing session.
@@ -161,10 +171,15 @@ To manually [open the WPA View Profile](https://learn.microsoft.com/en-us/window
 > [!NOTE]
 > * To trace _only_ stackwalks for Thread Rundown and Process/Thread Creation, run: `TraceCPU Start -Hang`
 > * Otherwise, TraceCPU may NOT capture a start/end rundown of thread stackwalks when the number of threads on the system exceeds 2500, or when the thread count for any process exceeds 500. When this happens, it will warn you. Close as many apps as possible and try again.
-> * WPR requires between 0.1 and 400 ms to capture the rundown stackwalk of each thread. The 400 ms value is an arbitrary, default limit set by this registry value: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Trace!StackCaptureTimeout (REG_DWORD in ms)
+> * WPR requires between 0.1 and 400 ms to capture the rundown stackwalk of each thread.<br/>
+  The 400 ms value is a default limit controlled by this registry value (REG_DWORD in ms): 
+  `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Trace!StackCaptureTimeout`<br/>
+  Reducing this value to below 400 will increase the system thread count threshold limit for this tracing script.
 > * The 'Creation Stack/Tag' columns ('Thread Info' tab) also reveal the stackwalk of the call to CreateThread (from within some other thread) which launched the selected thread.
 
 <br/>
+
+<a name="deep-dive" />
 
 ### <u>Deep Dive</u> ###
 
