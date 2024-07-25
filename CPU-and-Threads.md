@@ -57,13 +57,16 @@ The CPU Samples Chart/Table answers the question: **Why is the CPU running?**
 **Stack:** the expandable aggregation of execution call stacks.
 
 > [!TIP]
-> The first/main thread of the process has Module = *.exe [eg. Excel.exe], and its call stack contains the function *WinMain*.<br/>
-> To apply predefined labels to each thread, use [the View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to enable the [Stack Tag](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/stack-tags) column.
+> To apply predefined labels to each thread, use [the View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor)
+> to enable the [Stack Tag](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/stack-tags) column.<br/>
+> Note that the first/main thread of the process has Module = \*.exe [eg. Excel.exe], and its call stack contains the function \*WinMain\*.
 
 > [!NOTE]
-> Each sample event records a stackwalk (except with `-Lean`) and the execution location (code address / module).<br/>
-> To view the concentration of the most active functions / modules, independent of the callers:<br/>
-> In WPA, the CPU Samples tab, use [the View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to turn off the "Stack" column, and turn on the "Module" and "Function" columns.
+> Each sample event records both a stackwalk (except with `-Lean`) and the execution location (code address / module).<br/>
+> To view the concentration of the most active functions / modules, even without stackwalks:
+> * In WPA, the CPU Samples tab, open [the View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor).
+> * Turn off the 'Stack' column.
+> * Turn on the 'Module' and 'Function' columns.
 
 <br/>
 
@@ -145,10 +148,11 @@ The **Ready Thread** signaled/released the **New Thread** to exit the _Waiting_ 
 
 5. Return to step 3 ↑ to reveal another section of blocking code.
 
-   Find additional analysis tips here: [Navigating the Windows Performance Analyzer (WPA)](https://www.owiki.ms/wiki/Performance/MSO-Scripts/NavigatingWPA)
+Find additional analysis tips here: [Navigating the Windows Performance Analyzer (WPA)](https://www.owiki.ms/wiki/Performance/MSO-Scripts/NavigatingWPA)
 
 > [!NOTE]
-> When you see "Dpc" ([Delayed/Deferred Procedure Call](https://en.wikipedia.org/wiki/Deferred_Procedure_Call)) or "Apc" ([Asynchronous Procedure Call](https://learn.microsoft.com/en-us/windows/win32/sync/asynchronous-procedure-calls)) in any Stack column,
+> When you see "Dpc" ([Delayed/Deferred Procedure Call](https://en.wikipedia.org/wiki/Deferred_Procedure_Call))
+> or "Apc" ([Asynchronous Procedure Call](https://learn.microsoft.com/en-us/windows/win32/sync/asynchronous-procedure-calls)) in any Stack column,
 > it is work being injected into that thread, usually by the Kernel.
 
 <br/>
