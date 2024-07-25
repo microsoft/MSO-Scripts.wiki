@@ -97,3 +97,18 @@ Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
  > **†** Use the **GetSymbols** script to pre-download symbols for all or specific modules in a given ETW trace log (.ETL):<br/>
  > Run:&nbsp; _MSO-Scripts_\\`BETA\GetSymbols.bat mypath\mytrace.etl Module1.exe Module2.dll ...`<br/>
  > Run:&nbsp; _MSO-Scripts_\\`BETA\GetSymbols.bat /?`
+
+<a name="stackwalk" />
+
+## Missing Stackwalks ##
+
+Symbol resolution is of no value if stackwalk information is missing from WPA's Stack column.
+
+Here are several reasons for finding N/A in the Stack column:
+* Stackwalking is not enabled for that ETW provider in the WPR recording profile (.wprp).
+* Stackwalking among sampled and event-driven ETW providers is colliding.<br/>
+  For example, collecting both CPU Samples and FileIO events with stackwalks in the same trace.
+* Stackwalks are timing out. ETW allows only so much time per stackwalk collection (default 400 ms).<br/>
+  This is controlled via registry value:<br/>
+  `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Trace!StackCaptureTimeout` (REG_DWORD in ms)
+* Unknowable reasons.
