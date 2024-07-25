@@ -148,8 +148,8 @@ The **Ready Thread** signaled/released the **New Thread** to exit the _Waiting_ 
    Find additional analysis tips here: [Navigating the Windows Performance Analyzer (WPA)](https://www.owiki.ms/wiki/Performance/MSO-Scripts/NavigatingWPA)
 
 > [!NOTE]
-> When you see "Dpc" ([Delayed/Deferred Procedure Call](https://en.wikipedia.org/wiki/Deferred_Procedure_Call)) in any Stack column,
-> it is work being injected into that thread by the kernel.
+> When you see "Dpc" ([Delayed/Deferred Procedure Call](https://en.wikipedia.org/wiki/Deferred_Procedure_Call)) or "Apc" ([Asynchronous Procedure Call](https://learn.microsoft.com/en-us/windows/win32/sync/asynchronous-procedure-calls)) in any Stack column,
+> it is work being injected into that thread, usually by the Kernel.
 
 <br/>
 
