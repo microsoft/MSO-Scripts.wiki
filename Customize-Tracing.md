@@ -55,9 +55,14 @@ _To see a list of available Profile Names, run:_ `WPR -Profiles c:\MyProfiles\My
 or `..\WPRP\OtherProfile.wprp!ProfileName` (_relative to the root script folder_)
 * The name of a Built-in Recording Profile, eg. `Registry`<br/>
 _To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
+
+> [!TIP]
+> Every WPR Profile has a [Logging Mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/logging-mode): **File** and/or **Memory**. MSO-Scripts defaults to **File** Logging Mode.<br/>
+> To trace in **Memory** Logging Mode, run the Trace* Start script with -Loop: `TraceCPU Start -Loop ...`
+
 > [!NOTE]
-> Separate WPRP Recording Profiles can create separate recording sessions, which may record duplicate copies of certain events, and could max out WPR's session limit. MSO-Scripts avoids this by giving all `<EventCollector>` elements the same name: "MSO Event Collector"<br/>
-> See: [Controlling the Event Session Name](https://devblogs.microsoft.com/performance-diagnostics/controlling-the-event-session-name-with-the-instance-name/#the-session-name-in-wpr)]
+> Separate WPRP Recording Profiles can create separate recording sessions, which may record duplicate copies of certain events, and could max out WPR's session limit. MSO-Scripts avoids this by giving all [`<EventCollector>`](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/eventcollector#:~:text=Name) elements the same name: "MSO Event Collector"<br/>
+> See: [Controlling the Event Session Name](https://devblogs.microsoft.com/performance-diagnostics/controlling-the-event-session-name-with-the-instance-name/#the-session-name-in-wpr)
 
 <a name="modify"/>
 
