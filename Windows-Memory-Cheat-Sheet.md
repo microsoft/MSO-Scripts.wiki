@@ -75,7 +75,7 @@ __________________________
    - **Hard Page Fault:** page(s) of RAM must be [populated with code/data _from disk_](https://techcommunity.microsoft.com/t5/ask-the-performance-team/the-basics-of-page-faults/ba-p/373120#:~:text=hard%20page%20faults%20and%20soft%20page%20faults) before entering the process's address space.
    - **Soft Page Fault:** page(s) of RAM are _already cached_ with code/data, or contain zeros, upon entering the process's address space.
    - **Working Set:** the system's accounting of [how RAM is currently assigned](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) to each process.
-   - **Trimming:** removing Physical RAM from one or more processes so that it may be used elsewhere. (This reduces thef Working Set.)
+   - **Trimming:** removing Physical RAM from one or more processes so that it may be used elsewhere. (This reduces the Working Set.)
    - **Memory Pressure:** demand for Virtualized RAM exceeds available Physical RAM, [requiring trimming](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set).
    - **Image:** the in-memory representation of an executable module on disk (.exe/.dll).
    - **Section:** the in-memory representation of a data file on disk. A [memory-mapped file, or file mapping](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping).
@@ -141,9 +141,9 @@ __________________________
 ### The Standby List: Code and Data Caching ###
 Physical RAM usage can be categorized in various ways, particularly:
 * **Active / In Use:** RAM used by processes, drivers or the operating system.
-* **Modified:** RAM whose contents must be flushed to disk before being reused.
 * **Standby:** RAM containing cached code/data not currently in use. &#x25C4; &#x25C4; &#x25C4;
-* **Zeroed:** RAM containing 0000 and ready for use.
+* **Modified:** RAM whose contents must be flushed to disk before being reused.
+* **Zeroed:** RAM containing all zeros and ready for use.
 * **Free:** RAM needing to be zeroed or loaded with data before use.
 
 <br/>
