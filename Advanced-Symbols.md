@@ -113,9 +113,9 @@ Symbol resolution is of no value if stackwalk information is missing from WPA's 
 Here are several reasons for finding N/A in the Stack column:
 * Stackwalking is not enabled for that ETW provider in the WPR recording profile (.wprp).<br/>
   To see (while tracing) which providers have stackwalking enabled: `Trace<Name> Status -Verbose`
-* Stackwalking among sampled and event-driven ETW providers is colliding.<br/>
+* Stackwalking among sampled and event-driven ETW providers is intermittently colliding.<br/>
   For example, collecting both CPU samples and FileIO events with stackwalks in the same trace.
-* Stackwalks are timing out. ETW allows only so much time per stackwalk collection (default 400 ms).<br/>
+* Stackwalks are intermittently timing out. ETW allows only so much time per stackwalk collection (default 400 ms).<br/>
   This is controlled via registry value (REG_DWORD in milliseconds):<br/>
   `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Trace!StackCaptureTimeout`
 * Stackwalks are getting dropped due to a very high data logging rate.
