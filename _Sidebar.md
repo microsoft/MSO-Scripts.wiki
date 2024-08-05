@@ -1,7 +1,6 @@
 ## MSO-Scripts ##
 ### [Introduction](.) ###
 ### [Frequently Asked Questions](Frequently-Asked-Questions) ###
-### [Network Connections and Activity](Network-Activity) ###
 ### [CPU and Threads](CPU-and-Threads)<br/>
 <!-- tighter spacing -->
  **• [CPU Execution Sampling](CPU-and-Threads#sampling)**<br/>
@@ -13,8 +12,9 @@
 ### [Windows Handles](Handles) ###
 ### [Memory: Windows Heap](Windows-Heap) ###
 ### [Memory: Reference Set (RAM)](Reference-Set) ###
-### [MS Office Applications: Trace &amp; Log](Trace-Office-Apps) ###
 ### [Windows Memory Cheat Sheet](Windows-Memory-Cheat-Sheet) ###
+### [Network Connections and Activity](Network-Activity) ###
+### [MS Office Applications: Trace &amp; Log](Trace-Office-Apps) ###
 ### [Symbol Resolution](Symbol-Resolution)<br/>
 <!-- tighter spacing -->
  **• [Native Code](Symbol-Resolution#native)**<br/>
