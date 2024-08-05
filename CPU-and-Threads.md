@@ -37,7 +37,7 @@
 
 ### CPU Execution Sampling ###
 
-At every 1 ms interval ([configurable](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#profint)), a snapshot is captured of each of the Logical CPUs: the execution context (process, thread, module, function), with call stacks.
+At every 1 ms interval ([configurable](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#profint)), a snapshot is captured of each of the [Logical CPUs](https://techcommunity.microsoft.com/t5/core-infrastructure-and-security/windows-server-and-processor-cores-part-1/ba-p/255668#:~:text=Cores%20and%20logical%20processors%20from%20HT%20are%20two%20different%20things): the execution context (process, thread, module, function), with call stacks.
 The Windows Performance Analyzer (WPA) aggregates these together to reveal the most active code paths.
 
 > [!CAUTION]
