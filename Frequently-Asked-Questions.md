@@ -31,6 +31,13 @@ Copy the resulting .ETL trace file back to the first device and run: `TraceCPU V
 
 ### Q: How do I get started? ###
 * Download and unzip [the script-set from this project](../archive/refs/heads/main.zip).<br/>
-* For analysis, also get the Windows Performance Analyzer [[(WPA)|https://apps.microsoft.com/detail/9n0w1b2bxgnz]]<br/>
-\[_Windows 8.1, 8.0, 7 only: Also download and install the Windows Performance Toolkit (WPT) from the [[Windows 8.1 ADK|https://aka.ms/ADK]]_\]
-* TODO: Capture and analyze your first trace...
+* For analysis, also get the Windows Performance Analyzer [(WPA)](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/)<br/>
+\[_Windows 8.1, 8.0, 7 only: Also download and install the Windows Performance Toolkit (WPT) from the [Windows 8.1 ADK](https://aka.ms/ADK)_\]
+
+* Capture and analyze your first CPU trace:
+  * _MSO-Scripts_\\`TraceCPU Start`<br/>
+  _Exercise the application/scenario._
+  * _MSO-Scripts_\\`TraceCPU Stop`
+  * _MSO-Scripts_\\`TraceCPU View` &nbsp; _Launches the [Windows Performance Analyzer](https://devblogs.microsoft.com/performance-diagnostics/tag/wpa/)_
+
+  [See the Wiki: TraceCPU](https://github.com/microsoft/MSO-Scripts/wiki/CPU-and-Threads)
