@@ -22,12 +22,19 @@ In fact, it works well with any application type:
 
 ### Q: What if I can't run PowerShell scripts in my environment? ###
 **A:** PowerShell's [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) is a safety feature which helps prevent the execution of malicious scripts.
-* Run: `<path>\TraceCPU.bat Status`
+* Run (CMD): `<path>\TraceCPU.BAT Status`
 * OR Run: `PowerShell -EP unrestricted <path>\TraceCPU.ps1 Status`
 * OR Use (_as allowed by your IT Administrator_): [PowerShell's Set-ExecutionPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy)
-* OR: Run the MSO-Scripts commands with the -verbose option (eg. `TraceCPU Start -verbose`) on a non-locked-down device.<br/>
-Note the underlying commands and run them directly in the locked-down environment.<br/>
-Copy the resulting .ETL trace file back to the first device and run: `TraceCPU View -Path "<path>\<trace>.etl"`
+* OR Run the raw [WPR](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) commands:
+  * Run the MSO-Scripts commands with the -verbose option on a non-locked-down device,<br/>
+    noting the underlying WPR -Start and -Stop commands:<br/>
+    `TraceCPU Start -verbose`<br/>
+    `TraceCPU Stop -verbose`
+  * Copy the referenced .WPRP (XML) files to the locked-down device.
+  * Run the WPR commands in the locked-down environment (Admin CMD).<br/>
+    _WPR.exe is pre-installed on Windows 10/11+._
+  * Copy the resulting .ETL trace file back to the first device and run:<br/>
+    `TraceCPU View -Path "<path>\<trace>.etl"`
 
 ### Q: How do I get started? ###
 * Download and unzip [the script-set from this project](../archive/refs/heads/main.zip).<br/>
