@@ -168,7 +168,7 @@ A process loads and pages-in a module or data file, then unloads it.
 > [!CAUTION]
 > Extensive memory usage by a process or driver has _opportunity cost._<br/>
 > Stage 1: Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness via the Standby List.<br/>
-> Stage 2: Using large amounts of RAM in one process can causing [trimming and paging](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set) in others, inducing delays.<br/>
+> Stage 2: Using large amounts of RAM in one process can cause [trimming and paging](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set) in others, inducing delays.<br/>
 > Stage 3: When processes or drivers compete for a substantial fraction of available Physical RAM, [thrashing](https://en.wikipedia.org/wiki/Memory_paging#Thrashing) may occur, slowing the system substantially.
 
 > [!NOTE]
