@@ -19,11 +19,11 @@ _With less code active on the system, there will be fewer modules referenced onc
 * Be patient! The second round is always faster, since most symbol files will have been cached.
 * Launch WPA (_View command_) with the -FastSym switch. _This eliminates the slowdown from steps 1-3 above._<br>
  &nbsp; &nbsp; `TraceCPU View -FastSym`<br/>
-This works by launching WPA with: _-symbols -symcacheonly_
+This works by launching WPA with: _`-symbols -symcacheonly`_
 * Limit WPA to load symbols for just a few processes.<br/>
 &nbsp; &nbsp; In WPA: Trace > Configure Symbol Paths > Load Settings tab > Enable: Load symbols per the following restrictions:<br/>
 &nbsp; &nbsp; &nbsp; &nbsp; "Load symbols for the following processes:"<br/>
-&nbsp; &nbsp; &nbsp; &nbsp; _Add the binary names of the processes of interest: Outlook.exe, Excel.exe, etc._
+&nbsp; &nbsp; &nbsp; &nbsp; _Add the binary names of the processes of interest: Excel.exe, PowerPnt.exe, WinWord.exe, etc._
 * Resolve symbols _asynchronously._<br/>
 &nbsp; &nbsp; - Use [the GetSymbols script](#get-symbols) to resolve symbols in the background against all or specific modules.<br/>
 &nbsp; &nbsp; - Or launch a separate WPA on a _trial_ .ETL file to resolve its symbols in the background.<br/>
@@ -68,7 +68,7 @@ Run the script: _MSO-Scripts_\\`ResetWPA [-All]`
 Set the environment variable (in seconds): `set SYMSRV_HTTP_RECEIVE_TIMEOUT=240`
 * **GetSymbols†** finds and downloads symbols of modules referenced within a given ETW Trace Log (.ETL):
   * Run: _MSO-Scripts_\\`BETA\GetSymbols.bat /?`
-* [SymChk](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-symchk) finds and downloads PDB symbol files for specific modules on your machine:
+* [**SymChk**](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-symchk) finds and downloads PDB symbol files for specific modules on your machine:
   * Get SymChk.exe : [Install _only_ the Windows WDK](https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk#download-icon-for-wdk-step-3-install-wdk).<br/>
 Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
   * Ensure the environment variable: [_NT_SYMBOL_PATH](https://learn.microsoft.com/en-us/windows/win32/debug/using-symsrv#setting-the-symbol-path)<br/>
@@ -79,7 +79,7 @@ Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
 <a name="deeper"/>
 
 ## Digging Deeper ##
-[XPerf.exe](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-toolkit-technical-reference) can perform module/symbol operations on an ETL trace.<br/>
+[**XPerf**](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-toolkit-technical-reference) can perform module/symbol operations on an ETL trace.<br/>
 (XPerf.exe is often adjacent to WPA.exe, or [available in the ADK / Windows Performance Toolkit](https://aka.ms/adk).)
  * List module names with timestamp & date:<br/>
 `xperf -i <TRACE>.etl -a symcache -imageid`
