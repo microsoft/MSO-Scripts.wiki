@@ -73,7 +73,7 @@ __________________________
    - **Paging (Swapping):** moving code/data into and out of a process's address space via [Virtualized RAM](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage).
    - **System Pagefile:** backing file(s) for virtualized data not otherwise backed by a module or data file. Usually: c:\pagefile.sys
    - **Hard Page Fault:** page(s) of RAM must be [populated with code/data _from disk_](https://techcommunity.microsoft.com/t5/ask-the-performance-team/the-basics-of-page-faults/ba-p/373120#:~:text=hard%20page%20faults%20and%20soft%20page%20faults) before entering the process's address space.
-   - **Soft Page Fault:** page(s) of RAM are _already cached_ with code/data, or contain zeros, upon entering the process's address space.
+   - **Soft Page Fault:** page(s) of RAM are _already cached_ with code/data, or contain zeros, before entering the process's address space.
    - **Working Set:** the system's accounting of [how RAM is currently assigned](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) to each process.
    - **Trimming:** removing Physical RAM from one or more processes so that it may be used elsewhere. (This reduces the Working Set.)
    - **Memory Pressure:** demand for Virtualized RAM exceeds available Physical RAM, [requiring trimming](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set).
@@ -106,7 +106,7 @@ _The sum total **Commit Charge** across the entire system cannot exceed the **Sy
 <br/>
 
 > [!NOTE]
-> In some configurations, Windows will limit the automatic growth of its pagefiles to 3X Physical RAM size, for a total **System Commit Charge Limit** of 4X installed RAM. The size of system pagefiles can also be [set manually](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows).
+> In some configurations, Windows will limit the automatic growth of its pagefiles to [3X Physical RAM size](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows#system-managed-page-files), for a total **System Commit Charge Limit** of 4X installed RAM. The size of system pagefiles can also be [set manually](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows).
 
 See also: [Commit Charge vs. Committed Address Space](Reference-Set#commit)
 
@@ -118,7 +118,7 @@ __________________________
 
 ### Out-of-Memory Conditions (OOM) ###
 
-1. **Commit Charge:** OOM occurs when a requested allocation would cause the sum total Commit Charge across all processes to exceed [the System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit).
+1. **Commit Charge:** OOM occurs when a requested Virtual Memory allocation would cause the sum total Commit Charge across all processes to exceed [the System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit).
 
 2. **Virtual Address Space:** OOM occurs when there is no contiguous range within the Virtual Address Space of a process available to satisfy an allocation request. (Typically for a 32-bit process: 4 GB max)
 
@@ -128,7 +128,7 @@ __________________________
 > TRUE or FALSE?<br/>
 > **Unused Memory is _Wasted Memory._**
 > * **Application:** FALSE - RAM left unused by an application is _not wasted_.
-> * **Operating System:** TRUE - The OS should put _all Physical RAM_ to good use.
+> * **Operating System:** TRUE - The OS should put _most all Physical RAM_ to good use.
 >
 > The Desktop OS makes use of otherwise unused RAM to improve system responsiveness through a cache called the [Standby List](#standby).
 
@@ -139,7 +139,7 @@ __________________________
 <a name="standby" />
 
 ### The Standby List: Code and Data Caching ###
-Physical RAM usage can be categorized in various ways, particularly:
+Physical RAM usage can be categorized in this way:
 * **Active / In Use:** RAM used by processes, drivers or the operating system.
 * **Standby:** RAM containing cached code/data not currently in use. &#x25C4; &#x25C4; &#x25C4;
 * **Modified:** RAM whose contents must be flushed to disk before being reused.
@@ -154,7 +154,7 @@ Physical RAM usage can be categorized in various ways, particularly:
 A process loads and pages-in a module or data file, then unloads it.
 
 **Q:** &nbsp;Where does that code/data go, once unloaded?<br/>
-**A:** &nbsp;It goes to the **Standby List**: RAM containing cached code/data awaiting future use.
+**A:** &nbsp;It goes to the **Standby List:** RAM containing cached code/data awaiting future use.
 
 **Q:** &nbsp;What about a system service which speculatively preloads code/data from disk into unused RAM (Standby List) to improve responsiveness?<br/>
 **A:** &nbsp;This is the [SysMain (SuperFetch)](https://answers.microsoft.com/en-us/windows/forum/all/what-is-sysmain-and-why-does-it-sometimes-use-a/1ec873ab-ae92-4935-96a2-b32c691d247a) system service, active on Desktop versions of Windows.
@@ -173,7 +173,7 @@ A process loads and pages-in a module or data file, then unloads it.
 
 > [!NOTE]
 > See the current Physical RAM usage using:
-> * [RAMMap](https://sysinternals.com/downloads/rammap): &nbsp; 'Use Counts' tab
+> * [RAMMap](https://sysinternals.com/downloads/rammap): &nbsp; 'Use Counts' tab. &nbsp; To see the Standby List, go to the 'File Summary' tab, 'Standby' column.
 > * [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager): &nbsp; Performance > Memory > [Memory composition bar chart](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory)
 > * [Resource Monitor](https://techcommunity.microsoft.com/t5/ask-the-performance-team/using-resource-monitor-to-troubleshoot-windows-performance/ba-p/375008#:~:text=physical%20memory): &nbsp; Memory tab > Physical Memory bar chart
 > * [ETW - Resident Set](Reference-Set#resident): &nbsp;a snapshot of physical RAM usage
@@ -273,7 +273,7 @@ _Color Legend: see the Type column of the middle table._
 **Blocks:** sub-regions of differing sub-characteristics such as Protection<br/>
 **Largest†:** the largest block of contiguous Virtual Address Space with this characteristic
 
-**† The Largest/Free value** is the largest block of contiguous Virtual Address Space available for a single new allocation, loaded module, mapped file, etc. (This is typically a concern only for 32-bit processes, where the total available address space is 4 GB.) For example, if the largest free block is less than 1 MB then thread creation (with a 1 MB stack) will fail.
+**† The Largest/Free value** is the largest block of contiguous Virtual Address Space available for a single new allocation, loaded module, mapped file, etc. (This is typically a concern only for 32-bit processes, where the total available address space is 4 GB, max.) For example, if the largest free block is less than 1 MB then thread creation (with a 1 MB stack reservation) will fail.
 
 **\* The Commit Charge** is sometimes subdivided into **Private** and **Shareable** so that when summing across processes (to compare against the [System Commit Charge Limit](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory:~:text=system%20commit%20memory%20limit)), the Shareable section can avoid double-counting. In VMMap, the Process Commit Charge is roughly the sum of Private Total + Committed Shareable values (middle table).<br/>
 &nbsp; &nbsp; &#x2022; **Private:** usually allocated via VirtualAlloc (often through the Windows Heap)<br/>
@@ -366,7 +366,8 @@ __________________________
 
 ## More to Explore ##
 
-* [Where did my memory go!?](https://techcommunity.microsoft.com/t5/ask-the-performance-team/mystery-memory-leak-where-did-my-memory-go/ba-p/1675369)
+* [Windows Process Memory Usage Demystified](https://web.archive.org/web/20200117163439/http://blogs.microsoft.co.il/sasha/2016/01/05/windows-process-memory-usage-demystified/)
+* [Where Did My Memory Go!?](https://techcommunity.microsoft.com/t5/ask-the-performance-team/mystery-memory-leak-where-did-my-memory-go/ba-p/1675369)
 * [Pushing the Limits of Windows: Physical Memory](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674)
 * [Pushing the Limits of Windows: Virtual Memory](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-virtual-memory/ba-p/723750)
 * [Physical and Virtual Memory in Windows 10](https://answers.microsoft.com/en-us/windows/forum/all/physical-and-virtual-memory-in-windows-10/e36fb5bc-9ac8-49af-951c-e7d39b979938)
