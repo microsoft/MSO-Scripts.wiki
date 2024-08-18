@@ -40,6 +40,7 @@ PDB and SymCache files can be [further configured within WPA](https://learn.micr
 
 Since finding, loading, and resolving native symbols can be slow at times, see the [hints for optimizing symbol resolution](Advanced-Symbols#optimize).
 
+
 <a name="managed" />
 
 ## Managed Code: C#, Common Language Runtime (CLR), .NET ##
@@ -96,5 +97,6 @@ TODO: Minification?
 
 ### See Also ###
 * [Advanced Symbol Resolution Topics](Advanced-Symbols)
+* [Microsoft Office to Publish Symbols](https://msrc.microsoft.com/blog/2022/08/microsoft-office-to-publish-symbols-starting-august-2022/)
 * [Loading Symbols](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols)
 * [Load Symbols or Configure Symbol Paths](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/load-symbols-or-configure-symbol-paths)
