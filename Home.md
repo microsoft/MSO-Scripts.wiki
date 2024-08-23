@@ -31,12 +31,13 @@
 
 ### What are the requirements? ###
 #### Capture the Trace ####
-* Windows 11+, 10, 8.x, 7
+* Windows 11+, 10, 8.x, 7: &nbsp; x86 / x64 / ARM
 * PowerShell 2+ (_part of Windows_)
 * Windows Performance Recorder [(WPR)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) (_part of Windows 10+, or the [Windows ADK](https://aka.ms/ADK)_)
 * Adminstrator access
+
 #### Analyze the Trace ####
-* Windows 11+, 10, 8.1
+* Windows 11+, 10, 8.1: &nbsp; x64
 * PowerShell 2+ (_part of Windows_)
 * Windows Performance Analyzer [(WPA)](https://apps.microsoft.com/detail/9n0w1b2bxgnz)
 
