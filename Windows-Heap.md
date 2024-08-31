@@ -83,7 +83,9 @@ The Heap Chart/Table answers the question: What code is allocating memory via Wi
 > **Count<sub> Peak Outstanding </sub>:** Total count of unfreed Windows Heap allocations at the highest point, with time stamp.<br/>
 > **Size<sub> Peak Outstanding </sub>:** Total size of unfreed Windows Heap allocations at the highest point, with time stamp.
 
-**See also:** [Exploring Process Heaps using WPA](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/exploring-process-heaps-using-windows-performance-analyzer)
+**See Also**
+* [Exploring Process Heaps using WPA](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/exploring-process-heaps-using-windows-performance-analyzer)
+* [Understanding heap data using Windows Performance Analyzer (Video)](https://www.youtube.com/watch?v=ufwRgqZEK7E) (_Microsoft Build 2011_)
 
 <br/>
 
