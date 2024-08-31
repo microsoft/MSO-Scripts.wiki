@@ -140,8 +140,14 @@ and follow the instructions at the end.
 * [Recording PMU Events](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-pmu-events)
 * [Recording Hardware Performance (PMU) Events with Complete Examples](https://devblogs.microsoft.com/performance-diagnostics/recording-hardware-performance-pmu-events-with-complete-examples/)
 * [Intel CPU Metrics Reference](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-1/cpu-metrics-reference.html)
+
+<br/>
+
+**<u>WINDOWS PERFORMANCE ANALYSIS</u>**
+* [Windows Performance Deep Dive](https://www.youtube.com/@WindowsPerformanceDeepDive)
+* [Microsoft Developer Channel - Performance](https://www.youtube.com/@MicrosoftDeveloper/search?query=Performance)
+* [Windows Performance Deep Dive Troubleshooting](https://www.youtube.com/watch?v=6IXx7xx8t2Y) _TechEd 2014_
+* [App Performance: The Windows Performance Toolkit](https://www.youtube.com/watch?v=qfB0F7hY-Go) _Build 2013_
+* [Improving Performance with the Windows Performance Toolkit](https://www.youtube.com/watch?v=nSPsrMFlqUE) _Build 2011_
+* [Introduction to Windows Performance Analyzer](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/)
 * [**TraceEvent** – Monitoring and Diagnostics for the Cloud](https://devblogs.microsoft.com/dotnet/announcing-traceevent-monitoring-and-diagnostics-for-the-cloud/)
-
-<!-- LLC = Last Level Cache ; PMC = Processor Monitor Counter ? ; PMU = Processor Monitor Unit ? -->
-
-<!-- WPA: https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/ -->
