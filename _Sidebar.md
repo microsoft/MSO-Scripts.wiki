@@ -30,4 +30,5 @@
  **• [ETW Providers](Customize-Tracing#providers)**<br/>
  **• [Environment Variables](Customize-Tracing#envvar)**<br/>
  **• [Modify the Scripts](Customize-Tracing#modify)**<br/>
- **• [CPU Monitor Counters](Customize-Tracing#pmu)**
+ **• [CPU Monitor Counters](Customize-Tracing#pmu)**<br/>
+ **• [More Performance Resources](Customize-Tracing#resources)**
