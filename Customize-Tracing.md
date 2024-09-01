@@ -143,7 +143,9 @@ and follow the instructions at the end.
 
 <br/>
 
-**<u>WINDOWS PERFORMANCE ANALYSIS</u>**
+<a name="resources"/>
+
+**<u>WINDOWS PERFORMANCE RESOURCES</u>**
 * [Windows Performance Deep Dive](https://www.youtube.com/@WindowsPerformanceDeepDive)
 * [Microsoft Developer Channel - Performance](https://www.youtube.com/@MicrosoftDeveloper/search?query=Performance)
 * [Windows Performance Deep Dive Troubleshooting](https://www.youtube.com/watch?v=6IXx7xx8t2Y) _TechEd 2014_
