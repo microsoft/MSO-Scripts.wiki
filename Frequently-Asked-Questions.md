@@ -15,7 +15,7 @@
 
 ### Q: What types of applications does it work with? ###
 **A:** MSO-Scripts was specially designed to work with Microsoft Office and Windows.<br/>
-In fact, it works well with any application type:
+In fact, it works well with [any application type](Symbol-Resolution):
 * Native: C++ / C / Assembly
 * Managed: C# / Common Language Runtime
 * JavaScript: Chromium / Chakra
