@@ -70,7 +70,15 @@ MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https
 * **Full Stacks:** the aggregation of all call stacks leading to the network request, First + Middle + Last.
 
 > [!NOTE]
+> Stackwalking works on all platforms: Native (C, C++), Managed (C#, [CLR](https://learn.microsoft.com/en-us/dotnet/standard/clr) with `Start -CLR`), and JavaScript (V8, [Chakra](https://en.wikipedia.org/wiki/Chakra_(JavaScript_engine)) with `Start -JS`).
+> However, stack chaining works only with Native code using the [Windows and/or Office Thread Pools](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-pools).
+
+> [!NOTE]
 > In the current version of the NetBlame add-in for WPA, when there is _exactly one_ thread's call stack leading to a network request, it appears in _both columns_: First Stack and Last Stack.  This can be useful in some scenarios, confusing in others.
 
-See also: [Symbol Resolution](Symbol-Resolution)
+<br/>
+
+**<u>See Also</u>**<br/>
+- [Network Activity: Deep Dive](https://www.youtube.com/watch?v=YL0kZXq-bIU) (YouTube)<br/>
+- [Symbol Resolution](Symbol-Resolution)
 
