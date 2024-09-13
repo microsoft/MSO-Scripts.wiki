@@ -132,7 +132,7 @@ Table of RAM usage associated with dynamically allocated Virtual Memory via Heap
 > &nbsp; ◦ Prefetcher (for optimizing process launch)<br/>
 > &nbsp; ◦ Driver
 
-> [!NOTE]
+> [!TIP]
 > Wherever you see lots of "n/a" in the Stack column, open [the View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) (Ctrl+E) and enable another Stack column: Access, Allocation, Impacting Stack
 
 <br/>
@@ -228,8 +228,8 @@ Run: `TraceMemory Start [-Snap] ...`
 > More info, run: `WPA -? "Event Tracing for Windows"`
 
 See also:
+* [Interpret Resident Set Data Using WPA](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-1#step-4-interpret-resident-set-data-using-wpa)
 * [RAMMap](Windows-Memory-Cheat-Sheet#rammap)
-* [Resident Set Definition](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-1#:~:text=the%20Resident%20Set%20is%20the%20set%20of%20pages%20that%20currently%20reside%20in%20physical%20memory%20(RAM))
 
 <br/>
 
