@@ -18,7 +18,7 @@
 
 ## <u>Quick Start</u> ##
   * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
-  * _MSO-Scripts_\\`TraceCPU Start [-Lean] [-Lite] [-Hang]`<br/>
+  * _MSO-Scripts_\\`TraceCPU Start [-Lean] [-Lite] [-Hang] [-Loop]`<br/>
   _Exercise the application/scenario._
   * _MSO-Scripts_\\`TraceCPU Stop [-Hang]`
   * _MSO-Scripts_\\`TraceCPU View [-Hang]`
@@ -26,7 +26,8 @@
   Options for reduced data collection:<br/>
   &nbsp; &nbsp; `-Lean` : CPU samples only, no stackwalk.<br/>
   &nbsp; &nbsp; `-Lite` : CPU samples only, with stackwalk.<br/>
-  &nbsp; &nbsp; `-Hang` : Stackwalk all threads at Start and Stop. (May be slow to Start and to Stop with a high system thread count.)
+  &nbsp; &nbsp; `-Hang` : Stackwalk all threads at Start and Stop. (May be slow to Start and to Stop with a high system thread count.)<br/>
+  &nbsp; &nbsp; `-Loop` : Record only the last few minutes of activity (circular tracing buffer).
 
   List all options:
   * _MSO-Scripts_\\`TraceCPU -?`
