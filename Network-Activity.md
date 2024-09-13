@@ -80,5 +80,6 @@ MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https
 
 **<u>See Also</u>**<br/>
 - [Network Activity: Deep Dive](https://www.youtube.com/watch?v=YL0kZXq-bIU) (YouTube)<br/>
+- [Introduction to Network Trace Analysis](https://techcommunity.microsoft.com/t5/core-infrastructure-and-security/bg-p/CoreInfrastructureandSecurityBlog/label-name/WillAftring)<br/>
 - [Symbol Resolution](Symbol-Resolution)
 
