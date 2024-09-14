@@ -149,7 +149,7 @@ The **Ready Thread** signaled/released the **New Thread** to exit the _Waiting_ 
 
 5. Return to step 3 ↑ to reveal another section of blocking code.
 
-Find additional analysis tips here: [Navigating the Windows Performance Analyzer (WPA)](https://www.owiki.ms/wiki/Performance/MSO-Scripts/NavigatingWPA)
+Find additional analysis tips here: [Getting Started with the Windows Performance Analyzer (WPA)](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/)
 
 > [!NOTE]
 > When you see "Dpc" ([Delayed/Deferred Procedure Call](https://en.wikipedia.org/wiki/Deferred_Procedure_Call))
