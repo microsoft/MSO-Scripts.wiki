@@ -60,7 +60,7 @@ The CPU Samples Chart/Table answers the question: **Why is the CPU running?**
 > [!TIP]
 > To apply predefined labels to each thread, use [the View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor)
 > to enable the [Stack Tag](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/stack-tags) column.<br/>
-> Note that the first/main thread of the process has Module = \*.exe [eg. Excel.exe], and its call stack contains the function \*WinMain\*.
+> Note that the first/main thread of the process has Module = \*.exe [eg. Excel.exe], and (for Native code) its call stack contains the function \*WinMain\*.
 
 > [!NOTE]
 > Each sample event records both a stackwalk (except with `-Lean`) and the execution location (code address / module).<br/>
@@ -101,7 +101,8 @@ The Wait Analysis Chart/Table answers the question: **Why is the CPU NOT running
 **Lifecycle of a Thread**<br/>
 <img src="https://github.com/user-attachments/assets/d5ad581c-4925-4eed-a3b0-7566f6424e02" width="800px" /><br/>
 The **New Thread** (represented here) transitions from _Waiting → Ready → Scheduled/Running._<br/>
-The **Ready Thread** signaled/released the **New Thread** to exit the _Waiting_ state.
+(_It is the "**New** Thread" because it has newly entered the pool of schedulable threads._}<br/>
+The **Ready(ing) Thread** signals/releases the **New Thread** to enter the **_Ready_** state.
 
 <br/>
 
