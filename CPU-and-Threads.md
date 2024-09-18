@@ -32,6 +32,12 @@
   List all options:
   * _MSO-Scripts_\\`TraceCPU -?`
 
+> [!IMPORTANT]
+> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceCPU.BAT ...`<br/>
+> See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
+
+<br/>
+
 ## <u>The Long Story</u> ##
 
 <a name="sampling" />
@@ -65,9 +71,11 @@ The CPU Samples Chart/Table answers the question: **Why is the CPU running?**
 > [!NOTE]
 > Each sample event records both a stackwalk (except with `-Lean`) and the execution location (code address / module).<br/>
 > To view the concentration of the most active functions / modules, even without stackwalks:
-> * In WPA, the CPU Samples tab, open [the View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor).
+> * In WPA, the CPU Samples tab (top chart/table), open [the View Editor (Ctrl+E)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor).
 > * Turn off the 'Stack' column.
-> * Turn on the 'Module' and 'Function' columns.
+> * Turn on the 'Module' and 'Function' columns.<br/>
+> OR
+> * Simply scroll to the bottom of the "CPU Samples" tab to find the bottom chart/table: "CPU Usage (Sampled) &nbsp; Samples by Source/Line"
 
 <br/>
 
