@@ -20,6 +20,8 @@ In fact, it works well with [any application type](Symbol-Resolution):
 * Managed: C# / Common Language Runtime
 * JavaScript: Chromium / Chakra
 
+<a name="policy" />
+
 ### Q: What if I can't run PowerShell scripts in my environment? ###
 **A:** PowerShell's [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) is a safety feature which helps prevent the execution of malicious scripts.
 * Run (CMD): `<path>\TraceCPU.BAT Status`
