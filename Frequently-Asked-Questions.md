@@ -38,6 +38,8 @@ In fact, it works well with [any application type](Symbol-Resolution):
   * Copy the resulting .ETL trace file back to the first device and run:<br/>
     `TraceCPU View -Path "<path>\<trace>.etl"`
 
+<a name="QuickStart" />
+
 ### Q: How do I get started? ###
 * Either clone, or download and unzip [the script-set from this project](../archive/refs/heads/main.zip).<br/>
 * For analysis, also get the Windows Performance Analyzer [(WPA)](https://apps.microsoft.com/detail/9n0w1b2bxgnz)<br/>
@@ -48,6 +50,10 @@ In fact, it works well with [any application type](Symbol-Resolution):
   _Exercise the application/scenario._
   * _MSO-Scripts_\\`TraceCPU Stop`
   * _MSO-Scripts_\\`TraceCPU View` &nbsp; _Launches the [Windows Performance Analyzer](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/)_
+
+> [!Important]
+> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceCPU.BAT ...`<br/>
+> See: [What if I can't run PowerShell scripts in my environment?](#policy)
 
   [See the Wiki: TraceCPU](https://github.com/microsoft/MSO-Scripts/wiki/CPU-and-Threads)<br/>
   [See also: WPA - Performance and Diagnostics](https://devblogs.microsoft.com/performance-diagnostics/tag/wpa/)
