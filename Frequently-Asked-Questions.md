@@ -23,10 +23,11 @@ In fact, it works well with [any application type](Symbol-Resolution):
 <a name="policy" />
 
 ### Q: What if I can't run PowerShell scripts in my environment? ###
-**A:** PowerShell's [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) is a safety feature which helps prevent the execution of malicious scripts.
+**A:** PowerShell's [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) and [Session Language Mode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_language_modes) are safety features which help prevent the execution of malicious scripts.
 * Run (CMD): `<path>\TraceCPU.BAT Status`
-* OR Run: `PowerShell -EP unrestricted <path>\TraceCPU.ps1 Status`
+* OR Set a temporary Execution Policy. Run: `PowerShell -EP unrestricted <path>\TraceCPU.ps1 Status`
 * OR Use (_as allowed by your IT Administrator_): [PowerShell's Set-ExecutionPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy)
+* OR Review the [PowerShell Session Language Mode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_language_modes). _Required: FullLanguage or RestrictedLanguage_
 * OR Run the raw [WPR](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) commands:
   * Run the MSO-Scripts commands with the -verbose option on a non-locked-down device,<br/>
     noting the underlying WPR -Start and -Stop commands:<br/>
