@@ -27,6 +27,10 @@ List all options:
 > [!NOTE]
 > `TraceHeapEx` works the same way as `TraceHeap`, but it also traces [Windows Handles](https://github.com/microsoft/MSO-Scripts/wiki/Handles).
 
+> [!IMPORTANT]
+> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceCPU.BAT ...`<br/>
+> See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
+
 <br/>
 
 ### <u>The Long Story</u> ###
@@ -40,7 +44,7 @@ There is also an ETW provider for tracing the base allocator VirtualAlloc.
 
 > [!IMPORTANT]
 > Because of the way [Virtual Memory](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage) works, RAM usage is only indirectly related to the _memory_ allocated through HeapAlloc and VirtualAlloc.
-> Actual RAM usage is measured and traced as [_Working Set_](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or [_Reference Set_](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set).<br/>
+> Actual RAM usage is measured and traced as [_Working Set_](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or [_Reference Set_](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set) or [_Resident Set_](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-1#:~:text=Resident%20Sets%20provide%20a%20holistic%20and%20instantaneous%20snapshot).<br/>
 > See: [`TraceMemory`](Reference-Set)
 
 ### 1. Heap Tracing ###
