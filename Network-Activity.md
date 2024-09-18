@@ -29,6 +29,12 @@
   List all options:
   * _MSO-Scripts_\\`BETA\TraceNetwork -?`
 
+> [!IMPORTANT]
+> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`BETA\TraceNetwork.BAT ...`<br/>
+> See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
+
+<br/>
+
 ### <u>Long Story</u> ###
 Windows and many of its applications, such as Microsoft Office, use WinHTTP, WinINet, and related services to communicate via network/internet.<br/>
 These and most every other Windows-based network service are built on top of WinSock, which communicates via the TCP/IP layer.
