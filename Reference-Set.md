@@ -27,6 +27,10 @@ Here we focus mostly on tracing RAM usage as its corresponding code/data is page
   List all options:
   * _MSO-Scripts_\\`TraceMemory -?`
 
+> [!IMPORTANT]
+> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceMemory.BAT ...`<br/>
+> See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
+
 <br/>
 
 ## <u>The Long Story</u> ##
