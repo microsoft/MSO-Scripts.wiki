@@ -28,7 +28,7 @@ List all options:
 > `TraceHeapEx` works the same way as `TraceHeap`, but it also traces [Windows Handles](https://github.com/microsoft/MSO-Scripts/wiki/Handles).
 
 > [!IMPORTANT]
-> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceCPU.BAT ...`<br/>
+> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceHeap.BAT ...`<br/>
 > See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
 
 <br/>
