@@ -32,6 +32,12 @@ The TraceOutlook script additionally enables, gathers, and zips the [logs](https
   List all options:
   * _MSO-Scripts_\\`TraceOutlook -?`
 
+> [!IMPORTANT]
+> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceOffice.BAT ...`<br/>
+> See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
+
+<br/>
+
 ### <u>The Long Story</u> ###
 
 #### Unified Logging Service (ULS) ####
