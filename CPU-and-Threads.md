@@ -197,6 +197,7 @@ To manually [open the WPA View Profile](https://learn.microsoft.com/en-us/window
 
 ### <u>Deep Dive</u> ###
 
+* [**Expose CPU &amp; Thread Activity on Windows with TraceCPU**](https://youtu.be/GZJNTDD2vo4) - Video
 * [CPU Analysis in WPA](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/cpu-analysis)
 * [CPU Scheduling and Threads](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/optimizing-performance-and-responsiveness#cpu-scheduling-and-threads)
 * [Understanding Critical Path and Wait Analysis](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/optimizing-performance-and-responsiveness-exercise-3)
