@@ -61,6 +61,8 @@ MSO-Scripts gathers the essential ETW events from TCP/IP, WinSock, WinINet, WinH
 
 ![WPA Network View](https://github.com/microsoft/MSO-Scripts/assets/48113725/604106df-e774-43db-b947-de9e00531cfb)
 
+<a name="chromium" />
+
 ### Chromium (Chrome, Edge, WebView2) ###
 The Chromium network engine is able to emit ETW events related to its activity, URLs and the like.<br/>
 However, these events are not currently able to correlate well with the other ETW providers.<br/>
