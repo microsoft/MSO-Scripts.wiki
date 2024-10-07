@@ -64,9 +64,36 @@ MSO-Scripts gathers the essential ETW events from TCP/IP, WinSock, WinINet, WinH
 <a name="chromium" />
 
 ### Chromium (Chrome, Edge, WebView2) ###
-The Chromium network engine is able to emit ETW events related to its activity, URLs and the like.<br/>
-However, these events are not currently able to correlate well with the other ETW providers.<br/>
-Therefore they are exposed in a separate "Chromium Events" tab.
+The Chromium network engine is able to emit ETW events related to its activity, including URLs.<br/>
+However, these events do not correlate well with the other, underlying ETW Network providers,
+and therefore they are not processed by the WPA add-in, and **they do not show up in the "NetBlame URL Table" tab.**
+(In that tab, under the Browser process, you will still find the underlying WinSock and TcpIp events, which do not reveal the URLs.)
+
+To view Chromium's URLs and related activity, here are three options:
+1. Use the "Chromium Events" tab (from the command: `BETA\TraceNetwork View`).<br/>
+   &nbsp; &nbsp; This view uses a [Regions of Interest](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/regions-of-interest) specification to organize a subset of Chromium events in a useful way.
+2. Use the experimental _TraceEdgeChrome_ script to capture an alternate trace of Edge / Chrome / WebView2 activity.
+   * Optional: Close the Edge / Chrome Browser and kill all its processes: `TaskKill /f /im MSEdge.exe` _or Chrome.exe, etc._
+   * _MSO-Scripts_\\`BETA\TraceEdgeChrome Start -JS`
+   * _Launch and exercise the browser._
+   * _MSO-Scripts_\\`BETA\TraceEdgeChrome Stop`
+   * _MSO-Scripts_\\`BETA\TraceEdgeChrome View`<br/>
+   This view has two charts/tables:<br/>
+   a. Annotated Generic Events: In the 'Annotation' column find the "URL" annotation for the process of interest.<br/>
+   &nbsp; &nbsp; (_The URL itself is usually in Field 3 or 4._)<br/>
+   b. Regions of Interest: Corresponding Begin/End events are paired and charted to show elapsed time.
+3. Load the alternate WPA View Profile: &nbsp; &nbsp; Profiles > Apply > Browse > ...<br/>
+   _MSO-Scripts_\\`BETA\WPAP\MSEdge.wpaProfile` &nbsp; (_the default view for_ `TraceEdgeChrome`)<br/>
+   &nbsp; &nbsp; &nbsp; &nbsp; a. Lists generic Browser events, where URL-bearing events are annotated: "URL"<br/>
+   &nbsp; &nbsp; &nbsp; &nbsp; b. Corresponding Begin/End events are paired and charted to show elapsed time.<br/>
+   _MSO-Scripts_\\`WPAP\EdgeRegions.wpaProfile` &nbsp; (_a default view for_ `TraceNetwork`)<br/>
+   &nbsp; &nbsp; &nbsp; &nbsp; a. Organizes a subset of Chromium events in a useful way.
+
+> [!NOTE]
+> Stack walk information for Chromium events is available in the 'Generic Events' tables in the `MSEdge.wpaProfile` view profile (the default view profile for the `TraceEdgeChrome` script).
+> * Ensure: Trace > Load Symbols
+> * Enable the 'Stack' column (Ctrl-E)
+> * See also [Symbol Resolution: JavaScript](Symbol-Resolution#javascript)
 
 ### Symbolic Call Stack Attribution ###
 Each event which creates a network request registers the flow of code which led to that event, i.e. a _call stack_ (stackwalk) on that execution thread. However, network events are usually scheduled on one execution thread to occur soon thereafter on another thread. There may be many threads involved in the scheduling chain.
