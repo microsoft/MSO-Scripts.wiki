@@ -34,16 +34,20 @@ A basic symbol path: `_NT_SYMBOL_PATH = cache*c:\symbols;srv*https://msdl.micros
 * [WPA uses](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#symcache-examples) the environment variable **_NT_SYMCACHE_PATH** to help configure its SymCache search and cache strategy.<br/>
 A basic SymCache path: `_NT_SYMCACHE_PATH = c:\symcache*<alternate_path>`
 
-In MSO-Scripts, symbol resolution for Native Code is enabled automatically.  If either of the two environment variables `_NT_SYMBOL_PATH` or `_NT_SYMCACHE_PATH` is not defined, the scripts will provide a basic, default setting which references the Microsoft Public Symbol Server.
+In MSO-Scripts, symbol resolution for Native Code is enabled automatically.  If either of the two environment variables `_NT_SYMBOL_PATH` or `_NT_SYMCACHE_PATH` is not defined, the scripts will provide a basic, default setting which references the [Microsoft Public Symbol Server](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/microsoft-public-symbols).
+
+PDB and SymCache files can be [further configured within WPA](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/load-symbols-or-configure-symbol-paths) under: Trace > Configure Symbol Paths
 
 > [!NOTE]
 > By convention, MSO-Scripts will create separate root folders for PDB symbol files and for SymCache files, usually: `c:\Symbols` and `c:\SymCache`<br/>
 > However, .PDB and .SymCache files can coexist within the same root folder if the environment variables are explicitly set in that way.
 
-PDB and SymCache files can be [further configured within WPA](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/load-symbols-or-configure-symbol-paths) under: Trace > Configure Symbol Paths
+> [!IMPORTANT]
+> The downloaded PDB symbol files are no longer needed by WPA, as they are immediately converted to SymCache format.
+> (PDB symbol files may be useful to other tools, such debuggers.)
+> As the accumulated .PDB file storage can become very large, _you may want to delete it from time to time._
 
 Since finding, loading, and resolving native symbols can be slow at times, see the [hints for optimizing symbol resolution](Advanced-Symbols#optimize).
-
 
 <a name="managed" />
 
