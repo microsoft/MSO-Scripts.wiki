@@ -66,7 +66,7 @@ On occasion you need more visibility into a trace's symbol information, perhaps 
 Run the script: _MSO-Scripts_\\`ResetWPA [-All]`
 * WPA fails to download a very large symbol file. Could it have timed out?<br/>
 Set the environment variable (in seconds): `set SYMSRV_HTTP_RECEIVE_TIMEOUT=240`
-* **GetSymbols†** finds and downloads symbols of modules referenced within a given ETW Trace Log (.ETL):
+* **GetSymbols†** finds and downloads symbol files of modules referenced within a given ETW Trace Log (.ETL), and converts them to SymCache format:
   * Run: _MSO-Scripts_\\`BETA\GetSymbols.bat /?`
 * [**SymChk**](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-symchk) finds and downloads PDB symbol files for specific modules on your machine:
   * Get SymChk.exe : [Install _only_ the Windows WDK](https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk#download-icon-for-wdk-step-3-install-wdk).<br/>
@@ -75,6 +75,10 @@ Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
     Example: _NT_SYMBOL_PATH = `cache*c:\symbols;srv*https://msdl.microsoft.com/download/symbols`
   * Run (CMD): `SymChk.exe "<path>\<module>" /v /s "%_NT_SYMBOL_PATH%"`<br/>
     Run (PowerShell): `& SymChk.exe "<path>\<module>" /v /s "$env:_NT_SYMBOL_PATH"`
+
+> [!NOTE]
+> Symbol names in _highly optimized_ native code (C/C++/ASM) are notoriously difficult to resolve.<br/>
+> This is why symbolic stack walks (call stacks) may occasionally include function names which appear to make no sense.
 
 <a name="deeper"/>
 
