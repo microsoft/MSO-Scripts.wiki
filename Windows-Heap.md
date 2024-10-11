@@ -128,11 +128,12 @@ And finally, imagine that you can take a _Diff_ (difference) of two Heap snapsho
 > _Snapshot capture can be configured _only_ via PID._<br/>
 > You can manually configure snapshot capture _per process_ using these commands:<br/>
 > &nbsp; One-shot: `WPR -SingleSnapshot Heap <PIDs> -InstanceName MSO-Trace-Heap#Snap`<br/>
-> &nbsp; Periodic: `WPR -EnablePeriodicSnapshot Heap <Interval_in_Sec> <PIDs> -InstanceName MSO-Trace-Heap#Snap`
+> &nbsp; Periodic: `WPR -EnablePeriodicSnapshot Heap <Interval_in_Sec> <PIDs> -InstanceName MSO-Trace-Heap#Snap`<br/>
+> When tracing ends, a final snapshot is captured for each tracked process: _MSO-Scripts_\\`TraceHeap Stop -Snap`
 
 **How to _Diff_ two Heap Snapshots in WPA:**
 * Select two rows from different snapshots (see the 'Instances' column).
-* Right-click a selected row and choose: Diff
+* Right-click a selected row and choose: Diff View
 * Scroll down to find a Difference table of the two Heap Snapshots.
 
 **Screenshot: Heap Snapshot Diff**
