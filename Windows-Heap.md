@@ -97,7 +97,7 @@ The Heap Chart/Table answers the question: What code is allocating memory via Wi
 
 ### 2. Heap Snapshots ###
 Imagine the Windows Heap keeping a database of all outstanding (unfreed) allocations:<br/>
-address, size, allocation call stack, etc.<br/>
+address, size, allocation stack walk, etc.<br/>
 Each HeapAlloc goes into the database. Each HeapFree gets removed from the database.
 
 Imagine also that you can snapshot that Heap database: You get a view of all outstanding Heap allocations at specific points in time.
@@ -117,11 +117,21 @@ And finally, imagine that you can take a _Diff_ (difference) of two Heap snapsho
 * _MSO-Scripts_\\`TraceHeap Stop -Snap -WPA` &nbsp; _Also launches WPA._
 
 > [!Tip] 
-> Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you trace with:<br/>
-`TraceHeap Start -Snap -Lean ...`
+> Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you trace with -Lean:<br/>
+> &nbsp; _MSO-Scripts_\\`TraceHeap Start -Snap -Lean ...`
 
-**How to _Diff_ two Heap Snapshots ("Instances") in WPA:**
-* Select two rows from different "Instances."
+> [!Note]
+> You can enable multiple process names to track heap allocations at launch:<br/>
+> &nbsp; _MSO-Scripts_\\`TraceHeap Start -Snap -EXE <Name1>.exe,<Name2>.exe,...`<br/>
+> With the -EXE switch, TraceHeap will (optionally) wait for a process with one of those names to launch.
+> It will then use the new Process ID (PID) to further configure periodic snapshot capture for that process (every 5 sec. or 5 min.).
+> _Snapshot capture can be configured _only_ via PID._<br/>
+> You can manually configure snapshot capture _per process_ using these commands:<br/>
+> &nbsp; One-shot: `WPR -SingleSnapshot Heap <PIDs> -InstanceName MSO-Trace-Heap#Snap`<br/>
+> &nbsp; Periodic: `WPR -EnablePeriodicSnapshot Heap <Interval_in_Sec> <PIDs> -InstanceName MSO-Trace-Heap#Snap`
+
+**How to _Diff_ two Heap Snapshots in WPA:**
+* Select two rows from different snapshots (see the 'Instances' column).
 * Right-click a selected row and choose: Diff
 * Scroll down to find a Difference table of the two Heap Snapshots.
 
