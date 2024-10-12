@@ -28,7 +28,7 @@ List all options:
 * _MSO-Scripts_\\`TraceHeap -?`
 
 > [!NOTE]
-> `TraceHeapEx` works the same way as `TraceHeap`, but it also traces [Windows Handles](https://github.com/microsoft/MSO-Scripts/wiki/Handles).
+> `TraceHeapEx` works the same way as `TraceHeap`, but it also traces [Windows Handles](https://github.com/microsoft/MSO-Scripts/wiki/Handles), with no -Snap option.
 
 > [!IMPORTANT]
 > If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceHeap.BAT ...`<br/>
