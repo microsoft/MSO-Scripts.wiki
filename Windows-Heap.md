@@ -5,15 +5,18 @@ Task Manager, [Process Explorer](https://sysinternals.com/downloads/process-expl
 Exposing the _source_ of that memory usage requires runtime tracing via ETW (Event Tracing for Windows).
 
 Here we provide three different ways to trace Virtual Memory allocations via the [Windows Heap Manager](https://techcommunity.microsoft.com/t5/ask-the-performance-team/what-a-heap-of-part-one/ba-p/372424) as well as the Windows base memory allocator, [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/memory/allocating-virtual-memory).
+1. **Windows Heap Tracing** by process (highly detailed, high overhead)
+2. **Windows Heap Snapshots** by process
+3. **Heap 'Sampling'**: Trace VirtualAlloc across the system
 
 ### <u>Quick Start</u> ###
-* Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).
+**Windows Heap Tracing**
+* Clone, or download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).
 * _MSO-Scripts_\\`TraceHeap Start <options>`<br/>
   <u>options</u>:<br/>
   ◦ Trace a currently running process: `-ProcessId <PID>`<br/>
   ◦ Trace a process at launch: `-EXE <Name>.exe`<br/>
   ◦ Trace multiple processes at launch: `-EXE <Name1>.exe,<Name2>.exe,...`<br/>
-  ◦ Trace VirtualAlloc of all processes: `-Lean`
 
     _Exercise the code._
 * _MSO-Scripts_\\`TraceHeap Stop`
@@ -43,12 +46,14 @@ There are two different ETW providers for tracing the Windows Heap Manager: Heap
 There is also an ETW provider for tracing the base allocator VirtualAlloc.
 
 > [!IMPORTANT]
-> Because of the way [Virtual Memory](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage) works, RAM usage is only indirectly related to the _memory_ allocated through HeapAlloc and VirtualAlloc.
+> Because of the way [Virtual Memory](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage) works, RAM usage is only indirectly related to the _memory_ (address space) allocated through HeapAlloc and VirtualAlloc.
 > Actual RAM usage is measured and traced as [_Working Set_](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or [_Reference Set_](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set) or [_Resident Set_](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-1#:~:text=Resident%20Sets%20provide%20a%20holistic%20and%20instantaneous%20snapshot).<br/>
-> See: [`TraceMemory`](Reference-Set)
+> Do read through the [Windows Memory Cheat Sheet](Windows-Memory-Cheat-Sheet), then see: [`TraceMemory`](Reference-Set)
 
-### 1. Heap Tracing ###
-The most detailed view of Windows Heap activity is to trace and log every single allocation and free.
+<a name="HeapTracing" />
+
+### 1. Windows Heap Tracing ###
+The most detailed view of Windows Heap activity is to record every single allocation and free.
 * Chart the rise and fall of Heap memory usage.
 * Separately track outstanding allocations vs. freed allocations.
 * Expose the code responsible for each allocation via stackwalk.
@@ -70,8 +75,6 @@ The most detailed view of Windows Heap activity is to trace and log every single
 > _Or run with `Start -Loop ...` to capture only the last few minutes of activity._
 
 <br/>
-
-<a name="HeapTracing" />
 
 **Screenshot: Heap Tracing**
 
@@ -95,7 +98,7 @@ The Heap Chart/Table answers the question: What code is allocating memory via Wi
 
 <a name="Snapshots" />
 
-### 2. Heap Snapshots ###
+### 2. Windows Heap Snapshots ###
 Imagine the Windows Heap keeping a database of all outstanding (unfreed) allocations:<br/>
 address, size, allocation stack walk, etc.<br/>
 Each HeapAlloc goes into the database. Each HeapFree gets removed from the database.
@@ -103,7 +106,7 @@ Each HeapAlloc goes into the database. Each HeapFree gets removed from the datab
 Imagine also that you can snapshot that Heap database: You get a view of all outstanding Heap allocations at specific points in time.
 Some of those allocations (in the final snapshot) may be _leaks_, since they're not yet freed...
 
-And finally, imagine that you can take a _Diff_ (difference) of two Heap snapshots, revealing which allocations were added or removed during the interval between them.
+And finally, imagine that you can take a _Diff_ (difference) of two Heap Snapshots, revealing which allocations were added or removed during the interval between them.
 
 <u>Capture Heap Snapshots of a running process</u>:
 * _MSO-Scripts_\\`TraceHeap Start -Snap -ProcessId <PID>` &nbsp; _Get the Process ID (PID) from Task Manager or Process Explorer._<br/>
@@ -117,11 +120,11 @@ And finally, imagine that you can take a _Diff_ (difference) of two Heap snapsho
 * _MSO-Scripts_\\`TraceHeap Stop -Snap -WPA` &nbsp; _Also launches WPA._
 
 > [!Tip] 
-> Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces if you trace with -Lean:<br/>
+> Heap Snapshots will be captured every 5 seconds, or every 5 minutes for long-running traces using -Lean:<br/>
 > &nbsp; _MSO-Scripts_\\`TraceHeap Start -Snap -Lean ...`
 
 > [!Note]
-> You can enable multiple process names to track heap allocations at launch:<br/>
+> You can enable _multiple process names_ to track heap allocations at app launch:<br/>
 > &nbsp; _MSO-Scripts_\\`TraceHeap Start -Snap -EXE <Name1>.exe,<Name2>.exe,...`<br/>
 > With the -EXE switch, TraceHeap will (optionally) wait for a process with one of those names to launch.
 > It will then use the new Process ID (PID) to further configure periodic snapshot capture for that process (every 5 sec. or 5 min.).
@@ -131,15 +134,22 @@ And finally, imagine that you can take a _Diff_ (difference) of two Heap snapsho
 > &nbsp; Periodic: `WPR -EnablePeriodicSnapshot Heap <Interval_in_Sec> <PIDs> -InstanceName MSO-Trace-Heap#Snap`<br/>
 > When tracing ends, a final snapshot is captured for each tracked process: _MSO-Scripts_\\`TraceHeap Stop -Snap`
 
+> [!Warning]
+> Capturing Windows Heap Snapshots of a running process using `-ProcessId <PID>` appears to be **incompatible with Office apps which use [Click-to-Run virtualization](https://support.microsoft.com/en-us/office/office-2010-click-to-run-introduction-c6205d37-b00d-4f99-91bb-c37a1d78b21b)**, causing them to immediately hang. Instead, trace app launch and beyond using the trace-by-name option: `-EXE <Name>.exe`<br/>
+> To determine if your version of Office uses Click-to-Run:
+> * Launch Excel
+> * File > Account
+> * Find: About Excel / Version #### (Build #####.##### **Click-to-Run**)
+
 **How to _Diff_ two Heap Snapshots in WPA:**
-* Select two rows from different snapshots (see the 'Instances' column).
+* Select two rows from different snapshots (see the 'Instance' column).
 * Right-click a selected row and choose: Diff View
 * Scroll down to find a Difference table of the two Heap Snapshots.
 
 **Screenshot: Heap Snapshot Diff**
 
 ![Heap Snapshot](https://github.com/microsoft/MSO-Scripts/assets/48113725/db261617-7874-4df2-b10a-ab35b064d56a)<br/>
-Diff (difference) of 2 Heap Snapshots in WPA: Which allocations were added and which were removed?
+Diff (difference) of 2 Heap Snapshots in WPA: Which allocations were added and which were removed between the snapshots?
 
 **See also:** [Record a Heap Snapshot](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/record-heap-snapshot)
 
@@ -159,7 +169,8 @@ Thus tracing VirtualAlloc effectively samples the growth of the Windows Heap.
 * _MSO-Scripts_\\`TraceHeap Start -Lean`<br/>
     _Exercise the code._
 * _MSO-Scripts_\\`TraceHeap Stop`
-* _MSO-Scripts_\\`TraceHeap View -Lean`
+* _MSO-Scripts_\\`TraceHeap View -Lean`<br/>
+  _In the 'Commit Stack Tag' column find "Windows Heap". (This requires using the -Lean switch with the View command.)_
 
 **Screenshot: Tracing VirtualAlloc**
 
