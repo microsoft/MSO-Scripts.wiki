@@ -195,4 +195,8 @@ else it's the thread type.<br/>
 > This generally refers to dynamic allocations via VirtualAlloc (including the Windows Heap), not to the virtual address space occupied by file-backed objects such as modules or memory-mapped files.<br/>
 > See: [Commit Charge vs. Committed Address Space](Reference-Set#commit)
 
-**See Also:** [Track Process Memory Allocations](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-2)
+### <u>See Also</u> ###
+* [Expose Heap Memory Activity on Windows with TraceHeap (MSO-Scripts)](https://www.youtube.com/watch?v=V_rMG_HTZyM) _Video_
+* [Recording for Heap Analysis (Heap Tracing)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-for-heap-analysis)
+* [Record a Heap Snapshot](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/record-heap-snapshot)
+* [Track Process Memory Allocations (VirtualAlloc &amp; HeapAlloc)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-2)
