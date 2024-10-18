@@ -50,7 +50,7 @@ flowchart TD;
    Chromium-->WinSock
    TCP/IP-.->Network{{Network / Internet}}
 ```
-MSO-Scripts gathers the essential ETW events from TCP/IP, WinSock, WinINet, WinHTTP and other providers to create a detailed, correlated timeline and table of network activity:
+MSO-Scripts gathers the essential ETW events from TCP/IP, WinSock, WinINet, WinHTTP and other providers to create (using a custom WPA plugin) a detailed, correlated timeline and table of network activity:
 * Server / DNS Name(s)
 * URL
 * IP Address & Port
@@ -60,6 +60,10 @@ MSO-Scripts gathers the essential ETW events from TCP/IP, WinSock, WinINet, WinH
 * Process & Threads
 
 ![WPA Network View](https://github.com/microsoft/MSO-Scripts/assets/48113725/604106df-e774-43db-b947-de9e00531cfb)
+
+> [!NOTE]
+> Network traces collected on a pre-Windows 10 OS may not work with the custom plug-in loaded by `BETA\TraceNetwork View ...`
+> In that case use the non-BETA version of TraceNetwork, which exposes network activity in a different way..
 
 <a name="chromium" />
 
