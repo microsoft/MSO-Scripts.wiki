@@ -61,5 +61,11 @@ In fact, it works well with [any application type](Symbol-Resolution):
   * Copy the resulting .ETL trace file back to the first device and run:<br/>
     `TraceCPU View -Path "<path>\<trace>.etl"`
 
+### Q: Where can I learn more about how to use the Windows Performance Analyzer (WPA)?
+* [Windows Performance Analyzer - Main Page](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer)
+* [Windows Performance Analyzer "WPA" Intro](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/)
+* [WPA Table and Graph Configurations, Part 1](https://devblogs.microsoft.com/performance-diagnostics/wpa-table-graph-configurations-part-1/) &amp; [Part 2](https://devblogs.microsoft.com/performance-diagnostics/wpa-table-graph-configurations-part-2/)
+* [Windows Performance Analyzer - Microsoft Store](https://apps.microsoft.com/detail/9n0w1b2bxgnz)
+
 ### Q: Are there videos specific to this toolset? ###
-* Yes: [Windows Performance Deep Dive](https://www.youtube.com/@WindowsPerformanceDeepDive) (YouTube)
+**A:** Yes - [Windows Performance Deep Dive](https://www.youtube.com/@WindowsPerformanceDeepDive) (YouTube)
