@@ -1,7 +1,7 @@
 ## <u>The Short Story</u> ##
-When a Windows process allocates _memory_, that amount of Virtual Address Space is [_committed_](https://learn.microsoft.com/en-us/windows/win32/memory/page-state#:~:text=committed%20page) (a bookkeeping event), but Virtualized RAM is not assigned until the memory is accessed (read/written).  For example, when a module is loaded, its code is not loaded into RAM and attached to the process (_paged-in_) until it is actually executed.
+When a Windows process allocates _memory_, that amount of Virtual Address Space is [_committed_](https://learn.microsoft.com/en-us/windows/win32/memory/page-state#:~:text=committed%20page) (a bookkeeping event), but RAM is not assigned until the memory is accessed (read/written).  For example, when a module is loaded, its code is not loaded into RAM and attached to the process (_paged-in_) until it is actually executed.
 
-Thus, Virtual Address Space is _allocated_, but Virtualized RAM is _demand-paged-in_ as it is accessed.
+Thus, Virtual Address Space is _allocated_, but Virtualized RAM is _demand-paged-in_ as it is accessed (read/written).
 
 Here we focus mostly on tracing RAM usage as its corresponding code/data is paged-in on demand.
 
@@ -245,9 +245,9 @@ ___________________
 There is potential for confusion surrounding these two terms, as both may be referred to as "Commit."
 
 * **Committed Address Space:** Every 4 KB page of the address space of a process will be in one of [three states](https://learn.microsoft.com/en-us/windows/win32/memory/page-state):
-  * **Committed:** Allocated & accessible. When accessed, the corresponding data will be demand-paged-in to occupy the address space.
+  * **Committed:** Allocated & accessible. Generally associated with a loaded/allocated memory object: Module/Image, Mapped File, Virtual Memory Allocation. When accessed (read/written), the corresponding data will be demand-paged-in to occupy the address space.
   * **Reserved:** Not free to allocate and cannot be accessed (until explicitly committed).
-  * **Free:** Cannot be accessed until allocated.
+  * **Free:** Cannot be accessed, and is not associated with any memory object. Available to be committed or reserved.
 * **Commit Charge:** the subset of the Committed Address Space which is charged to (backed by) the system pagefile.
 
 > [!IMPORTANT]
