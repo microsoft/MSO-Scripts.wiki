@@ -85,7 +85,7 @@ See also:<br/>
 
 <br/>
 
-## <u>Screenshots</u> ##
+## <u>Tracing and Screenshots</u> ##
 
 <a name="reference-set" />
 
@@ -95,7 +95,8 @@ Run: `TraceMemory Start [-Lean] ...`
 
 **RAM Usage - File Reference Set**
 
-When modules and data files are loaded into memory, they immediately occupy the address space of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read, written, or executed).  _This is Reference Set._
+When modules and data files are loaded into memory, they immediately occupy the address space of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read, written, or executed).  _This is Reference Set._<br/>
+See: [How Reference Set Tracing Works](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set#how-reference-set-tracing-works)
 
 ![RAM Usage - File](https://github.com/microsoft/MSO-Scripts/assets/48113725/0df25f8a-2f0d-4255-ad49-6ed822609200)<br/>
 Table of RAM usage associated with file-backed Virtual Memory such as code modules and memory-mapped data files.
@@ -107,9 +108,9 @@ Table of RAM usage associated with file-backed Virtual Memory such as code modul
 >   * MetaFile: Folders and Bookkeeping Structures on Disk<br/>
 > * Description: File Name and Path<br/>
 > * Access Stack: Stackwalk (execution path) leading to RAM being accessed and paged-in.<br/>
-> * Impact Size\*: Difference in size between the end and the start of the trace (or of the current zoom window).<br/>
+> * Impact Size&#x2020;: Difference in size between the end and the start of the trace (or of the current zoom window).<br/>
 
-> **\*** See: [Windows Memory Sharing](#Sharing): **System View** and **Process View**
+> **&#x2020;** See: [Windows Memory Sharing](#Sharing): **System View** and **Process View**
 
 <br/>
 
@@ -131,15 +132,17 @@ Table of RAM usage associated with dynamically allocated Virtual Memory via Heap
 >   * CopyOnWrite/COW: [Writable memory which is initially shared across processes until modified](https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection#copy-on-write-protection), at which point separate copies are created in RAM.<br/>
 >   * PageTable: Windows bookkeeping to manage virtual memory.<br/>
 > * Access Stack: Stackwalk (execution path) leading to RAM being accessed and paged-in.<br/>
-> * Impact Size\*: Difference in size between the end and the start of the trace (or of the current zoom window).<br/>
-> * Size<sub> Sum</sub>\* : Sum total size of acquired RAM (independent of release) &#x2013; the _memory churn._<br/>
-> * Size<sub> Peak Outstanding</sub>\* : Peak size of acquired RAM, with the time stamp of the peak.
+> * Impact Size&#x2020;: Difference in size between the end and the start of the trace (or of the current zoom window).<br/>
+> * Size<sub> Sum</sub>&#x2020; : Sum total size of acquired RAM (independent of release) &#x2013; the _memory churn._<br/>
+> * Size<sub> Peak Outstanding</sub>&#x2020; : Peak size of acquired RAM, with the time stamp of the peak.
 
-> **\*** See: [Windows Memory Sharing](#Sharing): **System View** and **Process View**<br/>
+> **&#x2020;** See: [Windows Memory Sharing](#Sharing): **System View** and **Process View**<br/>
 > &nbsp; The System/Process Views will differ only in these shareable memory sections (above):<br/>
 > &nbsp; ◦ PFMappedSection (pagefile-backed, memory-mapped section)<br/>
 > &nbsp; ◦ Prefetcher (for optimizing process launch)<br/>
 > &nbsp; ◦ Driver
+
+See also: [Reference Set: Important Column Definitions](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set#important-column-definitions)
 
 > [!TIP]
 > Wherever you see lots of "n/a" in the Stack column, open [the View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) (Ctrl+E) and enable another Stack column: Access, Allocation, Impacting Stack
@@ -214,10 +217,10 @@ Run: `TraceMemory Start [-Snap] ...`<br/>
 > * **Page Category**
 >   * **Image:** RAM in use to instantiate a Module (.exe/.dll) in memory.
 >   * **CopyOnWriteImage:** RAM usually representing writable global data of a module _which forks a local copy when modified._
->   * **MapFile:** RAM in use by a memory section which is mapped\* against and reflects a data file on disk.
->   * **COWMapFile:** RAM in use by a memory section mapped\* against a data file on disk _which forks a copy when modified._
->   * **PFMappedSection:** RAM in use by a shareable memory section mapped\* against the system pagefile.
->   * **COWPFMappedSection:** RAM in use by a shareable memory section mapped\* against the system pagefile _which forks a copy when modified._
+>   * **MapFile:** RAM in use by a memory section which is mapped&#x2021; against and reflects a data file on disk.
+>   * **COWMapFile:** RAM in use by a memory section mapped&#x2020; against a data file on disk _which forks a copy when modified._
+>   * **PFMappedSection:** RAM in use by a shareable memory section mapped&#x2021; against the system pagefile.
+>   * **COWPFMappedSection:** RAM in use by a shareable memory section mapped&#x2021; against the system pagefile _which forks a copy when modified._
 >   * **Win32Heap:** RAM in use within memory allocated by the Windows Heap Manager.
 >   * **VirtualAlloc_PreTrace:** RAM in use by generic virtual memory allocations when the trace started.
 >   * **VirtualAlloc:** RAM paged into generic virtual memory allocations as tracing proceeded.
@@ -225,13 +228,13 @@ Run: `TraceMemory Start [-Snap] ...`<br/>
 >   * **NonPagedPool:** RAM in use by the OS Kernel memory manager which _cannot_ page out.
 >   * **UserStack:** RAM in use by the thread stacks of user-mode processes.
 >   * **KernelStack:** RAM in use by the thread stacks of the OS Kernel.
->   * **Prefetcher:** RAM in use by the prefetcher to load the files: WINDOWS\Prefetch\*.pf
+>   * **Prefetcher:** RAM in use by the prefetcher to load the files: WINDOWS\Prefetch\\\*.pf
 >   * **MetaFile:** RAM in use for filesystem bookkeeping.
 > * **Description:** The name of the loaded module or mapped file, 
 > * **Page Priority:** [Priority for working set trimming](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-setprocessinformation#remarks:~:text=Memory%20priority%20helps%20to%20determine%20how%20long%20pages%20remain%20in%20the%20working%20set%20of%20a%20process%20before%20they%20are%20trimmed)
 > * **Pinned:** Pinned pages of RAM cannot be trimmed / paged out.
 
-> **\*** See: [File-Backed and Page-File-Backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections) and [File Mapping](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping)
+> **&#x2021;** See: [File-Backed and Page-File-Backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections) and [File Mapping](https://learn.microsoft.com/en-us/windows/win32/memory/file-mapping)
 
 > [!IMPORTANT]
 > For the Resident Set view to work correctly, you _must_ launch WPA with -Snap: `TraceMemory View -Snap ...`<br/>
