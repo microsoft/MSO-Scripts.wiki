@@ -5,6 +5,9 @@ Thus, Virtual Address Space is _allocated_, but Virtualized RAM is _demand-paged
 
 Here we focus mostly on tracing RAM usage as its corresponding code/data is paged-in on demand.
 
+> [!TIP]
+> Please review the [Windows Memory Cheat Sheet](Windows-Memory-Cheat-Sheet) to better understand the various categories of _Memory_ in Windows.
+
 <br/>
 
 ## <u>Quick Start</u> ##
@@ -35,22 +38,22 @@ Here we focus mostly on tracing RAM usage as its corresponding code/data is page
 
 ## <u>The Long Story</u> ##
 ### Measuring RAM Usage ###
-The two most common ways to measure RAM usage in Windows are [Working Set and Reference Set](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set):
+The most common ways to measure RAM usage in Windows are [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set), [Reference Set](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set), and also [Resident Set](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-1#step-4-interpret-resident-set-data-using-wpa):
 
-**Working Set** is the RAM currently in use by each process, according to the Windows Memory Manager.<br/>
-This value can rise and fall depending on application behavior and system-wide demands for physical RAM (_memory pressure_).<br/>
-This value is measure by several tools: Task Manager, [Process Explorer](https://sysinternals.com/downloads/Process-Explorer), [VMMap](https://sysinternals.com/downloads/VMMap), [ETW/WPA Memory Stats](#stats)
+**Working Set** is a snapshot of the RAM currently in use by each process, according to the Windows Memory Manager.<br/>
+* This value can rise and fall depending on application behavior and system-wide demands for physical RAM (_trimming due to memory pressure_).<br/>
+* Working Set is measured by any of these tools: Task Manager, [Process Explorer](https://sysinternals.com/downloads/Process-Explorer), [VMMap](https://sysinternals.com/downloads/VMMap), [ETW/WPA Memory Stats](#stats)
 
 **Reference Set** is an accounting of RAM usage by each process over a time interval.<br/>
 It is different from Working Set in several ways:
-* It is not affected by working set "trimming" (paging out, usually due to memory pressure).
-* It may attribute Windows OS memory usage to the process which initiated its use.
 * It is unique to the Windows Performance Analyzer (WPA) as it analyzes ETW memory traces.
+* It is not affected by working set "trimming" (paging out, usually due to memory pressure).
+* It may attribute Windows OS Kernel memory usage to the process which initiated its use.
 * Since it is based on memory paging events, it can be attributed to running code via stackwalk.
 
-> See also:
-> * [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set)<br/>
-> * [Reference Set](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set)<br/>
+**Resident Set** is a snapshot which accounts for RAM usage of the entire system at once.
+* It is [captured via ETW](#resident) as a single event at the end of the trace.
+* See also: [RAMMap](https://sysinternals.com/downloads/RAMMap)
 
 <br/>
 
@@ -194,9 +197,11 @@ Run: `TraceMemory Start [-Stats|-Lite] ...`
 
 **Resident Set**
 
-The Resident Set is a snapshot of how physical RAM is currently employed on the system, within the [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or otherwise. It is the set of memory pages that currently reside in physical memory / RAM.
+The Resident Set is a snapshot of how physical RAM is currently employed on the system, whether within the process'es [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) or otherwise. It is the set of memory pages that currently reside in physical memory / RAM.
 
-Run: `TraceMemory Start [-Snap] ...`
+Run: `TraceMemory Start [-Snap] ...`<br/>
+&nbsp; &nbsp; &nbsp; &nbsp; `TraceMemory Stop`<br/>
+&nbsp; &nbsp; &nbsp; &nbsp; `TraceMemory View -Snap`
 
 ![ResidentSet](https://github.com/microsoft/MSO-Scripts/assets/48113725/37183535-da32-4b3d-ae72-97b2dd6f22d2)<br/>
 > <u>Legend</u>
