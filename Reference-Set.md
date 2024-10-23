@@ -73,9 +73,11 @@ When code modules or data files are loaded by multiple processes, the RAM contai
 * <u>Shared WS</u>: The subset of Shareable WS which IS actually shared across two or more processes.<br/>
 
 **Commit Charge**<br/>
-The Commit Charge is not a measure of RAM usage but a measure of Committed Virtual Address Space charged to (backed by) the system pagefile.
-* <u>Shared Commit</u> (ie. Shareable Commit Charge): The subset of the Committed Virtual Memory which consists of [Pagefile-backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections). (This memory can be shared across processes. Any system-wide summation should avoid double-counting.)<br/>
-* <u>Total Commit</u> (ie. Total Commit Charge): The subset of the Committed Virtual Memory which is backed by the [system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory), such as Heap, Stack, as well as Pagefile-backed Sections.<br/>
+The Commit Charge is not a measure of RAM usage but a measure of Committed Virtual Address Space charged to (backed by) the [system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory).
+* <u>Shared Commit</u> (ie. _Shareable Commit Charge_): The subset of the Committed Virtual Memory which consists of [Pagefile-backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections). (This memory can be shared across processes by way of [a handle](https://learn.microsoft.com/en-us/windows/win32/memory/creating-a-file-mapping-object#:~:text=a%20handle%20to%20the%20file%20mapping%20object). Any system-wide summation should avoid double-counting.)<br/>
+* <u>Total Commit</u> (ie. _Total Commit Charge_): The entire subset of the Committed Virtual Memory which is backed by the system pagefile:
+  * Private Commit Charge / 'Private Bytes': VirtualAlloc, Heap, Stack, etc.
+  * Shareable Commit Charge / 'Shareable': [Pagefile-backed Sections](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/file-backed-and-page-file-backed-sections)
 
 See also:<br/>
 * [Commit Charge vs. Committed Address Space](#Commit)
