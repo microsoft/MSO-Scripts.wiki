@@ -43,7 +43,7 @@ In fact, it works well with [any application type](Symbol-Resolution):
 <a name="policy" />
 
 ### Q: What if I can't run PowerShell scripts in my environment? ###
-**A:** PowerShell's [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) and [Session Language Mode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_language_modes) are safety features which help prevent the execution of malicious scripts.
+**A:** PowerShell's [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) and [Session Language Mode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_language_modes) are safety features which help prevent the execution of potentially malicious scripts.
 * Within PowerShell, always run scripts using a path: `<path>\TraceCPU Status`<br/>
   Even if it's in the current folder, run: `.\TraceCPU Status`
 * OR Try running the corresponding batch script: `<path>\TraceCPU.BAT Status`
