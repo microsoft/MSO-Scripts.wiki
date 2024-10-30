@@ -358,6 +358,8 @@ The [Commit Charge](Reference-Set#ccharge) is the subset of the Committed Virtua
 
 [Reference Set](Reference-Set#reference-set) is a trace and accounting of RAM acquisition on demand by each process over a time interval.
 
+See also: [Memory: Expose RAM Usage in Windows](https://www.youtube.com/watch?v=Cu9Av6QB7HA) _Video_
+
 <br/>
 
 __________________________
