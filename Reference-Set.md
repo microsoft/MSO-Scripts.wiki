@@ -93,10 +93,15 @@ See also:<br/>
 
 Run: `TraceMemory Start [-Lean] ...`
 
-**RAM Usage - File Reference Set**
-
 When modules and data files are loaded into memory, they immediately occupy the address space of the entire module/file.  But RAM is consumed (paged-in) on demand, as the module/file is accessed (read, written, or executed).  _This is Reference Set._<br/>
-See: [How Reference Set Tracing Works](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set#how-reference-set-tracing-works)
+
+**<u>More about Reference Set</u>**
+* [Memory: RAM Usage Deep Dive](https://www.youtube.com/watch?v=Cu9Av6QB7HA) _Video_
+* [How Reference Set Tracing Works](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set#how-reference-set-tracing-works)<br/>
+
+<br/>
+
+**RAM Usage - File Reference Set**
 
 ![RAM Usage - File](https://github.com/microsoft/MSO-Scripts/assets/48113725/0df25f8a-2f0d-4255-ad49-6ed822609200)<br/>
 Table of RAM usage associated with file-backed Virtual Memory such as code modules and memory-mapped data files.
