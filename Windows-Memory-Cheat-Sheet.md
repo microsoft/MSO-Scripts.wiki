@@ -374,6 +374,8 @@ __________________________
 * [Pushing the Limits of Windows: Virtual Memory](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-virtual-memory/ba-p/723750)
 * [Physical and Virtual Memory in Windows 10](https://answers.microsoft.com/en-us/windows/forum/all/physical-and-virtual-memory-in-windows-10/e36fb5bc-9ac8-49af-951c-e7d39b979938)
 * [Explore Support and Diagnostic Tools](https://learn.microsoft.com/en-us/training/modules/explore-support-diagnostic-tools/)
+* [Expose Heap Memory Activity on Windows](https://www.youtube.com/watch?v=V_rMG_HTZyM&list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx) (Video)
+* [Expose RAM Usage in Windows](https://www.youtube.com/watch?v=Cu9Av6QB7HA&list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx) (Video)
 * [Mysteries of Memory Management Revealed (Part 1: Virtual Memory)](https://www.youtube.com/watch?v=AjTl53I_qzY) (Tech-Ed 2011 Video)
 * [Mysteries of Memory Management Revealed (Part 2: Physical Memory)](https://www.youtube.com/watch?v=6KZdNsq1YV4) (Tech-Ed 2011 Video)
 * [SysInternals Video Library](https://www.youtube.com/playlist?list=PL96F5PDvO1HHuVewlKWQDzzTUrhMm-wGS) (Video Playlist)
