@@ -4,9 +4,11 @@ Microsoft Office applications are able to provide extra logging which, along wit
 
 Various types of [logging](https://learn.microsoft.com/en-us/microsoft-365/troubleshoot/diagnostic-logs/collect-office-diagnostic-logs) can be enabled in Microsoft Office applications (Word, Excel, PowerPoint, OneNote, Classic Outlook).
 
-The TraceOffice script enables application-generated logs and [ETW-generated traces](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-) for Word, Excel, PowerPoint and OneNote, which are automatically gathered and zipped into one, for later analysis.
+* All of the trace scripts capture certain Office-specific event pairs to facilitate performance analysis.
 
-The TraceOutlook script additionally enables, gathers, and zips the [logs](https://support.microsoft.com/en-us/topic/how-to-enable-global-and-advanced-logging-for-microsoft-outlook-15c74560-2aaa-befd-c256-7c8823b1aefa) and traces for Classic Outlook.
+* The **TraceOffice** script enables application-generated logs and [ETW-generated traces](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-) for Word, Excel, PowerPoint and OneNote, which are automatically gathered and zipped into one, for later analysis.
+
+* The **TraceOutlook** script additionally enables, gathers, and zips the [logs](https://support.microsoft.com/en-us/topic/how-to-enable-global-and-advanced-logging-for-microsoft-outlook-15c74560-2aaa-befd-c256-7c8823b1aefa) and traces for Classic Outlook.
 
 ### <u>Quick Start</u> ###
 
@@ -40,6 +42,22 @@ The TraceOutlook script additionally enables, gathers, and zips the [logs](https
 
 ### <u>The Long Story</u> ###
 
+#### Office-specific ETW Logging ####
+
+All MSO-Scripts traces capture several classes of Office events which are mostly organized as Start/Stop pairs:
+* **High Value Activities:†** App Launch, Load, Save, etc.<br/>
+  These appear in the top chart/table of the 'Office Events' tab in WPA.<br/>
+* **Code Markers:** A set of named event pairs showing elapsed time for various (_sometimes cryptic_) activities within MS Office apps.<br/>
+  These appear in the second chart/table of the 'Office Events' tab in WPA.
+* **Generic Events:** ProcessStart/Stop, Office Session Information, etc.<br/>
+  These appear in the third chart/table of the 'Office Events' tab in WPA.
+> [!NOTE]
+> **†** The **High Value Activity** events are logged <u>only</u> when _Optional Diagnostic Data_ is enabled within the MS Office apps:<br/>
+> `Options > Trust Center Settings > Privacy Settings > Enable: Send additional diagnostic data and usage to Microsoft`
+
+> [!CAUTION]
+> The **High Value Activity** and **Code Marker** events are organized using [Regions of Interest](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/creating-a-regions-of-interest-file) and based on internal logging mechanisms, which are subject to change.
+
 #### Unified Logging Service (ULS) ####
 * In older versions of MS Office, ULS Logging was enabled via cryptic registry values located here:<br/>
   `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Office\16.0\Common\ExperimentEcs\<AppName>\Overrides`<br/>
@@ -51,8 +69,8 @@ The TraceOutlook script additionally enables, gathers, and zips the [logs](https
   They gather the logs from:<br>
   `%TEMP%\Diagnostics\<ProcessName> = WinWord, Excel, PowerPnt, OneNote; Outlook`
 
-> [!NOTE]
-> There is an "All" registry key to control the default state for _all_ of Office ULS Logging.<br/>
+> [!TIP]
+> There is a registry key to control the default state for _all_ of MS Office ULS Logging.<br/>
 > To disable ULS logging in Office by default:<br/>
 > `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Office\16.0\Common\ExperimentEcs\`ALL`\Overrides!ofzh3kkunwubxh0 = "false" [REG_SZ]`
 
@@ -68,7 +86,7 @@ Additional logging is enabled with the -All switch: `TraceOffice/Outlook Start -
 * Customized, Extra Logging is enabled.
 
 #### Customized, Extra Logging ####
-The TraceOffice and TraceOutlook scripts can be further customized to gather [even more log types](#documentation).<br/>
+The TraceOffice.ps1 and TraceOutlook.ps1 scripts can be modified and customized to gather [even more log types](#documentation).<br/>
 See `$ExtraLogs`, therein.
 
 #### Standard User vs. Administrator ####
