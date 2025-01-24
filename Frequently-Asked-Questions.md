@@ -71,3 +71,6 @@ In fact, it works well with [any application type](Symbol-Resolution):
 
 ### Q: Are there videos specific to this toolset? ###
 **A:** Yes - [Windows Performance Deep Dive](https://www.youtube.com/@WindowsPerformanceDeepDive) (YouTube)
+
+### Q: Are similar tracing/analysis tools available on other platforms? ###
+**A:** See: [New tools for analyzing Android, Linux, and Chromium browser performance](https://devblogs.microsoft.com/performance-diagnostics/new-tools-for-analyzing-android-linux-and-chromium-browser-performance/)
