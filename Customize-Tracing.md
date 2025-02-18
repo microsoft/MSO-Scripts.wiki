@@ -21,10 +21,12 @@ Available **System Providers** are [listed here](https://learn.microsoft.com/en-
 
 Each of these commands creates a list of **Event Providers** registered on the current system:
 * `WPR -providers`
-* `XPerf -providers`<br/>
+* `XPerf -providers I`<br/>
 _XPerf.exe is often adjacent to WPA.exe, or part of the [ADK](https://aka.ms/ADK)._
-* `LogMan query providers`
-* `wevtutil ep` and `wevtutil gp <Name of Provider>`
+* `LogMan query providers`<br/>
+_Details of a specific ETW provider:_ `LogMan query providers <Name of Provider>`
+* `wevtutil ep`<br/>
+_Details of a specific ETW provider:_ `wevtutil gp <Name of Provider>`
 * PowerShell: `Get-NetEventProvider -ShowInstalled | Format-Table -Property Name,GUID`
 
 > [!Note]
@@ -91,7 +93,7 @@ _To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
 
 ## CPU Monitor Counters (Advanced) ##
 Modern CPUs have many internal event counters, which ETW is able to expose.<br/>
-These event counters include: [Instructions Retired](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-1/instructions-retired-event.html), [Cache Misses](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-1/cpu-metrics-reference.html#LLC-MISS-COUNT), [Branch Mispredicts](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-1/cpu-metrics-reference.html#BRANCH-MISPREDICT), _and numerous others._
+These event counters include: [Instructions Retired](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2025-0/instructions-retired-event.html), [Cache Misses](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2025-0/cpu-metrics-reference.html#LLC-MISS-COUNT), [Branch Mispredicts](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2025-0/cpu-metrics-reference.html#BRANCH-MISPREDICT), _and numerous others._
 
 **<u>SHORT STORY</u>**
 
@@ -99,7 +101,7 @@ ETW has two mechanisms for capturing CPU event counters:
 1. SAMPLING:&nbsp; Every _N_ CPU events, capture an ETW event with stackwalk.<br/>
 Over time, this will generate a statistical picture of where those specific CPU events are happening.
 2. GATHERING:&nbsp; Gather the various CPU counters whenever a _specific Windows Kernel event_ occurs.<br/>
-That _specific Windows Kernel event_ is usually a Thread Switch (CSWITCH), so that the CPU counts are associated with the thread which was executing on that logical CPU.
+That _specific Windows Kernel event_ is usually a Thread Context Switch (CSWITCH), so that the CPU counts are associated with the thread which was executing on that logical CPU.
 
 Quick Start:
 * To gather-trace Cycles per Instruction Retired (CPI), run one of:
@@ -130,7 +132,7 @@ and follow the instructions at the end.
 * To sample-trace specific CPU counters, run one of:
   * _MSO-Scripts_\\`BETA\TracePMC Start -PMC Counter1[,Counter2[,...]]`
   * _MSO-Scripts_\\`BETA\PMCs.bat Counter1 [Counter2 [...]]`
-* To gather-trace specific CPU counters at each Thread Switch (CSWITCH) event, run:
+* To gather-trace specific CPU counters at each Thread Context Switch (CSWITCH) event, run:
   * _MSO-Scripts_\\`BETA\PMC.bat Counter1 [Counter2 [...]]`
 * To view the resulting trace, run one of:
   * _MSO-Scripts_\\`BETA\TracePMC View [-Path <path>\<file>.etl]`
@@ -139,7 +141,7 @@ and follow the instructions at the end.
 **<u>FURTHER READING</u>**
 * [Recording PMU Events](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-pmu-events)
 * [Recording Hardware Performance (PMU) Events with Complete Examples](https://devblogs.microsoft.com/performance-diagnostics/recording-hardware-performance-pmu-events-with-complete-examples/)
-* [Intel CPU Metrics Reference](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-1/cpu-metrics-reference.html)
+* [Intel CPU Metrics Reference](https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2025-0/cpu-metrics-reference.html)
 
 <br/>
 
