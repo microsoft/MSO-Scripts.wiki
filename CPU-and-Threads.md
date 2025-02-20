@@ -52,8 +52,17 @@ The Windows Performance Analyzer (WPA) aggregates these together to reveal the m
 > `-Lean` : CPU samples only, no stackwalk.<br/>
 > `-Lite` : CPU samples only, with stackwalk.<br/>
 > `-Hang` : Stackwalk all threads at Start and Stop.<br/>
-> `-Loop` : Record only the last few minutes (circular tracing buffer).
+> `-Loop` : Record only the last few minutes (circular tracing buffer).<br/>
+> <br/>
+> Also, you can adjust the [CPU sample interval](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#profint) from its default 1 ms:<br/>
+> `WPR -SetProfInt <Interval in ms * 10,000>`<br/>
+> The interval value can be 1221 - 100,000,000 (i.e. ⅛ ms - 10,000 ms), limited by hardware.<br/>
+> Confirm the new CPU sample interval:<br/>
+> `WPR -ProfInt`<br/>
+> Reset the CPU sample interval to 1 ms:<br/>
+> `WPR -ResetProfInt`<br/>
 
+**WPA's CPU Sample Table**<br/>
 ![CPU Samples Table](https://github.com/user-attachments/assets/949b0831-1a79-48e7-82c4-af25685ad4e3)<br/>
 The CPU Samples Chart/Table answers the question: **Why is the CPU running?**
 
