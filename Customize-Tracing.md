@@ -63,8 +63,13 @@ _To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
 > To trace in **Memory** Logging Mode, run the Trace* Start script with -Loop: `TraceCPU Start -Loop ...`
 
 > [!NOTE]
-> Separate WPRP Recording Profiles can create separate recording sessions, which may record duplicate copies of certain events, and could max out WPR's session limit. MSO-Scripts avoids this by giving all [`<EventCollector>`](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/eventcollector#:~:text=Name) elements the same name: "MSO Event Collector"<br/>
+> Separate WPRP Recording Profiles can create separate event collectors, which may record duplicate copies of various events, and could max out WPR's session limit. MSO-Scripts avoids this by giving all [`<EventCollector>`](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/eventcollector#:~:text=Name) elements the same name: "MSO Event Collector"<br/>
 > See: [Controlling the Event Session Name](https://devblogs.microsoft.com/performance-diagnostics/controlling-the-event-session-name-with-the-instance-name/#the-session-name-in-wpr)
+>> To list the collectors in a running MSO-Scripts profiling session, use `Status -verbose`, for example:<br/>
+>> `.\TraceCPU Status -verbose`<br/>
+>> To list the collectors defined by a set of WPR Profiles, run WPR with `-ProfileDetails`, for example:<br/>
+>> `WPR -ProfileDetails ".\WPRP\CPU.wprp!CPU-Dispatch" + ".\WPRP\FileDiskIO.wprp!FileAndDiskIO"`<br/>
+>> In each case look for "Collector Name". Ideally there will be a **System Collector** and an **Event Collector**, and under the System Collector there should be _at least:_ `Loader` and `ProcessThread`<br/>
 
 <a name="modify"/>
 
