@@ -62,3 +62,7 @@ In the simplest case:<br/>
  &nbsp;  _OR_<br/>
  &nbsp;  `WPR -BootTrace -CancelBoot`<br/>
  &nbsp;  _Then use the Windows Performance Analyzer (WPA) to view:_ \<path\>\\\<New Trace File\>.etl
+
+> [!Caution]
+> After running WPR's -AddBoot command, **DO NOT FORGET** to eventually run -StopBoot to capture the trace and delete the AutoLogger session (or run -CancelBoot at any time).
+> Failing to do so might have a substantial impact on the system, particularly if the logger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.), which could create a log file of unbounded size on the disk.
