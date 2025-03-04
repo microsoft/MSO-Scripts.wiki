@@ -15,32 +15,50 @@ The MSO-Scripts resources can be used to further facilitate creating and analyzi
 ## <u>Quick Start</u> ##
 
 Clone, or download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
+Open an _Administrator_ Terminal or PowerShell or CMD window.<br/>
+
+\# Set the current directory to the root of the MSO-Scripts installation.<br/>
 `cd `_MSO-Scripts_
 
 \# Configure the Windows Autologger to trace CPU & Network activity via ETW at OS Restart.<br/>
-`wpr.exe -boottrace -addboot ".\WPRP\CPU.wprp!CPU-SampleOnly" -addboot ".\WPRP\Network.15002.wprp!NetworkMain"`
+`wpr.exe -BootTrace -AddBoot ".\WPRP\CPU.wprp!CPU-SampleOnly" -AddBoot ".\WPRP\Network.15002.wprp!NetworkMain"`
 
 \# Restart Windows immediately.<br/>
 `shutdown -r -t 0`
 
-\# End tracing and capture the ETW Log.<br/>
-`wpr.exe -boottrace -stopboot "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`
+Back in the Administrator command window...
 
-\# Launch and configure WPA to view the CPU activity.<br/>
-`.\TraceCPU View -Path "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`<br/>
+\# End tracing, and capture the ETW Log.<br/>
+`wpr.exe -BootTrace -StopBoot "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`
 
-\# Launch and configure WPA to view the Network activity.<br/>
-`.\BETA\TraceNetwork View -Path "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`
+\# Use the script to launch and configure WPA to view the CPU activity.<br/>
+_MSO-Scripts_\\`TraceCPU View -Path "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`<br/>
+
+\# Use the script to launch and configure WPA to view the Network activity.<br/>
+_MSO-Scripts_\\`BETA\TraceNetwork View -Path "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`
 
 ## <U>The Long Story</u> ##
 
 Early in the Windows boot sequence, [the Windows AutoLogger system](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) enumerates the subkeys the Windows Registry key:<br/>
-`HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\WMI\Autologger\...`
-For each subkey which contains the value Start=1, the AutoLogger reads its configuration 
+`HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\WMI\Autologger\...`<br/>
+For each subkey which contains the value Start=1, the AutoLogger reads its configuration and enables the configured tracing.
 
+> [!NOTE]
+> On some systems there may be dozens of AutoLogger traces pre-enabled, and if any of them are configured for high-traffic logging, that itself could contribute to system slowness.
 
-- The first switch is: `-boottrace`
-- Replace -start with: `-addboot`
-- Replace -stop with: &nbsp; `-stopboot`
-- Replace -cancel with: `-cancelboot`
+The Windows Performance Recorder (WPR) is able to simplify setting up an AutoLogger session by automatically configuring the Windows Registry.
 
+[The WPR parameters](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/) for this set-up are essentially the same as the immediate [-Start / -Stop / -Cancel commands](https://devblogs.microsoft.com/performance-diagnostics/wpr-start-and-stop-commands/), with the following translations:
+
+- The first switch is: `-BootTrace`
+- Replace -Start with: `-AddBoot`
+- Replace -Stop with: &nbsp; `-StopBoot`
+- Replace -Cancel with: `-CancelBoot`
+
+In the simplest case:<br/>
+ &nbsp;  `WPR -BootTrace -AddBoot <path>\<WPR Profile>.wprp!<Profile Name>`<br/>
+ &nbsp;  _Restart the OS._<br/>
+ &nbsp;  `WPR -BootTrace -StopBoot <path>\<New Trace File>.etl`<br/>
+ &nbsp;  _OR_<br/>
+ &nbsp;  `WPR -BootTrace -CancelBoot`<br/>
+ &nbsp;  _Then use the Windows Performance Analyzer (WPA) to view:_ \<path\>\\\<New Trace File\>.etl
