@@ -31,24 +31,24 @@ Back in the Administrator command window...
 \# End tracing, and capture the ETW Log.<br/>
 `wpr.exe -BootTrace -StopBoot "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`
 
-\# Use the script to launch and configure WPA to view the CPU activity.<br/>
+\# Use the script to configure and launch WPA to view the CPU activity.<br/>
 _MSO-Scripts_\\`TraceCPU View -Path "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`<br/>
 
-\# Use the script to launch and configure WPA to view the Network activity.<br/>
+\# Use the script to configure and launch WPA to view the Network activity.<br/>
 _MSO-Scripts_\\`BETA\TraceNetwork View -Path "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`
 
 ## <U>The Long Story</u> ##
 
 Early in the Windows boot sequence, [the Windows AutoLogger system](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) enumerates the subkeys the Windows Registry key:<br/>
 `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\WMI\Autologger\...`<br/>
-For each subkey which contains the value Start=1, the AutoLogger reads its configuration and enables the configured tracing.
+For each subkey which contains the value Start=1, the AutoLogger reads its configuration and enables its tracing.
 
 > [!NOTE]
-> On some systems there may be dozens of AutoLogger traces pre-enabled, and if any of them are configured for high-traffic logging, that itself could contribute to system slowness.
+> On some systems there may be dozens of AutoLogger traces pre-enabled, and if any of them are configured for high-traffic logging, that itself could contribute to resource contention and system slowness.
 
 The Windows Performance Recorder (WPR) is able to simplify setting up an AutoLogger session by automatically configuring the Windows Registry.
 
-[The WPR parameters](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/) for this set-up are essentially the same as the immediate [-Start / -Stop / -Cancel commands](https://devblogs.microsoft.com/performance-diagnostics/wpr-start-and-stop-commands/), with the following translations:
+[The WPR parameters](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/) for this setup are essentially the same as the immediate [-Start / -Stop / -Cancel commands](https://devblogs.microsoft.com/performance-diagnostics/wpr-start-and-stop-commands/), with the following translations:
 
 - The first switch is: `-BootTrace`
 - Replace -Start with: `-AddBoot`
@@ -59,10 +59,11 @@ In the simplest case:<br/>
  &nbsp;  `WPR -BootTrace -AddBoot <path>\<WPR Profile>.wprp!<Profile Name>`<br/>
  &nbsp;  _Restart the OS._<br/>
  &nbsp;  `WPR -BootTrace -StopBoot <path>\<New Trace File>.etl`<br/>
- &nbsp;  _OR_<br/>
- &nbsp;  `WPR -BootTrace -CancelBoot`<br/>
- &nbsp;  _Then use the Windows Performance Analyzer (WPA) to view:_ \<path\>\\\<New Trace File\>.etl
+ &nbsp;  _OR to cancel_: `WPR -BootTrace -CancelBoot`<br/>
+ &nbsp;  _Then use the [Windows Performance Analyzer (WPA)](https://apps.microsoft.com/detail/9n0w1b2bxgnz) to view the trace log:_<br/>
+ &nbsp;  `WPA <path>\<New Trace File>.etl`
 
 > [!Caution]
-> After running WPR's -AddBoot command, **DO NOT FORGET** to eventually run -StopBoot to capture the trace and delete the AutoLogger session (or run -CancelBoot at any time).
-> Failing to do so might have a substantial impact on the system, particularly if the logger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.), which could create a log file of unbounded size on the disk.
+> After running WPR with the -AddBoot command, **DO NOT FORGET** to eventually run with -StopBoot to capture the trace and delete the AutoLogger session (or run with -CancelBoot at any time).
+> Failing to do so might have a substantial impact on the system, particularly if the AutoLogger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.), which could create a log file of unbounded size on the disk.
+
