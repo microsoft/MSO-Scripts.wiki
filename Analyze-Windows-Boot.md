@@ -67,3 +67,16 @@ In the simplest case:<br/>
 > After running WPR with the -AddBoot command, **DO NOT FORGET** to eventually run with -StopBoot to capture the trace and delete the AutoLogger session (or run with -CancelBoot at any time).
 > Failing to do so might have a substantial impact on the system, particularly if the AutoLogger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.), which could create a log file of unbounded size on the disk.
 
+<a name="WPR_Profile" />
+
+### Choosing What to Trace: The WPR Profile ###
+
+WPR's -Start and -AddBoot commands require a [Windows Performance Recording Profile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/introduction-to-wpr#recording-profiles) (WPRP).<br/>
+Here are three options:
+1. Recording Profiles [built into WPR](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles):
+   - See the list of available built-in Recording Profiles: `WPR -Profiles`
+   - Many recording profiles have Light and Verbose versions (Verbose is default). Optionally append: .Light or .Verbose
+   - See the content of a built-in Recording Profile (ex. FileIO.Light): `WPR -ProfileDetails FileIO.Light`
+   - See the aggregated content of several Recording Profiles: `WPR -ProfileDetails CPU.Verbose + FileIO.Verbose`
+   - Start tracing immediately ([Memory Mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles)): `WPR -Start CPU.Light -Start FileIO.Light`
+   - Trace the next Windows Restart ([File Mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles)): `WPR -BootTrace -AddBoot CPU.Light -AddBoot FileIO.Light -FileMode`
