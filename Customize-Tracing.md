@@ -36,9 +36,9 @@ _Details of a specific ETW provider:_ `wevtutil gp <Name of Provider>`
 <a name="envvar"/>
 
 ## Environment Variables ##
-Extra ETW providers can be enabled (without modifying scripts) by way of two environment variables:
+MSO-Scripts can enable extra ETW providers (without modifying the scripts) by way of two environment variables:
 
-**<u>WPT_XPERF</u>** = _a list of ETW Event Provider definitions in ['XPerf -on' format](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/start#parameters), separated by '+'_
+#### **<u>WPT_XPERF</u>** = _a list of ETW Event Provider definitions in ['XPerf -on' format](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/start#parameters), separated by '+'_
 
 Format: `Name|GUID : KeywordFlags : Level : Stack` (_with additional definitions separated by '+'_)
 * Name|GUID: &nbsp;Name or GUID of an ETW provider (_Mandatory_)
@@ -47,20 +47,29 @@ Format: `Name|GUID : KeywordFlags : Level : Stack` (_with additional definitions
 * Stack: &nbsp;If present, a call stack will be collected for each event. (_Optional_)
 
 **Example:** `Microsoft-Windows-TCPIP + Microsoft-Windows-RPC:::Stack + e53c6823-7bb8-44bb-90dc-3f86090d48a6:0x00A4:4:Stack`<br/>
-**Interpretation:** _Add 3 ETW providers: TCPIP + RPC with stackwalk + Winsock-AFD with stackwalk, level 4, keyword 0x00A4_
+**Interpretation:** Add 3 ETW providers: TCPIP + RPC with stackwalk + Winsock-AFD, keyword 0x00A4, level 4, with stackwalk
 
-**<u>WPT_WPRP</u>** = _a list of WPR Recording Profile descriptions; semicolon-separated<br/>
-in any of these formats:_
+> [!NOTE]
+> MSO-Scripts uses the **WPT_XPERF** environment variable to automatically create a [WPR Recording Profile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profiles):
+> `WPR_XPERF_Profile.wprp`<br/>
+> You can run a script with -verbose to see how it is used:<br/>
+> `TraceCPU Start -Lean -Loop -Verbose`<br/>
+> `TraceCPU Cancel`<br/>
+
+#### **<u>WPT_WPRP</u>** = _a list of [WPR Recording Profiles](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profiles); semicolon-separated, in any of these formats:_
 * Full path with profile name: `c:\MyProfiles\MyProfile.wprp!ProfileName`<br/>
 _To see a list of available Profile Names, run:_ `WPR -Profiles c:\MyProfiles\MyProfile.wprp`
 * Relative path with profile name: `.\WPRP\OtherProfile.wprp!ProfileName` (_relative to the script's folder_)<br/>
 or `..\WPRP\OtherProfile.wprp!ProfileName` (_relative to the root script folder_)
 * The name of a Built-in Recording Profile, eg. `Registry`<br/>
-_To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
+_To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`<br/>
+_These Built-in Recording Profiles optionally take a suffix: .Light or .Verbose_<br/>
+_To see the contents of a Recording Profile, run:_ `WPR -ProfileDetails Registry.Light`
 
 > [!TIP]
-> Every WPR Profile has a [Logging Mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/logging-mode): **File** and/or **Memory**. MSO-Scripts defaults to **File** Logging Mode.<br/>
-> To trace in **Memory** Logging Mode, run the Trace* Start script with -Loop: `TraceCPU Start -Loop ...`
+> Every WPR Profile has a [Logging Mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/logging-mode): **File** and/or **Memory**.
+> (MSO-Scripts defaults to **File** Logging Mode.)<br/>
+> To trace in **Memory** Logging Mode (Circular Buffer), run the _Trace* Start_ script with -Loop: `TraceCPU Start -Loop ...`
 
 > [!NOTE]
 > Separate WPRP Recording Profiles can create separate event collectors, which may record duplicate copies of various events, and could max out WPR's session limit. MSO-Scripts avoids this by giving all [`<EventCollector>`](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/eventcollector#:~:text=Name) elements the same name: "MSO Event Collector"<br/>
@@ -69,7 +78,7 @@ _To see a list of available Built-in Recording Profiles, run:_ `WPR -Profiles`
 >> `.\TraceCPU Status -verbose`<br/>
 >> To list the collectors defined by a set of WPR Profiles, run WPR with `-ProfileDetails`, for example:<br/>
 >> `WPR -ProfileDetails ".\WPRP\CPU.wprp!CPU-Dispatch" + ".\WPRP\FileDiskIO.wprp!FileAndDiskIO"`<br/>
->> In each case look for "Collector Name". Ideally there will be a **System Collector** and an **Event Collector**, and under the System Collector there should be _at least:_ `Loader` and `ProcessThread`<br/>
+>> In each case look for "Collector Name". Typically there will be a **System Collector** and an **Event Collector**, and under the System Collector there should be _at least:_ `Loader` and `ProcessThread`<br/>
 
 <a name="modify"/>
 
