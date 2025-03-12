@@ -93,9 +93,9 @@ Here are three options:
    - Trace the next Windows Restart ([File Mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles)): `WPR -BootTrace -AddBoot CPU.Light -AddBoot FileIO.Light -FileMode`
    - See: [Profiles: Built-in and Custom](https://devblogs.microsoft.com/performance-diagnostics/wpr-start-and-stop-commands/#:~:text=Profiles%20:%20Built%2Din%20and%20Custom)
 
-3. Create your own Windows Performance Recording Profile [_Advanced_]:
+3. Advanced: Create your own Windows Performance Recording Profile:
    - See: Authoring Custom Profiles [Part 1](https://devblogs.microsoft.com/performance-diagnostics/authoring-custom-profiles-part-1/), [Part 2](https://devblogs.microsoft.com/performance-diagnostics/authoring-custom-profiles-part-2/), [Part 3](https://devblogs.microsoft.com/performance-diagnostics/authoring-custom-profile-part3/); and [Authoring Recording Profiles](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/authoring-recording-profiles)
-   - See also: [Custom Tracing](Custom-Tracing)
+   - See also: [Customize Tracing](Customize-Tracing)
 
 ### Multiple, Simultaneous Boot Traces ###
 
@@ -126,7 +126,7 @@ WPR is able to set up and process multiple, simultaneous boot traces using the -
 > _MSO-Scripts_\\`BETA\TraceNetwork View -Path "c:\PerfLogs\Trace-Network.etl"`
 
 > [!TIP]
-> Similarly created .ETL trace files can be merged with this command:<br/>
+> Similarly created .ETL trace files can be merged into one with this command:<br/>
 > `XPerf -merge <1st file>.etl <2nd file>.etl [<3rd file>.etl] <merged file>.etl`<br/>
 > For example:<br/>
 > `XPerf -merge "c:\PerfLogs\Trace-CPU.etl" "c:\PerfLogs\Trace-Network.etl" "c:\PerfLogs\Merged-CPU-Network.etl"`
