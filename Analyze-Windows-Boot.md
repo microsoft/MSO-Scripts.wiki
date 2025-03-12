@@ -73,19 +73,29 @@ In the simplest case:<br/>
 
 WPR's -Start and -AddBoot commands require a [Windows Performance Recording Profile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/introduction-to-wpr#recording-profiles) (WPRP).<br/>
 Here are three options:
-1. Recording Profiles [built into WPR](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles):
+1. Recording Profiles provided by MSO-Scripts:
+   - Specially crafted WPR Profiles are found in MSO-Scripts' WPRP folder, eg: _MSO-Scripts_\\`WPRP\CPU.wprp`
+   - You can use -Verbose to see how MSO-Scripts invokes the WPRP Recording Profiles via `WPR -Start ...` and `WPR -Stop ...`<br/>
+     _MSO-Scripts_\\`TraceCPU Start -Lean -Verbose`<br/>
+     _MSO-Scripts_\\`TraceCPU Stop -Verbose`<br/>
+     Then to set up a corresponding BootTrace, run WPR with -BootTrace and -AddBoot, -StopBoot as translated above.<br/>
+     Example: `wpr.exe -Start "C:\MSO-Scripts\WPRP\CPU.wprp!CPU-SampleOnly"`<br/>
+     Becomes: `wpr.exe -BootTrace -AddBoot "C:\MSO-Scripts\WPRP\CPU.wprp!CPU-SampleOnly"`
+   - See the available profiles within a WPRP: `WPR -profiles .\WPRP\CPU.wprp`
+   - See the details of a profile within a WPRP: `WPR -profiledetails .\WPRP\CPU.wprp!CPU-SampleOnly`
+
+2. Recording Profiles [built into WPR](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles):
    - See the list of available built-in Recording Profiles: `WPR -Profiles`
    - Many recording profiles have Light and Verbose versions (Verbose is default). Optionally append: .Light or .Verbose
    - See the content of a built-in Recording Profile (ex. FileIO.Light): `WPR -ProfileDetails FileIO.Light`
    - See the aggregated content of several Recording Profiles: `WPR -ProfileDetails CPU.Verbose + FileIO.Verbose`
    - Start tracing immediately ([Memory Mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles)): `WPR -Start CPU.Light -Start FileIO.Light`
    - Trace the next Windows Restart ([File Mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles)): `WPR -BootTrace -AddBoot CPU.Light -AddBoot FileIO.Light -FileMode`
-
-2. Recording Profiles provided by MSO-Scripts:
-   - TBA
+   - See: [Profiles: Built-in and Custom](https://devblogs.microsoft.com/performance-diagnostics/wpr-start-and-stop-commands/#:~:text=Profiles%20:%20Built%2Din%20and%20Custom)
 
 3. Create your own Windows Performance Recording Profile [_Advanced_]:
-   - TBA
+   - See: Authoring Custom Profiles [Part 1](https://devblogs.microsoft.com/performance-diagnostics/authoring-custom-profiles-part-1/), [Part 2](https://devblogs.microsoft.com/performance-diagnostics/authoring-custom-profiles-part-2/), [Part 3](https://devblogs.microsoft.com/performance-diagnostics/authoring-custom-profile-part3/); and [Authoring Recording Profiles](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/authoring-recording-profiles)
+   - See also: [Custom Tracing](Custom-Tracing)
 
 ### Multiple, Simultaneous Boot Traces ###
 
