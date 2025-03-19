@@ -6,70 +6,78 @@ The Windows AutoLogger provides a way to track virtually any type of system acti
 
 ## <u>The Short Story</u> ##
 
-The Windows Performance Recorder (WPR)\* provides an easy way to set up a [Windows AutoLogger session](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) to track system activity during the next OS restart and sign-in.
+MSO-Scripts makes it easy to capture and analyze traces of system start-up for a variety of resources:<br/>
+CPU, Memory, Network, File, Disk, Handles, Registry, etc.
 
-The MSO-Scripts resources can be used to further facilitate creating and analyzing AutoLogger traces.
-
-\* _WPR.exe is a built-in part of Windows 10/11+, or the [ADK](https://aka.ms/adk)'s Windows Performance Toolkit._
+It uses the [Windows Performance Recorder](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) (WPR, built-in to Windows 10/11+), which provides a way to set up a [Windows AutoLogger session](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) to track system activity during the next OS restart and sign-in.
 
 ## <u>Quick Start</u> ##
 
 Clone, or download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
 Open an _Administrator_ Terminal or PowerShell or CMD window.<br/>
 
-\# Set the current directory to the root of the MSO-Scripts installation.<br/>
-`cd `_MSO-Scripts_
-
 \# Configure the Windows Autologger to trace CPU & Network activity via ETW at OS Restart.<br/>
-`wpr.exe -BootTrace -AddBoot ".\WPRP\CPU.wprp!CPU-SampleOnly" -AddBoot ".\WPRP\Network.15002.wprp!NetworkMain"`
+_MSO-Scripts_\\`BETA\TraceBoot Start "CPU+Network"`
 
 \# Restart Windows immediately.<br/>
 `shutdown -r -t 0`
 
 Back in the Administrator command window...
 
-\# End tracing, and capture the ETW Log.<br/>
-`wpr.exe -BootTrace -StopBoot "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`
+\# End tracing, reset the AutoLogger, and capture the ETW Log.<br/>
+_MSO-Scripts_\\`BETA\TraceBoot Stop`
 
-\# Use MSO-Scripts to configure and launch WPA to view the CPU activity.<br/>
-_MSO-Scripts_\\`TraceCPU View -Path "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`<br/>
-
-\# Use MSO-Scripts to configure and launch WPA to view the Network activity.<br/>
-_MSO-Scripts_\\`BETA\TraceNetwork View -Path "c:\PerfLogs\MSO-Trace-CPU_Network.etl"`
+\# Use MSO-Scripts to configure and launch the [Windows Performance Analyzer](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer) (WPA) to view the CPU and Network activity.<br/>
+_MSO-Scripts_\\`BETA\TraceBoot View "CPU+Network"`
 
 ## <U>The Long Story</u> ##
 
 Early in the Windows boot sequence, [the Windows AutoLogger system](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) enumerates the subkeys the Windows Registry key:<br/>
 `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\WMI\Autologger\...`<br/>
-For each subkey which contains the value Start=1, the AutoLogger reads its configuration and enables its tracing.
+For each subkey which contains the value Start=1, the AutoLogger reads its configuration and enables the defined ETW tracing.
 
 > [!NOTE]
-> On some systems there may be dozens of AutoLogger traces pre-enabled, and if any of them are configured for high-traffic logging, that itself could contribute to resource contention and system slowness.
+> On some systems there may be dozens of AutoLogger traces pre-enabled, and if any of them are configured for high-traffic ETW logging, that itself could contribute to resource contention and system slowness.
 
 The Windows Performance Recorder (WPR) is able to simplify setting up an AutoLogger session by automatically configuring the Windows Registry.
 
+<!--
 [The WPR parameters](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/) for this setup are essentially the same as the immediate [-Start / -Stop / -Cancel commands](https://devblogs.microsoft.com/performance-diagnostics/wpr-start-and-stop-commands/), with the following translations:
 
 - The first switch is: `-BootTrace`
 - Replace -Start with: `-AddBoot`
 - Replace -Stop with: &nbsp; `-StopBoot`
 - Replace -Cancel with: `-CancelBoot`
+-->
 
-In the simplest case:<br/>
- > `WPR -BootTrace -AddBoot <path>\<WPR Profile>.wprp!<Profile Name>`<br/>
- > _Restart the OS._<br/>
- > `WPR -BootTrace -StopBoot <path>\<New Trace File>.etl`<br/>
- > _OR to cancel_: `WPR -BootTrace -CancelBoot`<br/>
- > _Then use the [Windows Performance Analyzer (WPA)](https://apps.microsoft.com/detail/9n0w1b2bxgnz) to view the trace log:_<br/>
- > `WPA <path>\<New Trace File>.etl`
-
-> [!Caution]
-> After running WPR with the -AddBoot command, **DO NOT FORGET** to eventually run with -StopBoot to capture the trace and delete the AutoLogger session (or run with -CancelBoot at any time).
-> Failing to do so might have a substantial impact on the system, particularly if the AutoLogger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.), which could create a log file of unbounded size on the disk.
+MSO-Scripts' **TraceBoot script** further simplifies configuring the AutoLogger and analyzing the resulting ETW log.
 
 <a name="WPR_Profile" />
 
-### Choosing What to Trace: The WPR Profile ###
+### Choosing What to Trace ###
+
+The TraceBoot script uses WPR to configure the Windows AutoLogger to trace any combination of seven classes of system resources ('+'-separated).
+```
+TraceBoot Start "Class1 + Class2 + ..." [-Lite | -Lean] [-Loop] [-CLR] [-JS]
+  Class : CPU + File + Disk + Memory + Network + Handles + Registry
+  -Lite : Reduced data collection with stackwalks.
+  -Lean : Restricted data collection with fewer stackwalks.
+  -Loop : Log only the last few minutes of activity (circular memory buffer).
+  -CLR  : Resolve symbolic stackwalks for C# (Common Language Runtime).
+  -CLR  : Resolve symbolic stackwalks for JavaScript.
+```
+It is relatively simple to further customize what ETW data providers are enabled. See: [Customize Tracing](Customize-Tracing)
+
+> [!Caution]
+> After running `TraceBoot Start ...` (or WPR with -AddBoot), **DO NOT FORGET** to eventually run `TraceBoot Stop` (or WPR with -StopBoot) to capture the trace and delete the AutoLogger session, or run `TraceBoot -Cancel` (WPR with -CancelBoot) at any time.
+> Failing to do so might have a substantial impact on the system, particularly if the AutoLogger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.) (TraceBoot's default mode), which could create a log file of unbounded size on the disk.
+
+EXAMPLE:<br/>
+Trace File I/O, Disk I/O, and [System Object Handle](https://learn.microsoft.com/en-us/windows/win32/sysinfo/object-categories) activity:
+
+
+
+<!-- The TraceBoot script makes subsequent WPR-specific information unnecessary.
 
 WPR's -Start and -AddBoot commands require a [Windows Performance Recording Profile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/introduction-to-wpr#recording-profiles) (WPRP).<br/>
 Here are three options:
@@ -132,3 +140,5 @@ WPR is able to set up and process multiple, simultaneous boot traces using the -
 > `XPerf -merge "c:\PerfLogs\Trace-CPU.etl" "c:\PerfLogs\Trace-Network.etl" "c:\PerfLogs\Merged-CPU-Network.etl"`
 >
 > _XPerf.exe is usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [ADK](https://aka.ms/adk)'s Windows Performance Toolkit._
+
+-->
