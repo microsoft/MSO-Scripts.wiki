@@ -81,6 +81,10 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > Failing to do so might have a **substantial impact** on the system, particularly if the AutoLogger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.) (TraceCPU's default mode), which could create a log file of **unbounded size** on the disk.<br/>
 > Likewise for the other Trace* scripts, or if you are using [the raw WPR commands](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/): `-BootTrace, -AddBoot, -StopBoot, -CancelBoot`
 
+> [!TIP]
+> Get a list of manually created, currently running ETW logging sessions using this command:<br/>
+> `Logman query -ets | findstr WPR`
+
 ### Multiple, Simultaneous Boot Traces ###
 
 <!-- The TraceCPU -Boot script makes subsequent WPR-specific information unnecessary.
