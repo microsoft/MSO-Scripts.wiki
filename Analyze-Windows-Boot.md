@@ -82,10 +82,28 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > Likewise for the other Trace* scripts, or if you are using [the raw WPR commands](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/): `-BootTrace, -AddBoot, -StopBoot, -CancelBoot`
 
 > [!TIP]
-> Get a list of manually created, currently running ETW logging sessions using this command:<br/>
-> `Logman query -ets | findstr WPR`
+> Get a list of currently running ETW logging sessions (created via WPR) using this command:<br/>
+> `logman query -ets | findstr WPR`
 
 ### Multiple, Simultaneous Boot Traces ###
+
+MSO-Scripts is able to capture multiple traces simultaneously, including traces of Windows Restart.<br/>
+For example, to capture boot traces of both CPU and Network activity:
+
+```
+.\TraceCPU Start -Boot -Lite
+.\TraceNetwork Start -Boot
+
+shutdown -r -t 0
+
+.\TraceCPU Stop -Boot
+.\TraceNetwork Stop -Boot
+
+.\TraceCPU View
+BETA\TraceNetwork View
+```
+
+The traces are kept separate using WPR's [-InstanceName option](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=Instancename%20option).
 
 <!-- The TraceCPU -Boot script makes subsequent WPR-specific information unnecessary.
 
