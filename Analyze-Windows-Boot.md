@@ -51,17 +51,39 @@ The Windows Performance Recorder (WPR) is able to simplify [setting up an AutoLo
 
 MSO-Scripts uses WPR and the AutoLogger to easily capture an ETW trace during Windows start-up, and simplifies viewing it in the Windows Performance Analyzer.
 
+#### Some Additional Examples ####
 
-It is relatively simple to further customize what ETW data providers are enabled. See: [Customize Tracing](Customize-Tracing)
+Log and view the **Network** activity that happens during Windows Restart.
+```
+BETA\TraceNetwork Start -Boot
+ShutDown -r -t 0
+BETA\TraceNetwork Stop -Boot
+BETA\TraceNetwork View
+```
+Log and view the **File and Disk I/O** activity that happens during Windows Startup.
+```
+TraceFileDiskIO Start -Boot
+ShutDown -r -t 0
+TraceFileDiskIO Stop -Boot
+TraceFileDiskIO View
+```
+Log and view the **Windows Heap** activity of _SomeStartupApp.exe_, which launches automatically during Windows Restart.
+```
+TraceHeap Start -Boot -EXE SomeStartupApp.exe
+ShutDown -r -t 0
+TraceHeap Stop -Boot
+TraceHeap View
+```
+You can further customize what ETW data providers MSO-Scripts enables. See: [Customize Tracing](Customize-Tracing)
 
 > [!Caution]
-> After running `TraceCPU Start -Boot ...` (or [WPR with -AddBoot](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/)), **DO NOT FORGET** to eventually run `TraceCPU Stop -Boot` (or WPR with -StopBoot) to capture the trace and delete the AutoLogger session, or run `TraceCPU Cancel -Boot` (WPR with -CancelBoot) at any time.
-> Failing to do so might have a substantial impact on the system, particularly if the AutoLogger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.) (TraceCPU's default mode), which could create a log file of unbounded size on the disk.
-
-
-<!-- The TraceCPU -Boot script makes subsequent WPR-specific information unnecessary.
+> After running `TraceCPU Start -Boot ...`, **DO NOT FORGET** to eventually run `TraceCPU Stop -Boot` to capture the trace and delete the AutoLogger session, or run `TraceCPU Cancel -Boot` at any time.
+> Failing to do so might have a **substantial impact** on the system, particularly if the AutoLogger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.) (TraceCPU's default mode), which could create a log file of **unbounded size** on the disk.<br/>
+> Likewise for the other Trace* scripts, or if you are using [the raw WPR commands](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/): `-BootTrace, -AddBoot, -StopBoot, -CancelBoot`
 
 ### Multiple, Simultaneous Boot Traces ###
+
+<!-- The TraceCPU -Boot script makes subsequent WPR-specific information unnecessary.
 
 WPR is able to set up and process multiple, simultaneous boot traces using the -InstanceName switch:
 
@@ -98,3 +120,5 @@ WPR is able to set up and process multiple, simultaneous boot traces using the -
 > _XPerf.exe is usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [ADK](https://aka.ms/adk)'s Windows Performance Toolkit._
 
 -->
+
+### Analyzing System Services ###
