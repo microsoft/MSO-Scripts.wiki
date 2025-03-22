@@ -88,7 +88,7 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 ### Multiple, Simultaneous Boot Traces ###
 
 MSO-Scripts is able to capture multiple traces simultaneously, including traces of Windows Restart.<br/>
-For example, to capture boot traces of both CPU and Network activity:
+For example, to capture and view boot traces of both CPU and Network activity:
 
 ```
 .\TraceCPU Start -Boot -Lite
@@ -105,42 +105,17 @@ BETA\TraceNetwork View
 
 The traces are kept separate using WPR's [-InstanceName option](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=Instancename%20option).
 
-<!-- The TraceCPU -Boot script makes subsequent WPR-specific information unnecessary.
-
-WPR is able to set up and process multiple, simultaneous boot traces using the -InstanceName switch:
-
-> \# Set the current directory to the root of the MSO-Scripts installation.<br/>
-> `cd `_MSO-Scripts_
-> 
-> \# Configure the Windows Autologger to trace CPU with CLR/C#/Managed Code support via ETW at OS Restart.<br/>
-> `wpr.exe -BootTrace -AddBoot ".\WPRP\CPU.wprp!CPU-SampleOnly" -AddBoot ".\WPRP\CLR.wprp!CLR" -InstanceName Trace_CPU`
->
-> \# Configure the Windows Autologger to trace Network activity via ETW in [File Mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/logging-mode) at OS Restart.<br/>
-> `wpr.exe -BootTrace -AddBoot ".\WPRP\Network.15002.wprp!NetworkMain" -FileMode -InstanceName Trace_Network`
->
-> \# Restart Windows immediately.<br/>
-> `shutdown -r -t 0`
-> 
-> Back in the Administrator command window...
-> 
-> \# End tracing, and capture the separate ETW Logs.<br/>
-> `wpr.exe -BootTrace -StopBoot "c:\PerfLogs\Trace-CPU.etl" -InstanceName Trace_CPU`<br/>
-> `wpr.exe -BootTrace -StopBoot "c:\PerfLogs\Trace-Network.etl" -InstanceName Trace_Network`
->
-> \# Use MSO-Scripts to configure and launch WPA to view the CPU activity.<br/>
-> _MSO-Scripts_\\`TraceCPU View -Path "c:\PerfLogs\Trace-CPU.etl"`<br/>
->
-> \# Use MSO-Scripts to configure and launch WPA to view the Network activity.<br/>
-> _MSO-Scripts_\\`BETA\TraceNetwork View -Path "c:\PerfLogs\Trace-Network.etl"`
-
 > [!TIP]
 > Similarly created .ETL trace files can be merged into one with this command:<br/>
-> `XPerf -merge <1st file>.etl <2nd file>.etl [<3rd file>.etl] <merged file>.etl`<br/>
+> &nbsp; `XPerf -merge <1st file>.etl <2nd file>.etl [<3rd file>.etl] <merged file>.etl`<br/>
 > For example:<br/>
-> `XPerf -merge "c:\PerfLogs\Trace-CPU.etl" "c:\PerfLogs\Trace-Network.etl" "c:\PerfLogs\Merged-CPU-Network.etl"`
+> &nbsp; `XPerf -merge "c:\PerfLogs\Trace-CPU.etl" "c:\PerfLogs\Trace-Network.etl" "c:\PerfLogs\Merged-CPU-Network.etl"`
 >
 > _XPerf.exe is usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [ADK](https://aka.ms/adk)'s Windows Performance Toolkit._
 
--->
-
 ### Analyzing System Services ###
+
+Many [Windows System Services](https://learn.microsoft.com/en-us/dotnet/framework/windows-services/introduction-to-windows-service-applications) launch during System Start/Restart. Most of them run within multiple instances of the same executable: **SvcHost.exe**<br/>
+The Windows Performance Analyzer (WPA) is able to expose the system services running associated with each process.<br/>
+
+...
