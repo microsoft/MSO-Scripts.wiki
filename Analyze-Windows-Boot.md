@@ -116,6 +116,24 @@ The traces are kept separate using WPR's [-InstanceName option](https://learn.mi
 ### Analyzing System Services ###
 
 Many [Windows System Services](https://learn.microsoft.com/en-us/dotnet/framework/windows-services/introduction-to-windows-service-applications) launch during System Start/Restart. Most of them run within multiple instances of the same executable: **SvcHost.exe**<br/>
-The Windows Performance Analyzer (WPA) is able to expose the system services running associated with each process.<br/>
+The Windows Performance Analyzer (WPA) is able to expose the system services associated with each process (usually SvcHost.exe).<br/>
 
-...
+1. Many WPA data tables make available the column: "Display Name" or "Service Display Name".  The _Display Name_ is the name of the system service.<br/>
+You can use the [WPA View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to set the first three columns:<br/>
+<u>Process Name</u> | **<u>_Service_ Display Name</u>** | <u>Process</u>, ...<br/>
+
+> <img alt="View Editor - Display Name" src="https://github.com/user-attachments/assets/9fc5a1b1-276f-4773-9e46-7f6279b00a18" width="500" /><br/>
+> **View Editor - Display Name**
+>
+> <img alt="System Service Display Name" src="https://github.com/user-attachments/assets/7d363503-597d-440f-a334-eaa70ffb6364" width="500" /><br/>
+> **Data Table - System Service Display Name**
+
+2. If the WPA data table does not have a _[Service] Display Name_ column, then you can look up the service name by Process ID.<br/>
+- In WPA: Trace > System Configuration<br/>
+- Select: "Services" (in the left column of the "System Configuration" tab)<br/>
+- Move the "Process" column header to be the first column of the table, and sort by that column.<br/>
+- Look up the _Process Name_ (_Process ID_) to find the corresponding "Display Name" & "Service Name" in the same row.<br/>
+
+> <img width="700" alt="Process To Service Table" src="https://github.com/user-attachments/assets/a9163b4f-dfae-41e3-9ae5-7c8821f4eccd" /><br/>
+> **Table of System Services grouped by Running Process**
+
