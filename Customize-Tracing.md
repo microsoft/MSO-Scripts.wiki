@@ -12,7 +12,7 @@ You can easily customize this in a variety of ways.
 ## ETW Providers ##
 **Q.** How do I even know which ETW Providers (data sources) are available?<br/>
 **A.** ETW has these classes of data providers:
-* [System Provider](https://learn.microsoft.com/en-us/windows/win32/etw/system-providers)
+* [System Provider](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/2-system-and-event-provider-definitions#system-providers)
 * [Event Provider](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/2-system-and-event-provider-definitions#event-providers)
 * [Heap Event Provider](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/2-system-and-event-provider-definitions#heap-event-providers)
 * [Hardware Counter](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-pmu-events)
