@@ -1,35 +1,33 @@
-## Under Construction ##
-
 ### **_Why is Windows taking so long to start? What's it doing!?_** ###
 
-The Windows AutoLogger provides a way to track virtually any type of system activity as the OS initializes and signs you in.
+The Windows AutoLogger can track virtually any type of system activity as the OS initializes and signs you in.
 
 ## <u>The Short Story</u> ##
 
 MSO-Scripts makes it easy to analyze Windows start-up for a variety of system resources:<br/>
 CPU, Memory, Network, File & Disk I/O, Handles, Registry, etc.
 
-It uses the [Windows Performance Recorder](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) (WPR, built-in to Windows 10/11+), which sets up a [Windows AutoLogger session](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) to track system activity during the next OS restart and sign-in.
+It uses the [Windows Performance Recorder](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) (WPR, built-in to Windows 10/11+), which sets up a [Windows AutoLogger session](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) to track system activity during the next OS Restart and sign-in.
 
 ## <u>Quick Start</u> ##
 
 To capture system activity during Windows Restart, simply add a `-Boot` switch to the MSO-Scripts' Start, Stop, Status, or Cancel command:
 
-> Clone, or download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
-> Open an _Administrator_ Terminal or PowerShell or CMD window.<br/>
+> - Clone, or download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
+> - Open an _Administrator_ Terminal or PowerShell or CMD window.<br/>
 >
-> _Configure the Windows Autologger to start an ETW trace of CPU activity during the next OS Restart._<br/>
+> - _Configure the Windows Autologger to start an ETW trace of CPU activity during the next OS Restart._<br/>
 > _MSO-Scripts_\\`TraceCPU Start -Boot -Lite`
 >
-> _Restart Windows immediately._<br/>
+> - _Restart Windows immediately._<br/>
 > `shutdown -r -t 0`
 >
 > Back in the Administrator command window...
 >
-> _Stop tracing, reset the AutoLogger, and capture the ETW Log._<br/>
+> - _Stop tracing, reset the AutoLogger, and capture the ETW Log._<br/>
 > _MSO-Scripts_\\`TraceCPU Stop -Boot`
 >
-> _Launch the [Windows Performance Analyzer](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer) (WPA) to view the sources of all the CPU activity._<br/>
+> - _Launch the [Windows Performance Analyzer](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer) (WPA) to view the sources of all the CPU activity._<br/>
 > _MSO-Scripts_\\`TraceCPU View`
 
 Try it also with the other scripts: [TraceNetwork](Network-Activity), [TraceFileDiskIO](File-and-Disk-IO), etc.
@@ -40,7 +38,7 @@ Try it also with the other scripts: [TraceNetwork](Network-Activity), [TraceFile
 
 ## <U>The Long Story</u> ##
 
-Early in the Windows boot sequence, [the Windows AutoLogger system](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) enumerates the subkeys the Windows Registry key:<br/>
+Early in the Windows Start-up sequence, [the Windows AutoLogger system](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) enumerates the subkeys the Windows Registry key:<br/>
 `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\WMI\Autologger\...`<br/>
 For each subkey which contains the value Start=1, the AutoLogger reads its configuration and enables the defined ETW tracing.
 
@@ -60,7 +58,7 @@ ShutDown -r -t 0
 BETA\TraceNetwork Stop -Boot
 BETA\TraceNetwork View
 ```
-Log and view the **File and Disk I/O** activity that happens during Windows Startup.
+Log and view the **File and Disk I/O** activity that happens during Windows Restart.
 ```
 TraceFileDiskIO Start -Boot
 ShutDown -r -t 0
@@ -85,10 +83,10 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > Get a list of currently running ETW logging sessions (created via WPR) using this command:<br/>
 > `logman query -ets | findstr WPR`
 
-### Multiple, Simultaneous Boot Traces ###
+### Multiple, Simultaneous Traces ###
 
-MSO-Scripts is able to capture multiple traces simultaneously, including traces of Windows Restart.<br/>
-For example, to capture and view boot traces of both CPU and Network activity:
+MSO-Scripts is able to capture multiple traces simultaneously.<br/>
+For example, to capture and view traces of both CPU and Network activity _during Windows Restart:_
 
 ```
 .\TraceCPU Start -Boot -Lite
@@ -106,7 +104,7 @@ BETA\TraceNetwork View
 The traces are kept separate using WPR's [-InstanceName option](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=Instancename%20option).
 
 > [!TIP]
-> Similarly created .ETL trace files can be merged into one with this command:<br/>
+> Similarly created ETW Trace Log (.ETL) files can be merged into one with this command:<br/>
 > &nbsp; `XPerf -merge <1st file>.etl <2nd file>.etl [<3rd file>.etl] <merged file>.etl`<br/>
 > For example:<br/>
 > &nbsp; `XPerf -merge "c:\PerfLogs\Trace-CPU.etl" "c:\PerfLogs\Trace-Network.etl" "c:\PerfLogs\Merged-CPU-Network.etl"`
@@ -115,20 +113,23 @@ The traces are kept separate using WPR's [-InstanceName option](https://learn.mi
 
 ### Analyzing System Services ###
 
-Many [Windows System Services](https://learn.microsoft.com/en-us/dotnet/framework/windows-services/introduction-to-windows-service-applications) launch during System Start/Restart. Most of them run within multiple instances of the same executable: **SvcHost.exe**<br/>
-The Windows Performance Analyzer (WPA) is able to expose the system services associated with each process (usually SvcHost.exe).<br/>
+Many [Windows System Services](https://learn.microsoft.com/en-us/dotnet/framework/windows-services/introduction-to-windows-service-applications) launch during System Start/Restart. Most of them run within instances of the same executable: **SvcHost.exe**<br/>
+There are two ways that the Windows Performance Analyzer (WPA) is able to expose the system services associated with each process (usually SvcHost.exe):<br/>
 
-1. Many WPA data tables make available the column: "Display Name" or "Service Display Name".  The _Display Name_ is the name of the system service.<br/>
-You can use the [WPA View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to set the first three columns:<br/>
-<u>Process Name</u> | **<u>_Service_ Display Name</u>** | <u>Process</u>, ...<br/>
+1. Many WPA data tables make available the column: "Display Name" or "Service Display Name".  The _Display Name_ is the full name of the system service.<br/>
+You can use the [WPA View Editor](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/view-editor) to set the first three columns to this convenient arrangement:<br/>
+| &nbsp; Process Name &nbsp; | &nbsp; **_Service_ Display Name** &nbsp; | &nbsp; Process &nbsp; | &nbsp; ...<br/>
+<br/>
 
 > <img alt="View Editor - Display Name" src="https://github.com/user-attachments/assets/9fc5a1b1-276f-4773-9e46-7f6279b00a18" width="500" /><br/>
-> **View Editor - Display Name**
+> **View Editor - Display Name**<br/>
+> <br/>
 >
 > <img alt="System Service Display Name" src="https://github.com/user-attachments/assets/7d363503-597d-440f-a334-eaa70ffb6364" width="500" /><br/>
 > **Data Table - System Service Display Name**
+<br/>
 
-2. If the WPA data table does not have a _[Service] Display Name_ column, then you can look up the service name by Process ID.<br/>
+2. If the WPA data table does not provide a _[Service] Display Name_ column, then you can look up the service name by Process ID.<br/>
 - In WPA: Trace > System Configuration<br/>
 - Select: "Services" (in the left column of the "System Configuration" tab)<br/>
 - Move the "Process" column header to be the first column of the table, and sort by that column.<br/>
@@ -137,3 +138,6 @@ You can use the [WPA View Editor](https://learn.microsoft.com/en-us/windows-hard
 > <img width="700" alt="Process To Service Table" src="https://github.com/user-attachments/assets/a9163b4f-dfae-41e3-9ae5-7c8821f4eccd" /><br/>
 > **Table of System Services grouped by Running Process**
 
+## <u>More to Explore<u> ##
+- [Setting Up an AutoLogger with WPR](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/)
+- [Configuring and Starting an AutoLogger Session](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session)
