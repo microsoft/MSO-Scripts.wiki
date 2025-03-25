@@ -7,16 +7,16 @@ The Windows AutoLogger can track virtually any type of system activity as the OS
 MSO-Scripts makes it easy to analyze Windows start-up for a variety of system resources:<br/>
 CPU, Memory, Network, File & Disk I/O, Handles, Registry, etc.
 
-It uses the [Windows Performance Recorder](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) (WPR, built-in to Windows 10/11+), which sets up a [Windows AutoLogger session](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) to track system activity during the next OS Restart and sign-in.
+It uses the [Windows Performance Recorder](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) (WPR, built-in to Windows 10/11+), which sets up a [Windows AutoLogger session](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) to track system activity during the next OS restart and sign-in.
 
 ## <u>Quick Start</u> ##
 
-To capture system activity during Windows Restart, simply add a `-Boot` switch to the MSO-Scripts' Start, Stop, Status, or Cancel command:
+To capture system activity during Windows start-up/restart, simply add a `-Boot` switch to the MSO-Scripts' Start, Stop, Status, or Cancel command:
 
 > - Clone, or download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
 > - Open an _Administrator_ Terminal or PowerShell or CMD window.<br/>
 >
-> - _Configure the Windows Autologger to start an ETW trace of CPU activity during the next OS Restart._<br/>
+> - _Configure the Windows Autologger to start an ETW trace of CPU activity during the next OS restart._<br/>
 > _MSO-Scripts_\\`TraceCPU Start -Boot -Lite`
 >
 > - _Restart Windows immediately._<br/>
@@ -33,12 +33,12 @@ To capture system activity during Windows Restart, simply add a `-Boot` switch t
 Try it also with the other scripts: [TraceNetwork](Network-Activity), [TraceFileDiskIO](File-and-Disk-IO), etc.
 
 > [!IMPORTANT]
-> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`BETA\TraceCPU.BAT ...`<br/>
+> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceCPU.BAT ...`<br/>
 > See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
 
 ## <U>The Long Story</u> ##
 
-Early in the Windows Start-up sequence, [the Windows AutoLogger system](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) enumerates the subkeys the Windows Registry key:<br/>
+Early in the Windows start-up sequence, [the Windows AutoLogger system](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) enumerates the subkeys the [Windows Registry](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry) key:<br/>
 `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\WMI\Autologger\...`<br/>
 For each subkey which contains the value Start=1, the AutoLogger reads its configuration and enables the defined ETW tracing.
 
@@ -51,21 +51,21 @@ MSO-Scripts uses WPR and the AutoLogger to easily capture an ETW trace during Wi
 
 #### Some Additional Examples ####
 
-Log and view the **Network** activity that happens during Windows Restart.
+Log and view the **Network** activity that happens during Windows restart.
 ```
 BETA\TraceNetwork Start -Boot
 ShutDown -r -t 0
 BETA\TraceNetwork Stop -Boot
 BETA\TraceNetwork View
 ```
-Log and view the **File and Disk I/O** activity that happens during Windows Restart.
+Log and view the **File and Disk I/O** activity that happens during Windows restart.
 ```
 TraceFileDiskIO Start -Boot
 ShutDown -r -t 0
 TraceFileDiskIO Stop -Boot
 TraceFileDiskIO View
 ```
-Log and view the **Windows Heap** activity of _SomeStartupApp.exe_, which launches automatically during Windows Restart.
+Log and view the **Windows Heap** activity of _SomeStartupApp.exe_, which launches automatically during Windows restart.
 ```
 TraceHeap Start -Boot -EXE SomeStartupApp.exe
 ShutDown -r -t 0
@@ -83,10 +83,10 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > Get a list of currently running ETW logging sessions (created via WPR) using this command:<br/>
 > `logman query -ets | findstr WPR`
 
-### Multiple, Simultaneous Traces ###
+### Multiple Simultaneous Traces ###
 
 MSO-Scripts is able to capture multiple traces simultaneously.<br/>
-For example, to capture and view traces of both CPU and Network activity _during Windows Restart:_
+For example, to capture and view traces of both CPU and Network activity _during Windows restart:_
 
 ```
 .\TraceCPU Start -Boot -Lite
@@ -113,7 +113,7 @@ The traces are kept separate using WPR's [-InstanceName option](https://learn.mi
 
 ### Analyzing System Services ###
 
-Many [Windows System Services](https://learn.microsoft.com/en-us/dotnet/framework/windows-services/introduction-to-windows-service-applications) launch during System Start/Restart. Most of them run within instances of the same executable: **SvcHost.exe**<br/>
+Many [Windows System Services](https://learn.microsoft.com/en-us/dotnet/framework/windows-services/introduction-to-windows-service-applications) launch during System start-up/restart. Most of them run within instances of the same executable: **SvcHost.exe**<br/>
 There are two ways that the Windows Performance Analyzer (WPA) is able to expose the system services associated with each process (usually SvcHost.exe):<br/>
 
 1. Many WPA data tables make available the column: "Display Name" or "Service Display Name".  The _Display Name_ is the full name of the system service.<br/>
