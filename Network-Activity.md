@@ -33,6 +33,10 @@
 > If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`BETA\TraceNetwork.BAT ...`<br/>
 > See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
 
+> [!NOTE]
+> MSO-Scripts has two scripts named `TraceNetwork`, one in the root folder and one in the BETA folder.<br/>
+> These two scripts collect the same data, but `BETA\TraceNetwork View` uses a special WPA plug-in to easily analyze network activity.
+
 <br/>
 
 ### <u>Long Story</u> ###
