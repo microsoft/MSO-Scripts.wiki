@@ -14,6 +14,7 @@
 ### [Memory: Reference Set (RAM)](Reference-Set) ###
 ### [Windows Memory Cheat Sheet](Windows-Memory-Cheat-Sheet) ###
 ### [Network Connections and Activity](Network-Activity) ###
+### [Windows Start-up](Analyze-Windows-Boot) ###
 ### [MS Office Applications: Trace &amp; Log](Trace-Office-Apps) ###
 ### [Symbol Resolution](Symbol-Resolution)<br/>
 <!-- tighter spacing -->
