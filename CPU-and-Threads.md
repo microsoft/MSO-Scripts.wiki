@@ -36,6 +36,9 @@
 > If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceCPU.BAT ...`<br/>
 > See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
 
+> [!TIP]
+> You can also trace system activity during Windows start-up. See: [Analyze Windows Boot](Analyze-Windows-Boot)
+
 <br/>
 
 ## <u>The Long Story</u> ##
