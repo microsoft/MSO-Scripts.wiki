@@ -2,7 +2,7 @@ Tools such as [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task
 But what types of object handles are they? What code created them? Might some of them be leaked!?
 
 ### <u>Short Story</u> ###
-There are [three classes of objects](https://docs.microsoft.com/en-us/windows/desktop/SysInfo/object-categories) within core Windows:
+There are [three classes of objects](https://learn.microsoft.com/en-us/windows/win32/sysinfo/object-categories) within core Windows:
 * **Kernel Objects:** Process, Thread, Module, Key (Registry), File, File Mapping, Event, Timer, ...
 * **GDI Objects:** Font, Region, Palette, Pen, Brush, Bitmap, Device Context, ...
 * **User Objects:** Window, Menu, Icon, Cursor, ...
@@ -68,7 +68,7 @@ The GDI & User Handles Chart/Table answers the question: Why are there so many G
 ![TaskMan-Rt-Click](https://github.com/microsoft/MSO-Scripts/assets/48113725/652c0f54-de9e-4ae9-a612-e5d1e42747ba)<br/>
 Task Manager: Right-Click a Column Header, Enable 3 Handles Columns
 
-#### Task Manager Columns: [Three Handle Categories](https://docs.microsoft.com/en-us/windows/win32/sysinfo/object-categories) ####
+#### Task Manager Columns: [Three Handle Categories](https://learn.microsoft.com/en-us/windows/win32/sysinfo/object-categories) ####
 ![TaskMan-HandlesX3](https://github.com/microsoft/MSO-Scripts/assets/48113725/8067f80a-425d-4ff6-8ff8-80ea57d48be6)<br/>
 Task Manager: columns showing three types of Windows handles/objects
 
@@ -98,6 +98,6 @@ Process Explorer Kernel Handles
 
 ### See Also: ###
 
-* [Pushing the Limits of Windows: Handles](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-handles/ba-p/723848)
-* [Pushing the Limits of Windows: User Objects](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-user-and-gdi-objects-8211-part-1/ba-p/723881)
-* [Pushing the Limits of Windows: GDI Objects](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-user-and-gdi-objects-8211-part-2/ba-p/723897)
+* [Pushing the Limits of Windows: Handles](https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-handles)
+* [Pushing the Limits of Windows: User Objects](https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-user-and-gdi-objects-part-1)
+* [Pushing the Limits of Windows: GDI Objects](https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-user-and-gdi-objects-part-2)
