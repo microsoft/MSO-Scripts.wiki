@@ -47,7 +47,7 @@
 
 ### CPU Execution Sampling ###
 
-At every 1 ms interval ([configurable](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#profint)), a snapshot is captured of each of the [Logical CPUs](https://techcommunity.microsoft.com/t5/core-infrastructure-and-security/windows-server-and-processor-cores-part-1/ba-p/255668#:~:text=Cores%20and%20logical%20processors%20from%20HT%20are%20two%20different%20things): the execution context (process, thread, module, function), with call stacks.
+At every 1 ms interval ([configurable](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#profint)), a snapshot is captured of each of the [Logical CPUs](https://techcommunity.microsoft.com/blog/coreinfrastructureandsecurityblog/windows-server-and-processor-cores-part-1/255668#:~:text=Cores%20and%20logical%20processors%20from%20HT%20are%20two%20different%20things): the execution context (process, thread, module, function), with call stacks.
 The Windows Performance Analyzer (WPA) aggregates these together to reveal the most active code paths.
 
 > [!CAUTION]
@@ -57,7 +57,7 @@ The Windows Performance Analyzer (WPA) aggregates these together to reveal the m
 > `-Hang` : Stackwalk all threads at Start and Stop.<br/>
 > `-Loop` : Record only the last few minutes (circular tracing buffer).<br/>
 > <br/>
-> Also, you can adjust the [CPU sample interval](https://docs.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#profint) from its default 1 ms:<br/>
+> Also, you can adjust the [CPU sample interval](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#profint) from its default 1 ms:<br/>
 > `WPR -SetProfInt <Interval in ms * 10,000>`<br/>
 > The interval value can be 1221 - 100,000,000 (i.e. ⅛ ms - 10,000 ms), limited by hardware.<br/>
 > Confirm the new CPU sample interval:<br/>
@@ -72,7 +72,7 @@ The CPU Samples Chart/Table answers the question: **Why is the CPU running?**
 **<u>Legend</u>**<br/>
 **Count:** The number of 1 ms CPU samples seen running on that thread with that call stack.<br/>
 **Weight:** A more accurate accounting of CPU time, closer to the number of CPU-milliseconds consumed by that thread with that call stack.<br/>
-**Thread Start Module/Function:** Identifies the [ThreadProc](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms686736(v=vs.85)) of each executing thread.<br/>
+**Thread Start Module/Function:** Identifies the [ThreadProc](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms686736(v=vs.85)) of each executing thread.<br/>
 **Stack:** the expandable aggregation of execution call stacks.
 
 > [!TIP]
@@ -104,7 +104,7 @@ The Wait Analysis Chart/Table answers the question: **Why is the CPU NOT running
 **<u>Legend</u>**<br/>
 **New Process/Thread:** The thread which was blocked / switched out, but is now unblocked / switching back in.<br/>
 **Ready(ing) Process/Thread:** The thread which triggered the event allowing the **New Thread** to unblock and switch in.<br/>
-**Thread Start Module/Function:** Identifies the [ThreadProc](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms686736(v=vs.85)) of each thread.<br/>
+**Thread Start Module/Function:** Identifies the [ThreadProc](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms686736(v=vs.85)) of each thread.<br/>
 **New Thread Stack:** The call stack(s) where the **New Thread** had been blocked.<br/>
 **Ready Thread Stack:** The call stack(s) where the **Ready Thread** executed that allowed the **New Thread** to unblock (eg. SetEvent, LeaveCriticalSection, etc.).<br/>
 **Wait (ms) <sub>Sum</sub> :** The amount of time the **New Thread** spent blocked / switched out.<br/>
@@ -136,7 +136,7 @@ The **Ready(ing) Thread** signals/releases the **New Thread** to enter the **_Re
 1. Filter to the process and thread of interest:
    1. Select the Wait Analysis tab.
    2. Right-click on your process of interest and _Filter to Selection._
-   3. Identify the New Thread of interest by its [ThreadProc](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms686736(v=vs.85)) (New Thread Start Module/Function)<br/>
+   3. Identify the New Thread of interest by its [ThreadProc](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms686736(v=vs.85)) (New Thread Start Module/Function)<br/>
    or by its Stack Tag (turn on the New Thread Stack Tag column).<br/>
    Right-click that row and _Filter to Selection._
    4. Give yourself some more room: Shrink or turn off the columns to the left of New Thread Stack.
@@ -213,6 +213,6 @@ To manually [open the WPA View Profile](https://learn.microsoft.com/en-us/window
 * [CPU Analysis in WPA](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/cpu-analysis)
 * [CPU Scheduling and Threads](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/optimizing-performance-and-responsiveness#cpu-scheduling-and-threads)
 * [Understanding Critical Path and Wait Analysis](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/optimizing-performance-and-responsiveness-exercise-3)
-* [Understanding Lock Contention in WPA](https://techcommunity.microsoft.com/t5/ask-the-performance-team/understanding-lock-contention-in-windows-performance-analyzer/ba-p/3507387)
+* [Understanding Lock Contention in WPA](https://techcommunity.microsoft.com/blog/askperf/understanding-lock-contention-in-windows-performance-analyzer-wpa/3507387)
 * [Critical Path Analysis with Windows Performance Analyzer](https://learn.microsoft.com/en-us/shows/defrag-tools/156-critical-path-analysis-windows-performance-analyzer) - Video
 * [Windows Performance Analyzer (WPA) Usage Guide](https://github.com/microsoft/terminal/wiki/Windows-Performance-Analyzer-(WPA)-Usage-Guide)
