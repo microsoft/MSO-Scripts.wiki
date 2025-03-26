@@ -187,7 +187,7 @@ __________________________
 ## Memory and Performance ##
 
 > "Out of CPU, memory and disk, memory [RAM] is typically the most important for overall system performance. The more, the better."<br/>
--[Mark Russinovich](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674#toc-hId-1717272885:~:text=memory%20is%20typically%20the%20most%20important)
+-[Mark Russinovich](https://www.cnblogs.com/Chary/p/16941618.html#:~:text=memory%20is%20typically%20the%20most%20important)
 
 Memory virtualization and caching are transparent to the application as it executes. But that transparency cannot hide substantial **latency and slowdowns** when memory is accessed haphazardly or inefficiently.
 
@@ -370,8 +370,9 @@ __________________________
 
 * [Windows Process Memory Usage Demystified](https://web.archive.org/web/20200117163439/http://blogs.microsoft.co.il/sasha/2016/01/05/windows-process-memory-usage-demystified/)
 * [Where Did My Memory Go!?](https://techcommunity.microsoft.com/t5/ask-the-performance-team/mystery-memory-leak-where-did-my-memory-go/ba-p/1675369)
-* [Pushing the Limits of Windows: Physical Memory](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-physical-memory/ba-p/723674)
-* [Pushing the Limits of Windows: Virtual Memory](https://techcommunity.microsoft.com/t5/windows-blog-archive/pushing-the-limits-of-windows-virtual-memory/ba-p/723750)
+* [Pushing the Limits of Windows: Physical Memory](https://www.cnblogs.com/Chary/p/16941618.html) <!-- Missing: https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-physical-memory -->
+* [Pushing the Limits of Windows: Virtual Memory](https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-virtual-memory)
+* [Pushing the Limits of Windows: Paged and Nonpaged Pool](https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-paged-and-nonpaged-pool) (_The Kernel Mode Memory Manager_)
 * [Physical and Virtual Memory in Windows 10](https://answers.microsoft.com/en-us/windows/forum/all/physical-and-virtual-memory-in-windows-10/e36fb5bc-9ac8-49af-951c-e7d39b979938)
 * [Explore Support and Diagnostic Tools](https://learn.microsoft.com/en-us/training/modules/explore-support-diagnostic-tools/)
 * [Expose Heap Memory Activity on Windows](https://www.youtube.com/watch?v=V_rMG_HTZyM&list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx) (Video)
