@@ -10,7 +10,7 @@ _What's it doing!?_
 **A:** WPA is doing the following:
 1. Searching for hundreds of PDB symbol files (which may _still_ not exist)
 2. Downloading large PDB files
-3. Translating PDB files to SymCache format
+3. Translating PDB files to [SymCache format](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#symcache-path)
 4. Finding / loading each SymCache file
 
 **Solutions:**
@@ -66,7 +66,7 @@ On occasion you need more visibility into a trace's symbol information, perhaps 
 Run the script: _MSO-Scripts_\\`ResetWPA [-All]`
 * WPA fails to download a very large symbol file. Could it have timed out?<br/>
 Set the environment variable (in seconds): `set SYMSRV_HTTP_RECEIVE_TIMEOUT=240`
-* **GetSymbols†** finds and downloads symbol files of modules referenced within a given ETW Trace Log (.ETL), and converts them to SymCache format:
+* **GetSymbols†** finds and downloads symbol files (.PDB) of modules referenced within a given ETW Trace Log (.ETL), and converts them to SymCache format:
   * Run: _MSO-Scripts_\\`BETA\GetSymbols.bat /?`
 * [**SymChk**](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-symchk) finds and downloads PDB symbol files for specific modules on your machine:
   * Get SymChk.exe : [Install _only_ the Windows WDK](https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk#download-icon-for-wdk-step-3-install-wdk).<br/>
@@ -104,7 +104,8 @@ Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
 <a name="get-symbols" />
 
  > [!TIP]
- > **†** Use the **GetSymbols** script to download symbols for all or specific modules in a given ETW trace log (.ETL):<br/>
+ > **†** Use the **GetSymbols** script to download symbols (.PDB files transcoded to [.SymCache format](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#symcache-path)) for all or specific modules in a given ETW trace log (.ETL):<br/>
+ > Run:&nbsp; _MSO-Scripts_\\`BETA\GetSymbols.bat mypath\mytrace.etl`<br/>
  > Run:&nbsp; _MSO-Scripts_\\`BETA\GetSymbols.bat mypath\mytrace.etl Module1.exe Module2.dll ...`<br/>
  > Run:&nbsp; _MSO-Scripts_\\`BETA\GetSymbols.bat /?`
 
