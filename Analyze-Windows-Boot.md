@@ -81,7 +81,10 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 
 > [!TIP]
 > Get a list of currently running ETW logging sessions (created via WPR) using this command:<br/>
-> `logman query -ets | findstr WPR`
+> &nbsp; `logman -ets query | findstr WPR`<br/>
+> List the technical details of a particular ETW logging session:<br/>
+> &nbsp; `logman -ets query "<Name of Session>"`<br/>
+
 
 ### Multiple Simultaneous Traces ###
 
