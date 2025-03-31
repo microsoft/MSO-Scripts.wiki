@@ -36,6 +36,8 @@ Try it also with the other scripts: [TraceNetwork](Network-Activity), [TraceFile
 > If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceCPU.BAT ...`<br/>
 > See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
 
+<br/>
+
 ## <U>The Long Story</u> ##
 
 Early in the Windows start-up sequence, [the Windows AutoLogger system](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) enumerates the subkeys the [Windows Registry](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry) key:<br/>
@@ -85,6 +87,24 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > List the technical details of a particular ETW logging session:<br/>
 > &nbsp; `logman -ets query "<Name of Session>"`<br/>
 
+<br/>
+
+### Windows Startup Sequence Chart ###
+When a Windows Startup trace is captured using the -Boot switch, it captures events necessary to chart the startup sequence.
+
+From within the Windows Performance Analyzer (WPA):
+- Profiles > Apply > Browse Catalog > FullBoot.Boot.wpaProfile > Open
+- Select the "Deep Analysis" tab and the expand the top chart: "Regions of Interest - FullBoot"
+
+<img width="900" alt="Windows Boot Chart" src="https://github.com/user-attachments/assets/af76ec50-1263-45b8-9ec4-9d7d1b51ac02" /><br/>
+**Windows Startup Sequence Chart**
+
+**How It Works**
+- MSO-Scripts captures an extra set of ETW Providers via:&nbsp; _MSO-Scripts_\\WPRP\WindowsProviders.wprp!WindowsStartup
+- WPR loads the WPA View Profile:&nbsp; .\CustomDataSources\Event_Tracing_for_Windows\Catalog\FullBoot.Boot.wpaProfile
+- The WPA View Profile references a [Regions of Interest](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/regions-of-interest) file:&nbsp; FullBoot.Boot.Regions.xml
+
+<br/>
 
 ### Multiple Simultaneous Traces ###
 
@@ -114,6 +134,8 @@ The traces are kept separate using WPR's [-InstanceName option](https://learn.mi
 >
 > _XPerf.exe is usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [ADK](https://aka.ms/adk)'s Windows Performance Toolkit._
 
+<br/>
+
 ### Analyzing System Services ###
 
 Many [Windows System Services](https://learn.microsoft.com/en-us/dotnet/framework/windows-services/introduction-to-windows-service-applications) launch during System start-up/restart. Most of them run within instances of the same executable: **SvcHost.exe**<br/>
@@ -140,6 +162,8 @@ You can use the [WPA View Editor](https://learn.microsoft.com/en-us/windows-hard
 
 > <img width="700" alt="Process To Service Table" src="https://github.com/user-attachments/assets/a9163b4f-dfae-41e3-9ae5-7c8821f4eccd" /><br/>
 > **Table of System Services grouped by Running Process**
+
+<br/>
 
 ## <u>More to Explore<u> ##
 - [Setting Up an AutoLogger with WPR](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/)
