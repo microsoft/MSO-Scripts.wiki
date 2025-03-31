@@ -51,21 +51,21 @@ MSO-Scripts uses WPR and the AutoLogger to easily capture an ETW trace during Wi
 
 #### Some Additional Examples ####
 
-Log and view the **Network** activity that happens during Windows restart.
+Log and view the [**Network**](Network-Activity) activity that happens during Windows restart.
 ```
 BETA\TraceNetwork Start -Boot
 ShutDown -r -t 0
 BETA\TraceNetwork Stop -Boot
 BETA\TraceNetwork View
 ```
-Log and view the **File and Disk I/O** activity that happens during Windows restart.
+Log and view the [**File and Disk I/O**](File-and-Disk-IO) activity that happens during Windows restart.
 ```
 TraceFileDiskIO Start -Boot
 ShutDown -r -t 0
 TraceFileDiskIO Stop -Boot
 TraceFileDiskIO View
 ```
-Log and view the **Windows Heap** activity of _SomeStartupApp.exe_, which launches automatically during Windows restart.
+Log and view the [**Windows Heap**](Windows-Heap) activity of _SomeStartupApp.exe_, which launches automatically during Windows restart.
 ```
 TraceHeap Start -Boot -EXE SomeStartupApp.exe
 ShutDown -r -t 0
@@ -89,16 +89,16 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 ### Multiple Simultaneous Traces ###
 
 MSO-Scripts is able to capture multiple traces simultaneously.<br/>
-For example, to capture and view traces of both CPU and Network activity _during Windows restart:_
+For example, to capture and view traces of both [CPU](CPU-and-Threads) and [Network](Network-Activity) activity _during Windows restart:_
 
 ```
 .\TraceCPU Start -Boot -Lite
-.\TraceNetwork Start -Boot
+BETA\TraceNetwork Start -Boot
 
 shutdown -r -t 0
 
 .\TraceCPU Stop -Boot
-.\TraceNetwork Stop -Boot
+BETA\TraceNetwork Stop -Boot
 
 .\TraceCPU View
 BETA\TraceNetwork View
