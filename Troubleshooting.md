@@ -24,12 +24,14 @@ If the number of lost events is small (and zero lost buffers), then it is likely
 Other Solutions:
 
 - Recreate the trace with less system activity: fewer apps running, etc.
-- OR: Capture the trace using a recording profile with reduced data logging. (MSO-Scripts, use -Lean or -Lite: `TraceCPU Start -Lite`)
-- OR: Capture the trace in [Memory mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/logging-mode) (MSO-Scripts, Start with -Loop: `TraceCPU Start -Loop` , Raw WPR: omit `-FileMode`)
+- OR: Capture the trace using a recording profile with reduced data logging.<br/>
+  (MSO-Scripts, use -Lean or -Lite: `TraceCPU Start -Lite`)
+- OR: Capture the trace in [Memory mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/logging-mode).<br/>
+  (MSO-Scripts, Start with -Loop: `TraceCPU Start -Loop` , Raw WPR: omit `-FileMode`)
 - OR: Suppress the alert with the switch -WarningAction:Silent : &nbsp; `TraceCPU View -WarningAction:Silent`
 - OR: If launching the WPA viewer directly, add the -tle switch (Tolerate Lost Events) before any -profile switches:<br/>
   `WPA <path>\MyTrace.etl -symbols -tle -profile <path>\MyProfile.wpaProfile`
-- OR: (_Advanced_) Increase the count of buffers for the corresponding [Collector definition](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/1-collector-definitions) referenced by [the active profile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/3-profile-definitions) within the [WPR Profile (.wprp)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profile-xml-reference) file.<br/>
+- OR: (_Advanced_) Increase the count of buffers for the corresponding [Collector definition](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/1-collector-definitions) referenced by [the active profile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/3-profile-definitions) within the [WPR Profile (.wprp)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profile-xml-reference) file.
 (This will also increase the amount of logging data retained when running in [Memory mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/logging-mode).)<br/>
 Here is an example of how to track down and increase the size of the data collector when using the TraceCPU script:<br>
 > - Start the ETW tracing session using Verbose mode: `TraceCPU Start -Verbose`<br/>
