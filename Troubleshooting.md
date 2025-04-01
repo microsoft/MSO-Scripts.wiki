@@ -3,6 +3,8 @@ _MSO-Scripts is designed to recognize and handle most problems that may arise. O
 ## View Command: Windows Performance Analyzer (WPA) ##
 <i>Once WPA is launched, its warnings/errors are not visible to MSO-Scripts.</i>
 
+<a name="tti" />
+
 ### Time Inversions ###
 WPA reports this error: _"Time inversion was detected in the trace. Aborting processing."_
 
@@ -14,6 +16,8 @@ Solutions:
 - OR: Suppress the error with the switch -WarningAction:Silent : &nbsp; _MSO-Scripts_\\`TraceCPU View -WarningAction:Silent`
 - OR: If launching WPA directly, add the -tti switch (Tolerate Time Inversions) before any -profile switches:<br/>
   `WPA <path>\MyTrace.etl -symbols -tti -profile <path>\MyProfile.wpaProfile`
+
+<a name="tle" />
 
 ### Lost Events ###
 WPA warns: _"Event Tracing for Windows noticed that <u>#</u> events and <u>#</u> buffers were lost in this trace."_
