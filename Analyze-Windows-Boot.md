@@ -9,6 +9,8 @@ CPU, Memory, Network, File & Disk I/O, Handles, Registry, etc.
 
 It uses the [Windows Performance Recorder](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) (WPR, built-in to Windows 10/11+), which sets up a [Windows AutoLogger session](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) to track system activity during the next OS restart and sign-in.
 
+<a name="quickstart" />
+
 ## <u>Quick Start</u> ##
 
 To capture system activity during Windows start-up/restart, simply add a `-Boot` switch to the MSO-Scripts' Start, Stop, Status, or Cancel command:
@@ -38,6 +40,8 @@ Try it also with the other scripts: [TraceNetwork](Network-Activity), [TraceFile
 
 <br/>
 
+<a name="longstory" />
+
 ## <U>The Long Story</u> ##
 
 Early in the Windows start-up sequence, [the Windows AutoLogger system](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) enumerates the subkeys the [Windows Registry](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry) key:<br/>
@@ -50,6 +54,8 @@ For each subkey which contains the value Start=1, the AutoLogger reads its confi
 The Windows Performance Recorder (WPR) is able to simplify [setting up an AutoLogger session](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/) by automatically configuring the Windows Registry.
 
 MSO-Scripts uses WPR and the AutoLogger to easily capture an ETW trace during Windows start-up, and simplifies viewing it in the Windows Performance Analyzer.
+
+<a name="examples" />
 
 #### Some Additional Examples ####
 
@@ -89,6 +95,8 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 
 <br/>
 
+<a name="chart" />
+
 ### Windows Startup Sequence Chart ###
 When a Windows Startup trace is captured using the -Boot switch, it captures events necessary to chart the startup sequence.
 
@@ -105,6 +113,8 @@ From within the Windows Performance Analyzer (WPA):
 - The WPA View Profile references a [Regions of Interest](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/regions-of-interest) file:&nbsp; FullBoot.Boot.Regions.xml
 
 <br/>
+
+<a name="simultaneous" />
 
 ### Multiple Simultaneous Traces ###
 
@@ -135,6 +145,8 @@ The traces are kept separate using WPR's [-InstanceName option](https://learn.mi
 > _XPerf.exe is usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [ADK](https://aka.ms/adk)'s Windows Performance Toolkit._
 
 <br/>
+
+<a name="services" />
 
 ### Analyzing System Services ###
 
