@@ -178,5 +178,7 @@ You can use the [WPA View Editor](https://learn.microsoft.com/en-us/windows-hard
 <br/>
 
 ## <u>More to Explore<u> ##
+- [Expose Windows Startup Slowness](https://youtu.be/aRBE_GFMImk) (_Video_)
 - [Setting Up an AutoLogger with WPR](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/)
 - [Configuring and Starting an AutoLogger Session](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session)
+- [Why do Computers get Slower with Age? Top 5 fixes YOU can do!](https://www.youtube.com/watch?v=Bwh6cVJHKSo) (_Video_)
