@@ -70,7 +70,7 @@ In fact, it works well with [any application type](Symbol-Resolution):
 * [Windows Performance Analyzer - Microsoft Store](https://apps.microsoft.com/detail/9n0w1b2bxgnz)
 
 ### Q: Are there videos specific to this toolset? ###
-**A:** Yes - [Windows Performance Deep Dive](https://www.youtube.com/@WindowsPerformanceDeepDive) (YouTube)
+**A:** Yes - [Windows Performance Deep Dive](https://www.youtube.com/playlist?list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx) (YouTube)
 
 ### Q: Are similar tracing/analysis tools available on other platforms? ###
 **A:** Yes. See [these tools for analyzing Android, Linux, and Chromium performance](https://devblogs.microsoft.com/performance-diagnostics/author/ivanberg/)
