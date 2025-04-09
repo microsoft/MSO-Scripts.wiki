@@ -92,6 +92,11 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > &nbsp; `logman -ets query | findstr WPR`<br/>
 > List the technical details of a particular ETW logging session:<br/>
 > &nbsp; `logman -ets query "<Name of Session>"`<br/>
+> For greater detail:<br/>
+> &nbsp; `xperf -Loggers | findstr -v Flags`<br/>
+> &nbsp; `xperf -LoggersWithNames`
+>
+> _XPerf.exe is usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [ADK](https://aka.ms/adk)'s Windows Performance Toolkit._
 
 <br/>
 
