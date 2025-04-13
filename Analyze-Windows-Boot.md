@@ -143,11 +143,11 @@ The traces are kept separate using WPR's [-InstanceName option](https://learn.mi
 
 > [!TIP]
 > Similarly created ETW Trace Log (.ETL) files can be merged into one with this command:<br/>
-> &nbsp; `XPerf -merge <1st file>.etl <2nd file>.etl [<3rd file>.etl] <merged file>.etl`<br/>
+> &nbsp; `WPR -merge <1st file>.etl <2nd file>.etl [<3rd file>.etl] <merged file>.etl -compress`<br/>
 > For example:<br/>
-> &nbsp; `XPerf -merge "c:\PerfLogs\Trace-CPU.etl" "c:\PerfLogs\Trace-Network.etl" "c:\PerfLogs\Merged-CPU-Network.etl"`
+> &nbsp; `WPR -merge "c:\PerfLogs\Trace-CPU.etl" "c:\PerfLogs\Trace-Network.etl" "c:\PerfLogs\Merged-CPU-Network.etl" -compress`
 >
-> _XPerf.exe is usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [ADK](https://aka.ms/adk)'s Windows Performance Toolkit._
+> See: [WPR -Merge ...](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#merge)
 
 <br/>
 
