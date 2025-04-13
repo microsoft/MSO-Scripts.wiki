@@ -186,12 +186,12 @@ You can use the [WPA View Editor](https://learn.microsoft.com/en-us/windows-hard
 
 ## <u>Analyze System Shutdown</u> ##
 
-Here are two ways to capture a trace during Windows Shutdown:
+Here are three ways to capture a trace during Windows Shutdown:
 
 1. Run WPRUI, choose Performance Scenario = Shutdown (1 iteration), and follow the directions.<br/>
    _WPRUI is part of the [Windows ADK](https://aka.ms/ADK) > Windows Performance Toolkit_<br/>
    <br/>
-2. OR: Use MSO-Scripts with any Trace script (_without the -Loop switch_):<br/>
+2. OR: Use MSO-Scripts with any Trace script:<br/>
    a. Run: `TraceCPU Start -Lean`<br/>
    b. Restart Windows manually, or run: `Shutdown -r -t 0`<br/>
    c. Back in a CMD/PowerShell/Terminal window, [merge the shutdown trace collectors](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#merge):<br/>
@@ -210,8 +210,14 @@ Here are two ways to capture a trace during Windows Shutdown:
       &nbsp; `"<TracePath>\Trace-Shutdown.etl"`<br/>
    d. View the final trace: `WPA "<TracePath>\Trace-Shutdown.etl"`
 
-> [!CAUTION]
-> 
+> [!NOTE]
+> - Initiate the Shutdown trace in [File mode, not Memory mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/logging-mode) (_MSO-Scripts: No -LOOP switch_)<br/>
+> - When ETW tracing starts, one or more (usually two) .ETL collector files are created in the temporary folder.<br/>
+>   When Windows shuts down, those collector files are closed and "abandoned."<br/>
+>   (Note that for a Shutdown trace, there is no explicit command to stop tracing.)<br/>
+> - When Windows restarts, you can explicitly finalize the trace using the [WPR -merge command](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#merge) on the collector files.<br/>
+>   (If using WPRUI, it automatically does this merge-after-restart step for you.)
+> - If ETW tracing started by way of [the AutoLogger](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) (at the previous Windows Start-up), make sure that the AutoLogger won't overwrite the .ETL collector files at the next Windows Start-up. If it's not disabled for this trace, at least you should be able to rename those .ETL collector files once they're created.
 
 <br/>
 
