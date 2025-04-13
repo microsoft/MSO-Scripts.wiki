@@ -182,6 +182,41 @@ You can use the [WPA View Editor](https://learn.microsoft.com/en-us/windows-hard
 
 <br/>
 
+<a name="shutdown" />
+
+## <u>Analyze System Shutdown</u> ##
+
+Here are two ways to capture a trace during Windows Shutdown:
+
+1. Run WPRUI, choose Performance Scenario = Shutdown (1 iteration), and follow the directions.<br/>
+   _WPRUI is part of the [Windows ADK](https://aka.ms/ADK) > Windows Performance Toolkit_<br/>
+   <br/>
+2. OR: Use MSO-Scripts with any Trace script (_without the -Loop switch_):<br/>
+   a. Run: `TraceCPU Start -Lean`<br/>
+   b. Restart Windows manually, or run: `Shutdown -r -t 0`<br/>
+   c. Back in a CMD/PowerShell/Terminal window, [merge the shutdown trace collectors](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#merge):<br/>
+      `WPR -merge "<root>\WPR_initiated_MSO-Trace-CPU_WPR System Collector.etl"`<br/>
+      &nbsp; `"<root>\WPR_initiated_MSO-Trace-CPU_MSO Event Collector.etl"`<br/>
+      &nbsp; `"<root>\Trace-CPU-Shutdown.etl"`<br/>
+      _Where \<root\> is: %LocalAppData%\MSO-Scripts (CMD), or $Env:LocalAppData\MSO-Scripts (PowerShell)_<br/>
+   d. View the final trace: `TraceCPU View -Path "<root>\Trace-CPU-Shutdown.etl"`<br/>
+   <br/>
+3. OR: Use WPR directly:<br/>
+   a. Run: `WPR -Start <WPR_Profile>.wprp -FileMode -RecordTempTo <TempPath>`<br/>
+   b. Restart Windows manually, or run: `Shutdown -r -t 0`<br/>
+   c. Back in a CMD/PowerShell/Terminal window, [merge the shutdown trace collectors](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#merge):<br/>
+      `WPR -merge "<TempPath>\WPR_initiated_WprApp_WPR System Collector.etl`<br/>
+      &nbsp; `"<TempPath>\WPR_initiated_WprApp_WPR Event Collector.etl"`<br/>
+      &nbsp; `"<TracePath>\Trace-Shutdown.etl"`<br/>
+   d. View the final trace: `WPA "<TracePath>\Trace-Shutdown.etl"`
+
+> [!CAUTION]
+> 
+
+<br/>
+
+<a name="more" />
+
 ## <u>More to Explore<u> ##
 - [Expose Windows Startup Slowness](https://youtu.be/aRBE_GFMImk) (_Video_)
 - [Setting Up an AutoLogger with WPR](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/)
