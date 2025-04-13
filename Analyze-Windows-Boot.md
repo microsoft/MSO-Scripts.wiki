@@ -88,7 +88,7 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > Likewise for the other Trace* scripts, or if you are using [the raw WPR commands](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/): `-BootTrace, -AddBoot, -StopBoot, -CancelBoot`
 
 > [!TIP]
-> Get a list of currently running ETW logging sessions (created via WPR) using this command:<br/>
+> Get a list of currently running ETW logging sessions (created via WPR) using this command (with Administrator privilege):<br/>
 > &nbsp; `logman -ets query | findstr WPR`<br/>
 > List the technical details of a particular ETW logging session:<br/>
 > &nbsp; `logman -ets query "<Name of Session>"`<br/>
