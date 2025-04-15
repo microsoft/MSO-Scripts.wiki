@@ -13,26 +13,29 @@ _What's it doing!?_
 3. Translating PDB files to [SymCache format](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#symcache-path)
 4. Finding / loading each SymCache file
 
+<a name="fastsym" />
+
 **Solutions:**
 * Close as many apps as possible before capturing a trace.<br/>
 _With less code active on the system, there will be fewer modules referenced once the trace is captured._
-* Be patient! The second round is always faster, since most symbol files will have been cached.
-* Launch WPA (_View command_) with the -FastSym switch. _This eliminates the slowdown from steps 1-3 above._<br>
+* Launch WPA (_View command_) with the **-FastSym** switch. _This eliminates the slowdown from steps 1-3 above._<br>
  &nbsp; &nbsp; `TraceCPU View -FastSym`<br/>
-This works by launching WPA with: _`-symbols -symcacheonly`_
+This works by launching WPA with: -symbols -symcacheonly<br/>
+At the same time, a CMD window is launched (minimized) to _slowly_ download other native symbols in the background. (This requires [XPerf](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-toolkit-technical-reference) on the system.) _Then to force WPA to reload symbols, including those recently downloaded in the background, do: Trace > Load Symbols - turn off and on_
+* Manually download native symbols:<br/>
+Use [the GetSymbols script](#get-symbols) to download symbols for all or specific modules referenced in a trace:<br/>
+&nbsp; &nbsp; `BETA\GetSymbols.bat "<path>\MyTrace.etl" -v`<br/>
+&nbsp; &nbsp; `BETA\GetSymbols.bat "<path>\MyTrace.etl" Module1.exe Module2.dll ...`<br/>
 * Limit WPA to load symbols for just a few processes.<br/>
-&nbsp; &nbsp; In WPA: Trace > Configure Symbol Paths > Load Settings tab > Enable: Load symbols per the following restrictions:<br/>
-&nbsp; &nbsp; &nbsp; &nbsp; "Load symbols for the following processes:"<br/>
-&nbsp; &nbsp; &nbsp; &nbsp; _Add the binary names of the processes of interest: Excel.exe, PowerPnt.exe, WinWord.exe, etc._
-* Resolve symbols _asynchronously._<br/>
-&nbsp; &nbsp; - Use [the GetSymbols script](#get-symbols) to resolve symbols in the background against all or specific modules.<br/>
-&nbsp; &nbsp; - Or launch a separate WPA on a _trial_ .ETL file to resolve its symbols in the background.<br/>
-&nbsp; &nbsp; - To load background-resolved symbols into WPA (launched with -FastSym): Trace > Load Symbols - turn off and on
+  In WPA: Trace > Configure Symbol Paths > Load Settings tab > Enable: Load symbols per the following restrictions:<br/>
+  &nbsp; &nbsp; "Load symbols for the following processes:"<br/>
+  &nbsp; &nbsp; _Add the binary names of the processes of interest: Excel.exe, PowerPnt.exe, WinWord.exe, etc._
 * Windows Defender has been observed to scan and slow symbol downloads.<br/>
 You can control this using the SymbolScan script:<br/>
-&nbsp; &nbsp; - To exclude WPA symbol/trace files from Defender scans, run: `SymbolScan -Prevent`<br/>
-&nbsp; &nbsp; - To restore Defender to scanning WPA symbol/trace files, run: `SymbolScan -Allow`<br/>
-&nbsp; &nbsp; - To list WPA symbol/trace files excluded from Defender scans, run: `SymbolScan`<br/>
+&nbsp; &nbsp; - To exclude ETW symbol/trace files from Defender scans, run: `SymbolScan -Prevent`<br/>
+&nbsp; &nbsp; - To restore Defender to scanning ETW symbol/trace files, run: `SymbolScan -Allow`<br/>
+&nbsp; &nbsp; - To list ETW symbol/trace files excluded from Defender scans, run: `SymbolScan`<br/>
+* Be patient! The second round is always faster, since most symbol files will have already been cached.
 
 <a name="share"/>
 
@@ -64,8 +67,8 @@ On occasion you need more visibility into a trace's symbol information, perhaps 
 * WPA's **'Images' (Modules)** table lists each module per process with detailed information.
 * WPA does not launch, or is acting strangely: reset its caches.<br/>
 Run the script: _MSO-Scripts_\\`ResetWPA [-All]`
-* WPA fails to download a very large symbol file. Could it have timed out?<br/>
-Set the environment variable (in seconds): `set SYMSRV_HTTP_RECEIVE_TIMEOUT=240`
+* A very large symbol file failed to download. Could it have timed out?<br/>
+Set the environment variable (in seconds): `set SYMSRV_HTTP_RECEIVE_TIMEOUT=240` OR `$Env:SYMSRV_HTTP_RECEIVE_TIMEOUT=240`
 * **GetSymbols†** finds and downloads symbol files (.PDB) of modules referenced within a given ETW Trace Log (.ETL), and converts them to SymCache format:
   * Run: _MSO-Scripts_\\`BETA\GetSymbols.bat /?`
 * [**SymChk**](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-symchk) finds and downloads PDB symbol files for specific modules on your machine:
