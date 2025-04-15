@@ -58,7 +58,7 @@ In MSO-Scripts, the **-CLR** switch, used with the _Start_ command, does all of 
 #### <u>Long Story</u> ####
 Three steps produce symbolic call stacks for Managed Code:
 1. [ETW providers](https://learn.microsoft.com/en-us/dotnet/framework/performance/clr-etw-events) within the [Common Language Runtime](https://learn.microsoft.com/en-us/dotnet/standard/clr) (CLR) produce the tables required to map code addresses to symbolic names. &nbsp; (_In MSO-Scripts, see: WPRP\CLR.wprp_)
-2. [WPR generates symbol files](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#managed-symbols) corresponding to .NET (CLR/C#) modules. _Since this process can be slow, MSO-Scripts disables it when possible [via -SkipPDBGen](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#syntax-3)._
+2. [WPR generates symbol files](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#managed-symbols) corresponding to .NET (CLR/C#) modules. _Since this process can be slow, MSO-Scripts disables it when possible [via -SkipPDBGen](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#syntax-3)._ ([The cache for these generated files](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#remarks) is: %ProgramData%\WindowsPerformanceRecorder\NGenPdbs_Cache )
 3. WPA gathers the raw execution stacks and CLR symbolic data tables from the trace file to produce symbolic call stacks.
 
 With the **-CLR** switch, MSO-Scripts enables these mechanisms to facilitate analyzing Managed Code. (Otherwise they are disabled, as they can be rather resource-intensive.)
