@@ -220,19 +220,19 @@ Here are three ways to capture a trace during Windows Shutdown:
 <br/>
 
 Capture a trace from Windows Startup through Shutdown:<br/>
-   a. Within a CMD/PowerShell/Terminal (Administrator) window:<br/>
-   Set the environment variable WPT_Shutdown: `set WPT_Shutdown=1` OR `$Env:WPT_Shutdown=1`<br/>
-   b. Run (for example): `TraceCPU Start -Boot -Lite`<br/>
-   _It should report: "WPT_Shutdown: Able to trace System Shutdown."_<br/>
-   c. Restart Windows manually to trace the next Startup, or run: `Shutdown -r -t 0`<br/>
+   a. Run (for example): `TraceCPU Start -Boot -Lite`<br/>
+   b. Restart Windows manually to trace the next Startup, or run: `Shutdown -r -t 0`<br/>
    _Exercise your Windows scenarios._<br/>
    You must now disable the Windows Autologger for this trace without actually stopping the trace, else it will overwrite the intermediate tracing files:<br/>
-   **TBD**<br/>
-   e. Again restart Windows manually to trace Shutdown, or run: `Shutdown -r -t 0`<br/>
+   PowerShell: `GCI "HKLM:\SYSTEM\CurrentControlSet\Control\WMI\Autologger" | ? { $_.PSChildName.StartsWith('WPR_initiated_MSO-Trace-') } | SP -Name 'Start' -Value 0`<br/>
+   c. Again restart Windows manually to trace Shutdown, or run: `Shutdown -r -t 0`<br/>
    _Back in a CMD/PowerShell/Terminal (Admin) window:_<br/>
-   f. Run: `TraceCPU Stop -Boot`<br/>
-   g. View the final trace: `TraceCPU View`<br/>
+   d. Merge the _abandoned_ WPR-initiated trace collector files:<br/>
+   `wpr -merge "$Env:LOCALAPPDATA\MSO-Scripts\WPR_initiated_MSO-Trace-CPU.Boot_boottr_MSO Event Collector.etl"`<br/>
+    `"$Env:LOCALAPPDATA\MSO-Scripts\WPR_initiated_MSO-Trace-CPU.Boot_boottr_WPR System Collector.etl"`<br/>
+    `"$Env:TEMP\FullSession.etl"`
 
+   e. View the final trace: `TraceCPU View -Path "$Env:TEMP\FullSession.etl" -FastSym`<br/>
 -->
 <br/>
 
