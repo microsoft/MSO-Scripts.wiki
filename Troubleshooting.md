@@ -46,7 +46,7 @@ See the TIP below:
 > **To analyze precisely which events are getting dropped:**
 > 1. Create this environment variable in CMD: `set WPT_XPERF=Microsoft-Windows-Kernel-EventTracing`<br/>
   OR PowerShell: `$Env:WPT_XPERF=Microsoft-Windows-Kernel-EventTracing`<br/>
-> 2. Capture the trace and open/view it in the Windows Performance Analyzer, as usual.<br/>
+> 2. Use MSO-Scripts (TraceCPU, etc.) to create a trace, and open/view it in WPA, as usual.<br/>
 > 3. Profiles > Apply > Browse Catalog... > _DiagnoseDroppedEvents.wpaProfile_ > Open<br/>
 > _This lists the session name with the lost events, their GUIDs, Event IDs, status codes, etc._
 >
@@ -56,7 +56,7 @@ See the TIP below:
   (MSO-Scripts, run the Start command with: -Verbose)<br/>
 > 2. Using the information from _DiagnoseDroppedEvents_ above,<br/>
   increase (double) the buffer count of either the \<SystemCollector\> or the \<EventCollector\><br/>
-  referenced by the \<Profile\> in \<file\>.wprp.<br/>
+  referenced by the \<Profile\> within \<file\>.wprp.<br/>
   &nbsp; `<SystemCollector Id=... > <Buffers Value="64"/> </SystemCollector>`<br/>
   &nbsp; `<EventCollector Id=... > <Buffers Value="32"/> </EventCollector>`<br/>
   (_Each buffer is configured to consume 1024 KB = 1 MB of memory._)<br/>
