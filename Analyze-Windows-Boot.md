@@ -103,7 +103,7 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 <a name="chart" />
 
 ### Windows Startup Sequence Chart ###
-When a Windows Startup trace is captured using the -Boot switch, it captures events necessary to chart the startup sequence.
+When a Windows Startup trace is started using the -Boot switch, it captures events necessary to chart the startup sequence.
 
 From within the Windows Performance Analyzer (WPA):
 - Profiles > Apply > Browse Catalog > FullBoot.Boot.wpaProfile > Open
@@ -204,9 +204,9 @@ Here are three ways to capture a trace during Windows Shutdown:
 <!--
 3. OR: Use MSO-Scripts with any Trace script:<br/>
    a. Within a CMD/PowerShell/Terminal (Administrator) window:<br/>
-   Set the environment variable WPT_Shutdown: `set WPT_Shutdown=1` OR `$Env:WPT_Shutdown=1`<br/>
+   Set the environment variable **WPT_Mode:** `set WPT_Mode=Shutdown` OR `$Env:WPT_Mode=Shutdown`<br/>
    b. Run (for example): `TraceCPU Start -Lite`<br/>
-   _It should report: "WPT_Shutdown: Able to trace System Shutdown."_<br/>
+   _It should report: "WPT_Mode: Able to trace System Shutdown."_<br/>
    c. Restart Windows manually, or run: `Shutdown -r -t 0`<br/>
    _Back in a CMD/PowerShell/Terminal (Admin) window:_<br/>
    d. Run: `TraceCPU Stop`<br/>
@@ -219,6 +219,26 @@ Here are three ways to capture a trace during Windows Shutdown:
 > - For a Shutdown trace, the Stop (WPR: -Stop) command remembers and reopens the collector files and merges them into a final .ETL trace.<br/>
 <br/>
 
+### Windows Shutdown Sequence Chart ###
+When a Windows Shutdown trace is started using WPT_Mode=Shutdown, it captures events necessary to chart the shutdown sequence.
+
+From within the Windows Performance Analyzer (WPA):
+- Profiles > Apply > Browse Catalog > FullBoot.Shutdown.wpaProfile > Open
+- Select the "Deep Analysis" tab and the expand the top chart: "Regions of Interest - FullBoot" [sic]
+
+<img width="900" alt="Windows Boot Chart" src="https://github.com/user-attachments/assets/af76ec50-1263-45b8-9ec4-9d7d1b51ac02" /><br/>
+TODO<br/>
+**Windows Shutdown Sequence Chart**
+
+**How It Works**
+- MSO-Scripts captures an extra set of ETW Providers via:&nbsp; _MSO-Scripts_\\WPRP\WindowsProviders.wprp!WindowsShutdown
+- WPR loads the WPA View Profile:&nbsp; .\CustomDataSources\Event_Tracing_for_Windows\Catalog\FullBoot.Shutdown.wpaProfile
+- The WPA View Profile references a [Regions of Interest](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/regions-of-interest) file:&nbsp; FullBoot.Shutdown.Regions.xml
+
+<br/>
+-->
+
+<!--
 Capture a trace from Windows Startup through Shutdown:<br/>
    a. Run (for example): `TraceCPU Start -Boot -Lite`<br/>
    b. Restart Windows manually to trace the next Startup, or run: `Shutdown -r -t 0`<br/>
