@@ -188,21 +188,7 @@ You can use the [WPA View Editor](https://learn.microsoft.com/en-us/windows-hard
 
 Here are three ways to capture a trace during Windows Shutdown:
 
-1. Use WPR directly:<br/>
-   a. Run in a CMD/PowerShell/Terminal (Administrator) window...:<br/>
-   &nbsp; &nbsp; `WPR -Start <WPR_Profile>.wprp!<Profile> -Shutdown -FileMode -RecordTempTo <TempPath> -InstanceName Shutdown`<br/>
-   b. Restart Windows manually, or run: `Shutdown -r -t 0`<br/>
-   c. Back in a CMD/PowerShell/Terminal (Admin) window, Run:<br/>
-   &nbsp; &nbsp; `WPR -Stop "<TracePath>\Shutdown.etl" -InstanceName Shutdown`<br/>
-   d. View the final trace:<br/>
-   &nbsp; &nbsp; `WPA "<TracePath>\Shutdown.etl"`<br/>
-   <br/>
-2. OR: Run [WPRUI](https://devblogs.microsoft.com/performance-diagnostics/wpr-intro/#:~:text=Installation) > More Options > Choose: Performance Scenario = Shutdown (1 iteration), and follow the directions.<br/>
-   <br/>
-3. OR: MSO-Scripts method coming soon...<br/>
-
-<!--
-3. OR: Use MSO-Scripts with any Trace script:<br/>
+1. Use MSO-Scripts with any Trace script:<br/>
    a. Within a CMD/PowerShell/Terminal (Administrator) window:<br/>
    Set the environment variable **WPT_Mode:** `set WPT_Mode=Shutdown` OR `$Env:WPT_Mode=Shutdown`<br/>
    b. Run (for example): `TraceCPU Start -Lite`<br/>
@@ -211,12 +197,24 @@ Here are three ways to capture a trace during Windows Shutdown:
    _Back in a CMD/PowerShell/Terminal (Admin) window:_<br/>
    d. Run: `TraceCPU Stop`<br/>
    e. View the final trace: `TraceCPU View`<br/>
+   <br/>
+2. OR: Use WPR directly:<br/>
+   a. Run in a CMD/PowerShell/Terminal (Administrator) window:<br/>
+   &nbsp; &nbsp; `WPR -Start <WPR_Profile>.wprp!<Profile> -Shutdown -FileMode -RecordTempTo <TempPath> -InstanceName Shutdown`<br/>
+   b. Restart Windows manually, or run: `Shutdown -r -t 0`<br/>
+   c. Back in a CMD/PowerShell/Terminal (Admin) window, Run:<br/>
+   &nbsp; &nbsp; `WPR -Stop "<TracePath>\Shutdown.etl" -InstanceName Shutdown`<br/>
+   d. View the final trace:<br/>
+   &nbsp; &nbsp; `WPA "<TracePath>\Shutdown.etl"`<br/>
+   <br/>
+3. OR: Run [WPRUI](https://devblogs.microsoft.com/performance-diagnostics/wpr-intro/#:~:text=Installation) > More Options > Choose: Performance Scenario = Shutdown (1 iteration), and follow the directions.<br/>
+<br/>
 
 > [!NOTE]
 > - Initiate the Shutdown trace in [File mode, not Memory mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/logging-mode) (_MSO-Scripts: No -LOOP switch_).<br/>
 > - When ETW tracing starts, one or more (usually two) .ETL collector files are created in the "-RecordTempTo" folder.<br/>
 > - When Windows shuts down, tracing stops and those collector files are closed automatically.<br/>
-> - For a Shutdown trace, the Stop (WPR: -Stop) command remembers and reopens the collector files and merges them into a final .ETL trace.<br/>
+> - For a Shutdown trace, the Stop command (WPR: -Stop) remembers and reopens the collector files and merges them into a final .ETL trace.<br/>
 <br/>
 
 ### Windows Shutdown Sequence Chart ###
@@ -226,8 +224,7 @@ From within the Windows Performance Analyzer (WPA):
 - Profiles > Apply > Browse Catalog > FullBoot.Shutdown.wpaProfile > Open
 - Select the "Deep Analysis" tab and the expand the top chart: "Regions of Interest - FullBoot" [sic]
 
-<img width="900" alt="Windows Boot Chart" src="https://github.com/user-attachments/assets/af76ec50-1263-45b8-9ec4-9d7d1b51ac02" /><br/>
-TODO<br/>
+<img width="819" alt="WindowsShutdownChart" src="https://github.com/user-attachments/assets/10592356-2a01-4c56-8869-f41b42634835" /><br/>
 **Windows Shutdown Sequence Chart**
 
 **How It Works**
@@ -236,7 +233,6 @@ TODO<br/>
 - The WPA View Profile references a [Regions of Interest](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/regions-of-interest) file:&nbsp; FullBoot.Shutdown.Regions.xml
 
 <br/>
--->
 
 <!--
 Capture a trace from Windows Startup through Shutdown:<br/>
@@ -251,10 +247,9 @@ Capture a trace from Windows Startup through Shutdown:<br/>
    `wpr -merge "$Env:LOCALAPPDATA\MSO-Scripts\WPR_initiated_MSO-Trace-CPU.Boot_boottr_MSO Event Collector.etl"`<br/>
     `"$Env:LOCALAPPDATA\MSO-Scripts\WPR_initiated_MSO-Trace-CPU.Boot_boottr_WPR System Collector.etl"`<br/>
     `"$Env:TEMP\FullSession.etl"`
-
    e. View the final trace: `TraceCPU View -Path "$Env:TEMP\FullSession.etl" -FastSym`<br/>
--->
 <br/>
+-->
 
 <a name="more" />
 
