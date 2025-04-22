@@ -18,6 +18,8 @@ The symbol resolution mechanisms differ, depending on the type of code that exec
 * WPA acquires the PDB files and translates them to a smaller, more efficient SymCache format.
 * Two environment variables configure how the PDB and SymCache files are acquired and cached: _NT_SYMBOL_PATH and _NT_SYMCACHE_PATH
 
+<a name="pdb" />
+
 #### <u>Long Story</u> ####
 **PDB Symbol Files:**
 * A PDB symbol file is created when enabled by the compiler ([/Zi switch](https://learn.microsoft.com/en-us/cpp/build/reference/z7-zi-zi-debug-information-format), MS Visual C++) and the linker ([/DEBUG](https://learn.microsoft.com/en-us/cpp/build/reference/debug-generate-debug-info) or [/PROFILE](https://learn.microsoft.com/en-us/cpp/build/reference/profile-performance-tools-profiler) switch).
