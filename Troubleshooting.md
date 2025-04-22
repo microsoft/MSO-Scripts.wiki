@@ -62,4 +62,6 @@ See the TIP below:
   (_Each buffer is configured to consume 1024 KB = 1 MB of memory._)<br/>
 > 3. Repeat the above steps until you've (mostly) eliminated the lost events.
 
-**See Also:** [WPR - How to Avoid Lost Events](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-how-to-topics#avoid-lost-events)
+### See Also: ###
+- [WPR - How to Avoid Lost Events](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-how-to-topics#avoid-lost-events)
+- [Troubleshoot Symbol Resolution](Advanced-Symbols#troubleshoot)
