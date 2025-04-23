@@ -78,12 +78,34 @@ Set the environment variable (in seconds): `set SYMSRV_HTTP_RECEIVE_TIMEOUT=240`
 Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
   * Ensure the environment variable: [_NT_SYMBOL_PATH](https://learn.microsoft.com/en-us/windows/win32/debug/using-symsrv#setting-the-symbol-path)<br/>
     Example: _NT_SYMBOL_PATH = `cache*c:\symbols;srv*https://msdl.microsoft.com/download/symbols`
-  * Run (CMD): `SymChk.exe "<path>\<module>" /v /s "%_NT_SYMBOL_PATH%"`<br/>
-    Run (PowerShell): `& SymChk.exe "<path>\<module>" /v /s "$env:_NT_SYMBOL_PATH"`
+  * Run: `SymChk "<path>\<module>" /v /od`<br/>
 
 > [!NOTE]
 > Symbol names in _highly optimized_ native code (C/C++/ASM) are notoriously difficult to resolve.<br/>
 > This is why symbolic stack walks (call stacks) may occasionally include function names which appear to make no sense.
+
+* **Missing ImageId event**<br/>
+  All I see in the Stack column is:&nbsp; _MyModule_!`<Missing ImageId event>`<br/>
+  **Q:** Why does this happen, and how can I fix it!?<br/>
+  **A:** When WPR puts together the .ETL trace file (`WPR -stop MyTraceFile.etl ...`), it finds each referenced native module, loads the module header, and reads the [embedded signature of the debug information](https://github.com/microsoft/MSO-Scripts/wiki/Symbol-Resolution#native:~:text=embedded%20signature), thereby generating an "ImageId event" within the trace. Later, if WPA does not find a particular ImageId event within that trace then it cannot resolve those symbols, and it will report simply: _MyModule_!`<Missing ImageId event>`
+
+  Even if the trace was collected on a different machine, you can fix it, as long as you have access to the exact same version of that module:
+    1. Recent versions of [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz) provide this table: Graph Explorer > Other > **ImageId Errors**<br/>
+       (_Alternately, go to the "Images" table, remove any filters, and enable the "Image Name" and "Image Path" columns._)
+    2. If the module of interest is not in the location specified in the table, copy it to there.<br/>
+    (Create the specified path, if needed. If that drive does not exist on this machine, use: [`subst`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/subst))
+    3. Run SymChk (optional, as above) on the module. Make sure that you see in the output:<br/>
+       &nbsp;  &nbsp; `[SYMCHK] Searching for symbols to <Module Path> in path <Symbol Server Path>` ...<br/>
+       &nbsp;  &nbsp; `[SYMCHK] PDB Matched:  TRUE` ...<br/>
+       &nbsp;  &nbsp; `PdbFilename &nbsp; <Path\Name>.pdb` ...<br/>
+       &nbsp;  &nbsp; etc.<br/>
+       _If this doesn't work, either [the native module wasn't built with symbols](Symbol-Resolution#pdb), or the .PDB file is no longer available on the symbol path._
+    4. Run: `WPR -merge <MyTraceFile>.etl <MyTraceFile>_Fixed.etl -compress`
+    5. Open the _\_Fixed_ file in WPA and verify that the symbols appear in the Stack column for the module of interest:<br/>
+       &nbsp; &nbsp; _MSO_Scripts_\\`TraceCPU View -Path <MyTraceFile>_Fixed.etl`<br/>
+       _Note that the **ImageId Errors** table is no longer valid, so don't go off of that._<br/>
+       _Instead you can confirm by running (as below):_<br/>
+       &nbsp; &nbsp; `XPerf -i <MyTraceFile>_Fixed.etl -a symcache -dbgid | findstr /i <ModuleName>`
 
 <a name="deeper"/>
 
