@@ -102,8 +102,8 @@ Even if the trace was collected on a different machine, you can fix it, as long 
 3. Run SymChk (optional, as above) on the module. Make sure that you see in the output:<br/>
    &nbsp;  &nbsp; `[SYMCHK] Searching for symbols to <Module Path> in path <Symbol Server Path>` ...<br/>
    &nbsp;  &nbsp; `[SYMCHK] PDB Matched:  TRUE` ...<br/>
-   &nbsp;  &nbsp; `PdbFilename &nbsp; <Path\Name>.pdb`<br/>
-   &nbsp;  &nbsp; `PdbSignature &nbsp; {<GUID>}`...<br/>
+   &nbsp;  &nbsp; `PdbFilename    <Path\Name>.pdb`<br/>
+   &nbsp;  &nbsp; `PdbSignature   {<GUID>}`...<br/>
    &nbsp;  &nbsp;&nbsp; etc.<br/>
    _If this doesn't work, either [the native module wasn't built with symbols](Symbol-Resolution#pdb), or the .PDB file is no longer available on the symbol path._
 4. Run: `WPR -merge <MyTraceFile>.etl <MyTraceFile>_Fixed.etl -compress`
