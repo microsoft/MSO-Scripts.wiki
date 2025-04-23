@@ -65,6 +65,9 @@ _NOTE: Those embedded symbols, once loaded into WPA, will also be available to o
 ## Troubleshoot Symbol Resolution ##
 On occasion you need more visibility into a trace's symbol information, perhaps to resolve symbol errors or to generate a module disassembly.
 
+* For symbol resolution to work at all, the trace must be collected with: System Keywords - **Loader, Process Thread**
+  * To see the System Keywords of a running profile (for example): `TraceCPU Status -verbose`
+  * Or to see the System Keywords of a particular WPR Profile: `WPR -ProfileDetails <path>\<Name>.wprp!ProfileName`
 * WPA's **'Symbols Hub'** table (Windows menu) lists symbols found within the trace, filterable by name or by status.
 * WPA's **'Images' (Modules)** table lists each module per process with detailed information.
 * WPA does not launch, or is acting strangely: reset its caches.<br/>
