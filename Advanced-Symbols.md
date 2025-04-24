@@ -23,7 +23,7 @@ _With less code active on the system, there will be fewer modules referenced onc
 This works by launching WPA with: -symbols -symcacheonly<br/>
 At the same time, a CMD window is launched (minimized) to _slowly_ download other native symbols in the background. (This requires [XPerf](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-toolkit-technical-reference) on the system.) _Then to force WPA to reload symbols, including those recently downloaded in the background, do: Trace > Load Symbols - turn off and on_
 * Manually download native symbols:<br/>
-Use [the GetSymbols script](#get-symbols) to download symbols for all or specific modules referenced in a trace:<br/>
+Use [the GetSymbols† script](#get-symbols) to download symbols for all or specific modules referenced in a trace:<br/>
 &nbsp; &nbsp; `BETA\GetSymbols.bat "<path>\MyTrace.etl" -v`<br/>
 &nbsp; &nbsp; `BETA\GetSymbols.bat "<path>\MyTrace.etl" Module1.exe Module2.dll ...`<br/>
 * Limit WPA to load symbols for just a few processes.<br/>
@@ -74,7 +74,7 @@ On occasion you need more visibility into a trace's symbol information, perhaps 
 Run the script: _MSO-Scripts_\\`ResetWPA [-All]`
 * A very large symbol file failed to download. Could it have timed out?<br/>
 Set the environment variable (in seconds): `set SYMSRV_HTTP_RECEIVE_TIMEOUT=240` OR `$Env:SYMSRV_HTTP_RECEIVE_TIMEOUT=240`
-* **GetSymbols†** finds and downloads symbol files (.PDB) of modules referenced within a given ETW Trace Log (.ETL), and converts them to SymCache format:
+* [**GetSymbols†**](#get-symbols) finds and downloads symbol files (.PDB) of modules referenced within a given ETW Trace Log (.ETL), and converts them to SymCache format:
   * Run: _MSO-Scripts_\\`BETA\GetSymbols.bat /?`
 * [**SymChk**](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-symchk) finds and downloads PDB symbol files for specific modules on your machine:
   * Get SymChk.exe : [Install _only_ the Windows WDK](https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk#download-icon-for-wdk-step-3-install-wdk).<br/>
@@ -84,7 +84,8 @@ Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
   * Run: `SymChk "<path>\<module>" /v /od`<br/>
 
 > [!NOTE]
-> Symbol names in _highly optimized_ native code (C/C++/ASM) are notoriously difficult to resolve.<br/>
+> For the C/C++/ASM linker to emit .PDB symbol files [requires certain switches](Symbol-Resolution#pdb).<br/>
+> Even then, symbol names in _highly optimized_ code are notoriously difficult to resolve unambiguously.<br/>
 > This is why symbolic stack walks (call stacks) may occasionally include function names which appear to make no sense.
 
 <a name='imageid'/>
@@ -138,7 +139,7 @@ Even if the trace was collected on a different machine, you can fix it, as long 
 
  > [!TIP]
  > **†** Use the **GetSymbols** script to download symbols (.PDB files transcoded to [.SymCache format](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/loading-symbols#symcache-path)) for all or specific modules in a given ETW trace log (.ETL):<br/>
- > Run:&nbsp; _MSO-Scripts_\\`BETA\GetSymbols.bat mypath\mytrace.etl`<br/>
+ > Run:&nbsp; _MSO-Scripts_\\`BETA\GetSymbols.bat mypath\mytrace.etl -v`<br/>
  > Run:&nbsp; _MSO-Scripts_\\`BETA\GetSymbols.bat mypath\mytrace.etl Module1.exe Module2.dll ...`<br/>
  > Run:&nbsp; _MSO-Scripts_\\`BETA\GetSymbols.bat /?`
 
