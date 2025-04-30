@@ -29,6 +29,8 @@ In most scenarios, AI models are running on top of the [ONNX library](https://on
 
 [WPR / WPA: Neural Processing Support](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/whats-new-in-the-windows-performance-toolkit-v11)
 
+[How to Measure the Performance of AI Models Running on the Device](https://learn.microsoft.com/en-us/windows/ai/npu-devices/#how-to-measure-performance-of-ai-models-running-locally-on-the-device-npu)
+
 [ONNX Runtime Performance Tuning](https://onnxruntime.ai/docs/performance/tune-performance/)
 
 [Microsoft Compute Driver Model overview](https://github.com/MicrosoftDocs/windows-driver-docs/blob/staging/windows-driver-docs-pr/display/mcdm.md)
