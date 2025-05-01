@@ -200,3 +200,4 @@ else it's the thread type.<br/>
 * [Recording for Heap Analysis (Heap Tracing)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-for-heap-analysis)
 * [Record a Heap Snapshot](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/record-heap-snapshot)
 * [Track Process Memory Allocations (VirtualAlloc &amp; HeapAlloc)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-2)
+* [Improve app performance by reducing the use of memory and disk space](https://learn.microsoft.com/en-us/windows/apps/performance/disk-memory)
