@@ -53,6 +53,7 @@ WPA: Disk I/O hardware-level interaction with disk-like devices, organized by ti
 * [Disk and File I/O performance with ETW traces: Preliminary notes](https://devblogs.microsoft.com/oldnewthing/20201125-00/?p=104480)
 * [Disk and File I/O performance with ETW traces: Why is 'System' doing so much stuff?](https://devblogs.microsoft.com/oldnewthing/20201126-00/?p=104488)
 * [Disk and File I/O performance with ETW traces: Miscellany](https://devblogs.microsoft.com/oldnewthing/20201127-00/?p=104492)
+* [Improve app performance by reducing the use of memory and disk space](https://learn.microsoft.com/en-us/windows/apps/performance/disk-memory)
 * [Video: Defrag Tools: #44 - WPT - DiskIO Analysis](https://learn.microsoft.com/en-us/shows/defrag-tools/44-wpt-diskio-analysis)
 * [Video: Defrag Tools: #45 - WPT - File & Registry Analysis](https://learn.microsoft.com/en-us/shows/defrag-tools/45-wpt-file-registry-analysis)
 
