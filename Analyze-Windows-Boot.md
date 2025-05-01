@@ -260,4 +260,5 @@ Capture a trace from Windows Startup through Shutdown:<br/>
 - [Expose Windows Startup Slowness](https://youtu.be/aRBE_GFMImk) (_Video_)
 - [Setting Up an AutoLogger with WPR](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/)
 - [Configuring and Starting an AutoLogger Session](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session)
+- [Track Driver Footprint and Dynamic Allocations During Boot](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-3)
 - [Why do Computers get Slower with Age? Top 5 fixes YOU can do!](https://www.youtube.com/watch?v=Bwh6cVJHKSo) (_Video_)
