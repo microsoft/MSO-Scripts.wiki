@@ -65,6 +65,7 @@ In fact, it works well with [any application type](Symbol-Resolution):
 * [Windows Performance Analyzer - Main Page](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer)
 * [Windows Performance Analyzer "WPA" Intro](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/)
 * [WPA Table and Graph Configurations, Part 1](https://devblogs.microsoft.com/performance-diagnostics/wpa-table-graph-configurations-part-1/) &amp; [Part 2](https://devblogs.microsoft.com/performance-diagnostics/wpa-table-graph-configurations-part-2/)
+* [Windows Performance Analyzer step-by-step guide](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-step-by-step-guide)
 * [Windows Performance Analyzer (WPA) Usage Guide](https://github.com/microsoft/terminal/wiki/Windows-Performance-Analyzer-(WPA)-Usage-Guide/92e36733cb716bef2844cb9524258bd5d5433e17)
 * [WPA Annotations](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/annotations#legacy-annotation): _Organize as you Analyze!_
 * [Windows Performance Analyzer - Microsoft Store](https://apps.microsoft.com/detail/9n0w1b2bxgnz)
