@@ -306,4 +306,6 @@ There is potential for confusion surrounding these two terms, as both may be ref
 
 <br/>
 
-See also: [**Windows Memory Cheat Sheet**](Windows-Memory-Cheat-Sheet)
+### See Also ###
+- [**Windows Memory Cheat Sheet**](Windows-Memory-Cheat-Sheet)
+- [Memory Footprint Optimization](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization)
