@@ -92,7 +92,10 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > &nbsp; `logman -ets query | findstr WPR`<br/>
 > List the technical details of a particular ETW logging session:<br/>
 > &nbsp; `logman -ets query "<Name of Session>"`<br/>
-> For greater detail:<br/>
+> List ETW logging sessions via User Interface:<br/>
+> &nbsp; Run: PerfMon.msc<br/>
+> &nbsp; Data Collector Sets > Event Trace Sessions > _dbl-click a session_<br/>
+> For additional detail, run with Admin privilege:<br/>
 > &nbsp; `xperf -Loggers | findstr -v Flags`<br/>
 > &nbsp; `xperf -LoggersWithNames`
 >
