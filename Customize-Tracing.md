@@ -162,8 +162,10 @@ and follow the instructions at the end.
 <a name="resources"/>
 
 **<u>WINDOWS PERFORMANCE RESOURCES</u>**
-* [Windows Performance Deep Dive](https://www.youtube.com/@WindowsPerformanceDeepDive)
-* [Microsoft Developer Channel - Performance](https://www.youtube.com/@MicrosoftDeveloper/search?query=Performance)
+* [Windows Performance Deep Dive](https://www.youtube.com/@WindowsPerformanceDeepDive) (_Videos_)
+* [Microsoft Developer Channel - Performance](https://www.youtube.com/@MicrosoftDeveloper/search?query=Performance) (_Videos_)
+* [Instrument Your Code with ETW](https://learn.microsoft.com/en-us/windows-hardware/test/weg/instrumenting-your-code-with-etw)
+* [Planning and Measuring Performance](https://learn.microsoft.com/en-us/windows/uwp/debug-test-perf/planning-and-measuring-performance)
 * [Windows Performance Deep Dive Troubleshooting](https://www.youtube.com/watch?v=6IXx7xx8t2Y) _TechEd 2014_
 * [App Performance: The Windows Performance Toolkit](https://www.youtube.com/watch?v=qfB0F7hY-Go) _Build 2013_
 * [Improving Performance with the Windows Performance Toolkit](https://www.youtube.com/watch?v=nSPsrMFlqUE) _Build 2011_
