@@ -18,7 +18,7 @@
 
 See: [Tracing-Windows](https://onnxruntime.ai/docs/performance/tune-performance/logging_tracing.html#tracing---windows)
 
-Also run: `WPR -ProfileDetails NeuranProcessing`
+Also run: `WPR -ProfileDetails NeuralProcessing`
 
 ## Commentary ##
 
@@ -35,4 +35,4 @@ In most scenarios, AI models are running on top of the [ONNX library](https://on
 
 [Microsoft Compute Driver Model overview](https://github.com/MicrosoftDocs/windows-driver-docs/blob/staging/windows-driver-docs-pr/display/mcdm.md)
 
-
+[How to Read the NPU Utilization](https://learn.microsoft.com/en-us/answers/questions/1700210/how-to-read-and-output-the-npu-utilization)
