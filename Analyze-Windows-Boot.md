@@ -83,9 +83,11 @@ TraceHeap View
 You can further customize what ETW data providers MSO-Scripts enables. See: [Customize Tracing](Customize-Tracing)
 
 > [!Caution]
-> After running `TraceCPU Start -Boot ...`, **DO NOT FORGET** to eventually run `TraceCPU Stop -Boot` to capture the trace and delete the AutoLogger session, or run `TraceCPU Cancel -Boot` at any time.
-> Failing to do so might have a **substantial impact** on the system, particularly if the AutoLogger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.) (TraceCPU's default mode), which could create a log file of **unbounded size** on the disk.<br/>
+> After running `TraceCPU Start -Boot ...`, **DO NOT FORGET** to eventually run `TraceCPU Stop -Boot` to capture the trace and delete the AutoLogger session, or run `TraceCPU Cancel -Boot` at any time.<br/>
+> Failing to do so might have a **substantial impact** on the system, particularly if the AutoLogger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.) (TraceCPU's default mode), which could create a log file of **unbounded size** on the disk.
 > Likewise for the other Trace* scripts, or if you are using [the raw WPR commands](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/): `-BootTrace, -AddBoot, -StopBoot, -CancelBoot`
+>
+> To programmatically list the current AutoLogger entries (noting those where Start=1), use PowerShell: `Get-AutoLoggerConfig`
 
 > [!TIP]
 > Get a list of currently running ETW logging sessions (created via WPR) using this command (with Administrator privilege):<br/>
@@ -93,8 +95,10 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > List the technical details of a particular ETW logging session:<br/>
 > &nbsp; `logman -ets query "<Name of Session>"`<br/>
 > List ETW logging sessions via User Interface:<br/>
-> &nbsp; Run: PerfMon.msc<br/>
-> &nbsp; Data Collector Sets > Event Trace Sessions > _dbl-click a session_<br/>
+> &nbsp; &nbsp;Run: PerfMon.msc<br/>
+> &nbsp; &nbsp;Data Collector Sets > Event Trace Sessions > _dbl-click a session_<br/>
+> Or via [PowerShell](https://learn.microsoft.com/en-us/powershell/module/eventtracingmanagement/) (v5.1+):<br/>
+> &nbsp; `Get-ETWTraceSession -Name *`<br/>
 > For additional detail, run with Admin privilege:<br/>
 > &nbsp; `xperf -Loggers | findstr -v Flags`<br/>
 > &nbsp; `xperf -LoggersWithNames`
