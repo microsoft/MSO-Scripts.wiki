@@ -2,17 +2,21 @@ The [MSO-Scripts script-set](https://github.com/microsoft/MSO-Scripts) aims to p
 [Event Tracing for Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-) (ETW) without requiring deep technical knowledge. Yet, for completeness, we present here an annotated collection of the many tools and techniques for making use of ETW.
 
 ## ETW Tracing Controllers ##
-- **Windows Performance Recorder** (WPR):
+- **Windows Performance Recorder** (WPR - command line):
+
+- **Windows Performance Recorder UI** (WPRUI - user interface):
 
 - **XPerf.exe:** Usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [Windows Performance Toolkit](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/).
-
-- **LogMan**:
 
 - **PowerShell** (v5.1+): [Event Tracing Management](https://learn.microsoft.com/en-us/powershell/module/eventtracingmanagement/)
 
 - **TraceView**: [Configures](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview) and controls [trace sessions](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-session).
 
 - **TraceLog:** [an event tracing controller](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/tracelog)
+
+- **LogMan**: [Performance Monitor on the command line](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman)
+
+- **XBootMgr** (_deprecated_): [On/Off Transition Trace Capture tool](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/reference) in the [Windows Performance Toolkit](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/)
 
 See Also:
 - [Tools for Software Tracing](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/tools-for-software-tracing)
