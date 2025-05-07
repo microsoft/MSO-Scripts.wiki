@@ -10,26 +10,32 @@ The [MSO-Scripts script-set](https://github.com/microsoft/MSO-Scripts) aims to p
 
 - **PowerShell** (v5.1+): [Event Tracing Management](https://learn.microsoft.com/en-us/powershell/module/eventtracingmanagement/)
 
-- **TraceView** [configures](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview) and controls [trace sessions](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-session).
+- **TraceView**: [Configures](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview) and controls [trace sessions](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-session).
 
 - **TraceLog:** [an event tracing controller](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/tracelog)
 
-See Also: [Tools for Software Tracing](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/tools-for-software-tracing)
+See Also:
+- [Tools for Software Tracing](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/tools-for-software-tracing)
+- [Choosing among VS Profiler, Windows Performance Toolkit, and PerfView](https://learn.microsoft.com/en-us/windows/apps/performance/choose-between-tools)
 
 ## ETW Trace Log Viewers ##
-- **Windows Performance Analyzer** (WPA)
-- PerfView
-- Event Viewer
-- Message Analyzer
-- **TraceView** [displays formatted trace messages](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview) from real-time [trace sessions](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-session) and [trace logs](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-log).
-- XPerfView (Obsolete)
+- **Windows Performance Analyzer** (WPA):
+- **PerfView**:
+- **Event Viewer**:
+- **TraceView**: [Displays formatted trace messages](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview) from real-time [trace sessions](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-session) and [trace logs](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-log).
+- Message Analyzer (_Deprecated_): [Open a wide variety of log file types.](https://learn.microsoft.com/en-us/shows/taste-of-premier/messageanalyzer)
+- XPerfView (_Obsolete_)
 
 ## Windows Tracing Mechanisms ##
-- Classic ETW
-- Manifested ETW
-- TraceLog ETW
+- [Manifested ETW](https://learn.microsoft.com/en-us/windows/win32/wes/writing-an-instrumentation-manifest)
+- [TraceLogging](https://learn.microsoft.com/en-us/windows/win32/tracelogging/trace-logging-portal)
+- [Classic/MOF](https://learn.microsoft.com/en-us/windows/win32/etw/event-tracing-mof-classes)
 - [Windows Trace PreProcessor](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/wpp-software-tracing) (WPP)
 - [Windows Management Infrastructure (WMI) Event Tracing](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/wmi-event-tracing)
+
+See also: 
+- [Writing Events](https://learn.microsoft.com/en-us/windows/win32/etw/writing-events)
+- [About Event Tracing - Providers](https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing#providers)
 
 ## List Registered ETW Providers ##
 - **Windows Performance Recorder:** `WPR -Providers`
@@ -66,10 +72,10 @@ _Administrator Privilege Required:_
 &nbsp; &nbsp; `xperf -LoggersWithNames "<Session Name>"`
 
 ## List AutoLogger Entries ##
-- RegEdit:<br/>
-&nbsp; &nbsp; `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Autologger`
 - PowerShell (v5.1+):<br/>
 &nbsp; &nbsp; `Get-AutoLoggerConfig`
+- RegEdit:<br/>
+&nbsp; &nbsp; `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Autologger`
 
 ## Detail a Particular AutoLogger Entry ##
 - PowerShell (v5.1+):<br/>
@@ -81,14 +87,15 @@ _Administrator Privilege Required:_
   - Authoring Custom Profiles: [Part 1](https://devblogs.microsoft.com/performance-diagnostics/authoring-custom-profiles-part-1/) &amp; [Part 2](https://devblogs.microsoft.com/performance-diagnostics/authoring-custom-profiles-part-2/)
 
 - Modify one of the MSO-Scripts Recording Profiles, found at:<br/>
-  _MSO-Scripts_\\`WPRP\`<br/>
-  _MSO-Scripts_\\`BETA\WPRP\`
+  &nbsp; &nbsp; _MSO-Scripts_\\`WPRP\`<br/>
+  &nbsp; &nbsp; _MSO-Scripts_\\`BETA\WPRP\`
 
-- Let MSO-Scripts create a [custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/Customize-Tracing#envvar) (_PowerShell syntax_):<br/>
-  `$Env:WPT_XPERF="Microsoft-Windows-TCPIP + Microsoft-Windows-RPC:::Stack + e53c6823-7bb8-44bb-90dc-3f86090d48a6:0x00A4:4:Stack"`<br/>
-  _MSO-Scripts_\\`TraceCPU Start -Lean -Loop -Verbose`<br/>
-  _MSO-Scripts_\\`TraceCPU Cancel`<br/>
-  _Find the custom Recording Profile at:_ `$Env:LocalAppData\MSO-Scripts\WPR_XPERF_Profile.wprp`
+- Let MSO-Scripts create a [custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/Customize-Tracing#envvar) (_in PowerShell syntax_):<br/>
+  &nbsp; &nbsp; `$Env:WPT_XPERF="Microsoft-Windows-TCPIP + e53c6823-7bb8-44bb-90dc-3f86090d48a6:0x00A4:4:Stack"`<br/>
+  &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Start -Lean -Loop -Verbose`<br/>
+  &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Cancel`<br/>
+  &nbsp; &nbsp; _Find the custom Recording Profile at:_ `$Env:LocalAppData\MSO-Scripts\WPR_XPERF_Profile.wprp`
 
 - Export (and modify) a Recording Profile [built into WPR](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles) with: [-ExportProfile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#exportprofile)<br/>
-  `WPR -ExportProfile CPU.Verbose <path>\MyCPU.wprp -FileMode`
+  &nbsp; &nbsp; `WPR -Profiles`<br/>
+  &nbsp; &nbsp; `WPR -ExportProfile CPU.Verbose <path>\MyCPU.wprp -FileMode`
