@@ -74,4 +74,5 @@ In fact, it works well with [any application type](Symbol-Resolution):
 **A:** Yes - [Windows Performance Deep Dive](https://www.youtube.com/playlist?list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx) (YouTube)
 
 ### Q: Are similar tracing/analysis tools available on other platforms? ###
-**A:** Yes. See [these tools for analyzing Android, Linux, and Chromium performance](https://devblogs.microsoft.com/performance-diagnostics/author/ivanberg/)
+**A:** Yes. See [these tools for analyzing Android, Linux, and Chromium performance](https://devblogs.microsoft.com/performance-diagnostics/author/ivanberg/)<br/>
+&nbsp; &nbsp; Also: [PerfCollect](https://learn.microsoft.com/en-us/aspnet/core/performance/diagnostic-tools#perfcollect) (for Linux)
