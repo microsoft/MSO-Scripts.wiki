@@ -1,21 +1,26 @@
 The [MSO-Scripts script-set](https://github.com/microsoft/MSO-Scripts) aims to provide simple command-line tools which harness the power of
 [Event Tracing for Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-) (ETW) without requiring deep technical knowledge. Yet, for completeness, we present here an annotated collection of the many tools and techniques for making use of ETW.
 
+## Windows Tracing Mechanisms ##
+- [**Classic/MOF**](https://learn.microsoft.com/en-us/windows/win32/etw/event-tracing-mof-classes): Binary format for logging Kernel events.
+- [**Manifested ETW**](https://learn.microsoft.com/en-us/windows/win32/wes/writing-an-instrumentation-manifest): Extensible logging format described by a manifest from a module resource and registered with the system.
+- [**TraceLogging**](https://learn.microsoft.com/en-us/windows/win32/tracelogging/trace-logging-portal): Extensible, self-describing logging format.
+- [**Windows Trace PreProcessor**](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/wpp-software-tracing) (WPP): Unformatted binary data in a log file, converted to human-readable form by a postprocessor, and mainly intended for debugging code during development.
+- [**Windows Management Infrastructure** (WMI) Event Tracing](https://learn.microsoft.com/en-us/windows/win32/wmisdk/tracing-wmi-activity): ETW-based replacement for WMI log files.
+
+See also: 
+- [Writing Events](https://learn.microsoft.com/en-us/windows/win32/etw/writing-events)
+- [About Event Tracing - Providers](https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing#providers)
+
 ## ETW Tracing Controllers ##
-- **Windows Performance Recorder** (WPR - command line):
-
-- **Windows Performance Recorder UI** (WPRUI - user interface):
-
-- **XPerf.exe:** Usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [Windows Performance Toolkit](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/).
-
+- **Windows Performance Recorder** (WPR): [a command line tool](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) built into Windows 10/11+
+- **Windows Performance Recorder UI** (WPRUI): [a User Interface version](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/introduction-to-wpr#wpr-command-line-and-user-interface) of WPR
+- **XPerf.exe:** [an older command-line tool](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/detailed-walkthrough), usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [Windows Performance Toolkit](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/).
+- **PerfView**: [an open-source tool](https://aka.ms/PerfView) for collecting and viewing both time and memory performance data.
 - **PowerShell** (v5.1+): [Event Tracing Management](https://learn.microsoft.com/en-us/powershell/module/eventtracingmanagement/)
-
-- **TraceView**: [Configures](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview) and controls [trace sessions](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-session).
-
+- **TraceView**: [configures](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview) and controls [trace sessions](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-session).
 - **TraceLog:** [an event tracing controller](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/tracelog)
-
-- **LogMan**: [Performance Monitor on the command line](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman)
-
+- **LogMan**: [Performance Monitor - on the command line](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman)
 - **XBootMgr** (_deprecated_): [On/Off Transition Trace Capture tool](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/reference) in the [Windows Performance Toolkit](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/)
 
 See Also:
@@ -23,67 +28,66 @@ See Also:
 - [Choosing among VS Profiler, Windows Performance Toolkit, and PerfView](https://learn.microsoft.com/en-us/windows/apps/performance/choose-between-tools)
 
 ## ETW Trace Log Viewers ##
-- **Windows Performance Analyzer** (WPA):
-- **PerfView**:
-- **Event Viewer**:
+- **Windows Performance Analyzer** (WPA): [the modern tool](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/) for analyzing ETW traces via charts and pivotable data tables.
+- **PerfView**: [an open-source tool](https://aka.ms/PerfView) for collecting and viewing both time and memory performance data.
+- **Event Viewer**: [Translates WMI events](https://learn.microsoft.com/en-us/windows/win32/wmisdk/tracing-wmi-activity#obtaining-wmi-events-through-event-viewer) to readable format.
 - **TraceView**: [Displays formatted trace messages](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview) from real-time [trace sessions](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-session) and [trace logs](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-log).
 - Message Analyzer (_Deprecated_): [Open a wide variety of log file types.](https://learn.microsoft.com/en-us/shows/taste-of-premier/messageanalyzer)
 - XPerfView (_Obsolete_)
 
-## Windows Tracing Mechanisms ##
-- [Manifested ETW](https://learn.microsoft.com/en-us/windows/win32/wes/writing-an-instrumentation-manifest)
-- [TraceLogging](https://learn.microsoft.com/en-us/windows/win32/tracelogging/trace-logging-portal)
-- [Classic/MOF](https://learn.microsoft.com/en-us/windows/win32/etw/event-tracing-mof-classes)
-- [Windows Trace PreProcessor](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/wpp-software-tracing) (WPP)
-- [Windows Management Infrastructure (WMI) Event Tracing](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/wmi-event-tracing)
-
-See also: 
-- [Writing Events](https://learn.microsoft.com/en-us/windows/win32/etw/writing-events)
-- [About Event Tracing - Providers](https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing#providers)
-
 ## List Registered ETW Providers ##
-- **Windows Performance Recorder:** `WPR -Providers`
-- **XPerf:** `XPerf -Providers I`
-- **LogMan:** `LogMan Providers`
-- **WEvtUtil:** `WEvtUtil EP`
-- **PowerShell:** `Get-NetEventProvider -ShowInstalled | Select-Object -Property Name,Guid`
-- **RegEdit:** `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WINEVT\Publishers`
+- **Windows Performance Recorder:**<br/>
+  `WPR -Providers`
+- **XPerf:**<br/>
+  `XPerf -Providers I`
+- **LogMan:**<br/>
+  `LogMan Providers`
+- **WEvtUtil:**<br/>
+  `WEvtUtil EP`
+- **PowerShell:**<br/>
+  `Get-NetEventProvider -ShowInstalled | Select-Object -Property Name,Guid`
+- **RegEdit:**<br/>
+  `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WINEVT\Publishers`
 
 ## Detail a Particular ETW Provider ##
-- **LogMan:** `LogMan Query Providers <Provider Name>`
-- **WEvtUtil:** `WEvtUtil GP <Provider Name>`
-- **PowerShell:** `Get-NetEventProvider -ShowInstalled <Provider Name> | Select-Object -Property *`
+- **LogMan:**<br/>
+  `LogMan Query Providers <Provider Name>`
+- **WEvtUtil:**<br/>
+  `WEvtUtil GP <Provider Name>`
+- **PowerShell:**<br/>
+  `Get-NetEventProvider -ShowInstalled <Provider Name> | Select-Object -Property *`
 
 ## List Running ETW Logging Sessions ##
 _Administrator Privilege Required:_
 - LogMan:<br/>
-&nbsp; &nbsp; `logman -ets query | findstr WPR`
+  `logman -ets query`
+  `logman -ets query | findstr WPR`
 - User Interface:<br/>
-&nbsp; &nbsp; Run: PerfMon.msc<br/>
-&nbsp; &nbsp; Data Collector Sets > Event Trace Sessions > _dbl-click a session_
+  Run: PerfMon.msc<br/>
+  Data Collector Sets > Event Trace Sessions > _dbl-click a session_
 - PowerShell (v5.1+):<br/>
-&nbsp; &nbsp; `Get-ETWTraceSession -Name *`
+  `Get-ETWTraceSession -Name *`
 - XPerf:<br/>
-&nbsp; &nbsp; `xperf -Loggers | findstr -v Flags`<br/>
-&nbsp; &nbsp; `xperf -LoggersWithNames`
+  `xperf -Loggers | findstr -v Flags`<br/>
+  `xperf -LoggersWithNames`
 
 ## Detail a Particular ETW Logging Session ##
 - LogMan:<br/>
-&nbsp; &nbsp; `logman -ets query "<Session Name>"`<br/>
+  `logman -ets query "<Session Name>"`<br/>
 - PowerShell (v5.1+):<br/>
-&nbsp; &nbsp; `Get-ETWTraceSession -Name "<Session Name>"`
+  `Get-ETWTraceSession -Name "<Session Name>"`
 - XPerf:<br/>
-&nbsp; &nbsp; `xperf -LoggersWithNames "<Session Name>"`
+  `xperf -LoggersWithNames "<Session Name>"`
 
 ## List AutoLogger Entries ##
 - PowerShell (v5.1+):<br/>
-&nbsp; &nbsp; `Get-AutoLoggerConfig`
+  `Get-AutoLoggerConfig`
 - RegEdit:<br/>
-&nbsp; &nbsp; `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Autologger`
+  `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Autologger`
 
 ## Detail a Particular AutoLogger Entry ##
 - PowerShell (v5.1+):<br/>
-&nbsp; &nbsp; `Get-AutoLoggerConfig "<Session Name>"`
+  `Get-AutoLoggerConfig "<Session Name>"`
 
 ## Create a Custom Windows Recording Profile (.WPRP file) ##
 - Create a Recording Profile from scratch.
