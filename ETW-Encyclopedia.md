@@ -51,16 +51,15 @@ See Also:
 
 ## Detail a Particular ETW Provider ##
 - **LogMan:**<br/>
-  `LogMan Query Providers <Provider Name>`
+  `LogMan Providers <Provider Name>`
 - **WEvtUtil:**<br/>
   `WEvtUtil GP <Provider Name>`
 - **PowerShell:**<br/>
   `Get-NetEventProvider -ShowInstalled <Provider Name> | Select-Object -Property *`
 
-## List Running ETW Logging Sessions ##
-_Administrator Privilege Required:_
+## List Running ETW Logging Sessions† ##
 - LogMan:<br/>
-  `logman -ets query`
+  `logman -ets query`<br/>
   `logman -ets query | findstr WPR`
 - User Interface:<br/>
   Run: PerfMon.msc<br/>
@@ -71,7 +70,9 @@ _Administrator Privilege Required:_
   `xperf -Loggers | findstr -v Flags`<br/>
   `xperf -LoggersWithNames`
 
-## Detail a Particular ETW Logging Session ##
+† _Administrator Privilege Required_
+
+## Detail a Particular ETW Logging Session† ##
 - LogMan:<br/>
   `logman -ets query "<Session Name>"`<br/>
 - PowerShell (v5.1+):<br/>
@@ -79,15 +80,15 @@ _Administrator Privilege Required:_
 - XPerf:<br/>
   `xperf -LoggersWithNames "<Session Name>"`
 
-## List AutoLogger Entries ##
+## List AutoLogger Entries† ##
 - PowerShell (v5.1+):<br/>
   `Get-AutoLoggerConfig`
 - RegEdit:<br/>
   `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Autologger`
 
-## Detail a Particular AutoLogger Entry ##
+## Detail a Particular AutoLogger Entry† ##
 - PowerShell (v5.1+):<br/>
-  `Get-AutoLoggerConfig "<Session Name>"`
+  `Get-AutoLoggerConfig "<Config Name>"`
 
 ## Create a Custom Windows Recording Profile (.WPRP file) ##
 - Create a Recording Profile from scratch.
@@ -98,11 +99,17 @@ _Administrator Privilege Required:_
   &nbsp; &nbsp; _MSO-Scripts_\\`WPRP\`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`BETA\WPRP\`
 
-- Let MSO-Scripts create a [custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/Customize-Tracing#envvar) (_in PowerShell syntax_):<br/>
+- Create a [custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/Customize-Tracing#envvar) _in PowerShell_:<br/>
+  &nbsp; &nbsp; `$Env:WPT_XPERF="Microsoft-Windows-TCPIP + e53c6823-7bb8-44bb-90dc-3f86090d48a6:0x00A4:4:Stack"`<br/>
+  &nbsp; &nbsp; `cd `_MSO-Scripts\\_<br/>
+  &nbsp; &nbsp; `& { . .\Include.ps1; $script:TracePath="$Env:LocalAppData\MSO-Scripts"; $(WPRPFromProviderString $Env:WPT_XPERF) }`<br/>
+  &nbsp; &nbsp; _Find the custom Recording Profile ! Profile_Name at:_ `$Env:LocalAppData\MSO-Scripts\WPR_XPERF_Profile.wprp ! AUX_Profile`
+
+- Let MSO-Scripts create a [custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/Customize-Tracing#envvar) (_in PowerShell syntax, Admin Privilege_):<br/>
   &nbsp; &nbsp; `$Env:WPT_XPERF="Microsoft-Windows-TCPIP + e53c6823-7bb8-44bb-90dc-3f86090d48a6:0x00A4:4:Stack"`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Start -Lean -Loop -Verbose`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Cancel`<br/>
-  &nbsp; &nbsp; _Find the custom Recording Profile at:_ `$Env:LocalAppData\MSO-Scripts\WPR_XPERF_Profile.wprp`
+  &nbsp; &nbsp; _Find the custom Recording Profile ! Profile_Name at:_ `$Env:LocalAppData\MSO-Scripts\WPR_XPERF_Profile.wprp ! AUX_Profile`
 
 - Export (and modify) a Recording Profile [built into WPR](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles) with: [-ExportProfile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#exportprofile)<br/>
   &nbsp; &nbsp; `WPR -Profiles`<br/>
