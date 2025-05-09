@@ -58,12 +58,12 @@ See Also:
   `Get-NetEventProvider -ShowInstalled <Provider Name> | Select-Object -Property *`
 
 ## List Running ETW Logging Sessions† ##
-- LogMan:<br/>
-  `logman -ets query`<br/>
-  `logman -ets query | findstr WPR`
 - User Interface:<br/>
   Run: PerfMon.msc<br/>
   Data Collector Sets > Event Trace Sessions > _dbl-click a session_
+- LogMan:<br/>
+  `logman -ets query`<br/>
+  `logman -ets query | findstr WPR`
 - PowerShell (v5.1+):<br/>
   `Get-ETWTraceSession -Name *`
 - XPerf:<br/>
@@ -73,22 +73,37 @@ See Also:
 † _Administrator Privilege Required_
 
 ## Detail a Particular ETW Logging Session† ##
+- User Interace:<br/>
+  PerfMon (_above_) gives the most detailed info on ETW Logging Sessions.
 - LogMan:<br/>
   `logman -ets query "<Session Name>"`<br/>
 - PowerShell (v5.1+):<br/>
-  `Get-ETWTraceSession -Name "<Session Name>"`
+  `Get-ETWTraceSession -Name "<Session Name>" | Select-Object -Property *`
 - XPerf:<br/>
   `xperf -LoggersWithNames "<Session Name>"`
 
-## List AutoLogger Entries† ##
+## List [AutoLogger](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) Entries† ##
+- User Interface:<br/>
+  Run: PerfMon.msc<br/>
+  Data Collector Sets > Startup Event Trace Sessions > _dbl-click a session_
 - PowerShell (v5.1+):<br/>
   `Get-AutoLoggerConfig`
 - RegEdit:<br/>
   `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\WMI\Autologger`
 
+_AutoLogger entries are disabled when: Start=0_
+
 ## Detail a Particular AutoLogger Entry† ##
+- User Interace:<br/>
+  PerfMon (_above_) gives the most detailed info on AutoLogger entries.
 - PowerShell (v5.1+):<br/>
-  `Get-AutoLoggerConfig "<Config Name>"`
+  `Get-AutoLoggerConfig "<Config Name>" | Select-Object -Property *`
+
+## Enable/Disable a Particular AutoLogger Entry† ##
+- PowerShell (v5.1+):<br/>
+  `Set-AutoLoggerConfig -Name "<Config Name>" -Start 1 or 0`
+
+_The AutoLogger Start state may be regularly re/set by its originating service._
 
 ## Create a Custom Windows Recording Profile (.WPRP file) ##
 - Create a Recording Profile from scratch.
@@ -100,16 +115,18 @@ See Also:
   &nbsp; &nbsp; _MSO-Scripts_\\`BETA\WPRP\`
 
 - Create a [custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/Customize-Tracing#envvar) _in PowerShell_:<br/>
+  &nbsp; &nbsp; `$Env:WPT_PATH="$Env:LocalAppData\MSO-Scripts"`<br/>
   &nbsp; &nbsp; `$Env:WPT_XPERF="Microsoft-Windows-TCPIP + e53c6823-7bb8-44bb-90dc-3f86090d48a6:0x00A4:4:Stack"`<br/>
   &nbsp; &nbsp; `cd `_MSO-Scripts\\_<br/>
-  &nbsp; &nbsp; `& { . .\Include.ps1; $script:TracePath="$Env:LocalAppData\MSO-Scripts"; $(WPRPFromProviderString $Env:WPT_XPERF) }`<br/>
-  &nbsp; &nbsp; _Find the custom Recording Profile ! Profile_Name at:_ `$Env:LocalAppData\MSO-Scripts\WPR_XPERF_Profile.wprp ! AUX_Profile`
+  &nbsp; &nbsp; `& { . .\Include.ps1; $script:TracePath=$Env:WPT_PATH; $(WPRPFromProviderString $Env:WPT_XPERF) }`<br/>
+  &nbsp; &nbsp; _Find the custom Recording Profile ! Profile_Name at:_ `$Env:WPT_PATH\WPR_XPERF_Profile.wprp ! AUX_Profile`
 
 - Let MSO-Scripts create a [custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/Customize-Tracing#envvar) (_in PowerShell syntax, Admin Privilege_):<br/>
+  &nbsp; &nbsp; `$Env:WPT_PATH="$Env:LocalAppData\MSO-Scripts"`<br/>
   &nbsp; &nbsp; `$Env:WPT_XPERF="Microsoft-Windows-TCPIP + e53c6823-7bb8-44bb-90dc-3f86090d48a6:0x00A4:4:Stack"`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Start -Lean -Loop -Verbose`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Cancel`<br/>
-  &nbsp; &nbsp; _Find the custom Recording Profile ! Profile_Name at:_ `$Env:LocalAppData\MSO-Scripts\WPR_XPERF_Profile.wprp ! AUX_Profile`
+  &nbsp; &nbsp; _Find the custom Recording Profile ! Profile_Name at:_ `$Env:WPT_PATH\WPR_XPERF_Profile.wprp ! AUX_Profile`
 
 - Export (and modify) a Recording Profile [built into WPR](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles) with: [-ExportProfile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#exportprofile)<br/>
   &nbsp; &nbsp; `WPR -Profiles`<br/>
