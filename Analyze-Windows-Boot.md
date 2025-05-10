@@ -88,7 +88,7 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > Likewise for the other Trace* scripts, or if you are using [the raw WPR commands](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/): `-BootTrace, -AddBoot, -StopBoot, -CancelBoot`
 >
 > See: [List AutoLogger Entries](ETW-Encyclopedia#list_autologgers)<br/>
-> See: [List Running ETW Logging Sessions](ETW-Encyclopedia#list_autologgers)
+> See: [List Running ETW Logging Sessions](ETW-Encyclopedia#list_sessions)
 
 <br/>
 
