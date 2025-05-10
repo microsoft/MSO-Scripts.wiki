@@ -87,23 +87,8 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > Failing to do so might have a **substantial impact** on the system, particularly if the AutoLogger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.) (TraceCPU's default mode), which could create a log file of **unbounded size** on the disk.
 > Likewise for the other Trace* scripts, or if you are using [the raw WPR commands](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/): `-BootTrace, -AddBoot, -StopBoot, -CancelBoot`
 >
-> To programmatically list the current AutoLogger entries (noting those where Start=1), use PowerShell: `Get-AutoLoggerConfig`
-
-> [!TIP]
-> Get a list of currently running ETW logging sessions (created via WPR) using this command (with Administrator privilege):<br/>
-> &nbsp; `logman -ets query | findstr WPR`<br/>
-> List the technical details of a particular ETW logging session:<br/>
-> &nbsp; `logman -ets query "<Name of Session>"`<br/>
-> List ETW logging sessions via User Interface:<br/>
-> &nbsp; &nbsp;Run: PerfMon.msc<br/>
-> &nbsp; &nbsp;Data Collector Sets > Event Trace Sessions > _dbl-click a session_<br/>
-> Or via [PowerShell](https://learn.microsoft.com/en-us/powershell/module/eventtracingmanagement/) (v5.1+):<br/>
-> &nbsp; `Get-ETWTraceSession -Name *`<br/>
-> For additional detail, run with Admin privilege:<br/>
-> &nbsp; `xperf -Loggers | findstr -v Flags`<br/>
-> &nbsp; `xperf -LoggersWithNames`
->
-> _XPerf.exe is usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [ADK](https://aka.ms/adk)'s Windows Performance Toolkit._
+> See: [List AutoLogger Entries](ETW-Encyclopedia#list_autologgers)<br/>
+> See: [List Running ETW Logging Sessions](ETW-Encyclopedia#list_autologgers)
 
 <br/>
 
