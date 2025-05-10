@@ -179,7 +179,7 @@ _Under Construction_
     - Resource Analysis: CPU Usage (etc.)
     - _Start ...and follow the directions._
 
-  WPA &lt;filename&gt;.etl
+  Finally, choose: Open in WPA
 
 - On/Off Capture Transition Tool (XBootMgr)<br/>
   &nbsp; &nbsp; `xbootmgr -trace boot -traceflags base+latency+dispatcher -stackwalk profile+cswitch+readythread`<br/>
@@ -200,4 +200,4 @@ _Under Construction_
     - Resource Analysis: CPU Usage (etc.)
     - _Start ...and follow the directions._
 
-  WPA &lt;filename&gt;.etl
+  Finally, choose: Open in WPA
