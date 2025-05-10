@@ -31,7 +31,7 @@ _Details of a specific ETW provider:_ `wevtutil gp <Name of Provider>`
 
 > [!Note]
 > Certain applications make available many additional ETW **Event Providers** by way of [TraceLogging](https://learn.microsoft.com/en-us/windows/win32/tracelogging/trace-logging-portal).
-> These are discovered via documentation.
+> These are discovered via documentation.  See: [Windows Tracing Mechanisms](ETW-Encyclopedia#tracing_mechanisms)
 
 <a name="envvar"/>
 
@@ -50,11 +50,8 @@ Format: `Name|GUID : KeywordFlags : Level : Stack` (_with additional definitions
 **Interpretation:** Add 3 ETW providers: TCPIP + RPC with stackwalk + Winsock-AFD, keyword 0x00A4, level 4, with stackwalk
 
 > [!NOTE]
-> MSO-Scripts uses the **WPT_XPERF** environment variable to automatically create a [WPR Recording Profile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profiles):
-> `WPR_XPERF_Profile.wprp`<br/>
-> You can run a script with -verbose to see how it is used:<br/>
-> `TraceCPU Start -Lean -Loop -Verbose`<br/>
-> `TraceCPU Cancel`<br/>
+> MSO-Scripts uses the **WPT_XPERF** environment variable to automatically create a [WPR Recording Profile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profiles): `WPR_XPERF_Profile.wprp`<br/>
+> See: [Create a Custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/ETW-Encyclopedia#custom_profile:~:text=TraceCPU%20Start)
 
 #### **<u>WPT_WPRP</u>** = _a list of [WPR Recording Profiles](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profiles); semicolon-separated, in any of these formats:_
 * Full path with profile name: `c:\MyProfiles\MyProfile.wprp!ProfileName`<br/>
