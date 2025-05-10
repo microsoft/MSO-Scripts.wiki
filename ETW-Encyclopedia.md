@@ -1,6 +1,8 @@
 The [MSO-Scripts script-set](https://github.com/microsoft/MSO-Scripts) aims to provide simple command-line tools which harness the power of
 [Event Tracing for Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-) (ETW) without requiring deep technical knowledge. Yet, for completeness, we present here an annotated collection of the many tools and techniques for making use of ETW.
 
+<a name="tracing_mechanisms" />
+
 ## Windows Tracing Mechanisms ##
 - [**Classic/MOF**](https://learn.microsoft.com/en-us/windows/win32/etw/event-tracing-mof-classes): Binary format for logging Kernel events.
 - [**Manifested ETW**](https://learn.microsoft.com/en-us/windows/win32/wes/writing-an-instrumentation-manifest): Extensible logging format described by a manifest from a module resource and registered with the system.
@@ -11,6 +13,8 @@ The [MSO-Scripts script-set](https://github.com/microsoft/MSO-Scripts) aims to p
 See also: 
 - [Writing Events](https://learn.microsoft.com/en-us/windows/win32/etw/writing-events)
 - [About Event Tracing - Providers](https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing#providers)
+
+<a name="controllers" />
 
 ## ETW Tracing Controllers ##
 - **Windows Performance Recorder** (WPR): [a command line tool](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) built into Windows 10/11+
@@ -27,6 +31,8 @@ See Also:
 - [Tools for Software Tracing](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/tools-for-software-tracing)
 - [Choosing among VS Profiler, Windows Performance Toolkit, and PerfView](https://learn.microsoft.com/en-us/windows/apps/performance/choose-between-tools)
 
+<a name="viewers" />
+
 ## ETW Trace Log Viewers ##
 - **Windows Performance Analyzer** (WPA): [the modern tool](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/) for analyzing ETW traces via charts and pivotable data tables.
 - **PerfView**: [an open-source tool](https://aka.ms/PerfView) for collecting and viewing both time and memory performance data.
@@ -34,6 +40,8 @@ See Also:
 - **TraceView**: [Displays formatted trace messages](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview) from real-time [trace sessions](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-session) and [trace logs](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-log).
 - Message Analyzer (_Deprecated_): [Open a wide variety of log file types.](https://learn.microsoft.com/en-us/shows/taste-of-premier/messageanalyzer)
 - XPerfView (_Obsolete_)
+
+<a name="list_providers" />
 
 ## List Registered ETW Providers ##
 - **Windows Performance Recorder:**<br/>
@@ -49,6 +57,8 @@ See Also:
 - **RegEdit:**<br/>
   `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\WINEVT\Publishers`
 
+<a name="detail_providers" />
+
 ## Detail a Particular ETW Provider ##
 - **LogMan:**<br/>
   `LogMan Providers <Provider Name>`
@@ -56,6 +66,8 @@ See Also:
   `WEvtUtil GP <Provider Name>`
 - **PowerShell:**<br/>
   `Get-NetEventProvider -ShowInstalled <Provider Name> | Select-Object -Property *`
+
+<a name="list_sessions" />
 
 ## List Running ETW Logging Sessions† ##
 - User Interface:<br/>
@@ -72,6 +84,8 @@ See Also:
 
 † _Administrator Privilege Required_
 
+<a name="detail_sessions" />
+
 ## Detail a Particular ETW Logging Session† ##
 - User Interace:<br/>
   PerfMon (_above_) gives the most detailed info on ETW Logging Sessions.
@@ -81,6 +95,8 @@ See Also:
   `Get-ETWTraceSession -Name "<Session Name>" | Select-Object -Property *`
 - XPerf:<br/>
   `xperf -LoggersWithNames "<Session Name>"`
+
+<a name="list_autologgers" />
 
 ## List [AutoLogger](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) Entries† ##
 - User Interface:<br/>
@@ -93,17 +109,23 @@ See Also:
 
 _AutoLogger entries are disabled when: Start=0_
 
+<a name="detail_autologgers" />
+
 ## Detail a Particular AutoLogger Entry† ##
 - User Interace:<br/>
   PerfMon (_above_) gives the most detailed info on AutoLogger entries.
 - PowerShell (v5.1+):<br/>
   `Get-AutoLoggerConfig "<Config Name>" | Select-Object -Property *`
 
+<a name="enable_autologgers" />
+
 ## Enable/Disable a Particular AutoLogger Entry† ##
 - PowerShell (v5.1+):<br/>
   `Set-AutoLoggerConfig -Name "<Config Name>" -Start 1 or 0`
 
 _The AutoLogger Start state may be regularly re/set by its originating service._
+
+<a name="custom_profile" />
 
 ## Create a Custom Windows Recording Profile (.WPRP file) ##
 - Create a Recording Profile from scratch.
