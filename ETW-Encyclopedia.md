@@ -171,10 +171,19 @@ _Under Construction_
   &nbsp; &nbsp; `wpa $Env:TEMP\Trace-CPU.Boot.etl`
 
 - Windows Performance Recorder UI (WPRUI)<br/>
-  Run: wprui > More Options > Choose: Performance Scenario = Restart (1 iteration), and follow the directions.
+  Run: wprui > More Options > Choose:
+    - Performance Scenario = Boot
+    - Detail Level = Verbose (or Light)
+    - Logging Mode = File
+    - Number of Iterations = 1
+    - Resource Analysis: CPU Usage (etc.)
+    - _Start ...and follow the directions._
+
+  WPA &lt;filename&gt;.etl
 
 - On/Off Capture Transition Tool (XBootMgr)<br/>
-  &nbsp; &nbsp; `xbootmgr -trace boot -traceflags base+latency+dispatcher -stackwalk profile+cswitch+readythread -notraceflagsinfilename -postbootdelay 10`
+  &nbsp; &nbsp; `xbootmgr -trace boot -traceflags base+latency+dispatcher -stackwalk profile+cswitch+readythread`<br/>
+  &nbsp; &nbsp; &nbsp; &nbsp; `-notraceflagsinfilename -postbootdelay 10`
   
 
 <a name="shut-down" />
@@ -183,5 +192,12 @@ _Under Construction_
 _Under Construction_
 
 - Windows Performance Recorder UI (WPRUI)<br/>
-  Run: wprui > More Options > Choose: Performance Scenario = Shutdown (1 iteration), and follow the directions.
+  Run: wprui > More Options > Choose:
+    - Performance Scenario = Shutdown
+    - Detail Level = Verbose (or Light)
+    - Logging Mode = File
+    - Number of Iterations = 1
+    - Resource Analysis: CPU Usage (etc.)
+    - _Start ...and follow the directions._
 
+  WPA &lt;filename&gt;.etl
