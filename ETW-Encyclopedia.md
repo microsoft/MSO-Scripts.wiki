@@ -18,7 +18,7 @@ See also:
 
 ## ETW Tracing Controllers ##
 - **Windows Performance Recorder** (WPR): [a command line tool](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) built into Windows 10/11+
-- **Windows Performance Recorder UI** (WPRUI): [a User Interface version](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/introduction-to-wpr#wpr-command-line-and-user-interface) of WPR
+- **Windows Performance Recorder UI** (WPRUI): [a User Interface version](https://devblogs.microsoft.com/performance-diagnostics/wpr-intro/#:~:text=Installation) of WPR
 - **XPerf.exe:** [an older command-line tool](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/xperf/detailed-walkthrough), usually adjacent to [WPA](https://apps.microsoft.com/detail/9n0w1b2bxgnz), or it's in the [Windows Performance Toolkit](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/).
 - **PerfView**: [an open-source tool](https://aka.ms/PerfView) for collecting and viewing both time and memory performance data.
 - **PowerShell** (v5.1+): [Event Tracing Management](https://learn.microsoft.com/en-us/powershell/module/eventtracingmanagement/)
@@ -153,3 +153,35 @@ _The AutoLogger Start state may be regularly re/set by its originating service._
 - Export (and modify) a Recording Profile [built into WPR](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/built-in-recording-profiles) with: [-ExportProfile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#exportprofile)<br/>
   &nbsp; &nbsp; `WPR -Profiles`<br/>
   &nbsp; &nbsp; `WPR -ExportProfile CPU.Verbose <path>\MyCPU.wprp -FileMode`
+
+<a name="start-up" />
+
+## Trace Windows Start-up ##
+_Under Construction_
+- [MSO-Scripts](Analyze-Windows-Boot#quickstart)<br/>
+  &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Start -Boot`<br/>
+  &nbsp; &nbsp; `shutdown -r -t 0`<br/>
+  &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Stop -Boot`<br/>
+  &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU View`
+
+- Windows Performance Recorder (WPR) with Built-in Recording Profile<br/>
+  &nbsp; &nbsp; `wpr -BootTrace -AddBoot CPU.Verbose -FileMode -InstanceName Trace-CPU.Boot`<br/>
+  &nbsp; &nbsp; `shutdown -r -t 0`<br/>
+  &nbsp; &nbsp; `wpr -BootTrace -StopBoot "$Env:TEMP\Trace-CPU.Boot.etl" -InstanceName Trace-CPU.Boot`<br/>
+  &nbsp; &nbsp; `wpa $Env:TEMP\Trace-CPU.Boot.etl`
+
+- Windows Performance Recorder UI (WPRUI)<br/>
+  Run: wprui > More Options > Choose: Performance Scenario = Restart (1 iteration), and follow the directions.
+
+- On/Off Capture Transition Tool (XBootMgr)<br/>
+  &nbsp; &nbsp; `xbootmgr -trace boot -traceflags base+latency+dispatcher -stackwalk profile+cswitch+readythread -notraceflagsinfilename -postbootdelay 10`
+  
+
+<a name="shut-down" />
+
+## Trace Windows Shut-down ##
+_Under Construction_
+
+- Windows Performance Recorder UI (WPRUI)<br/>
+  Run: wprui > More Options > Choose: Performance Scenario = Shutdown (1 iteration), and follow the directions.
+
