@@ -114,11 +114,11 @@ _The AutoLogger Start state may be regularly re/set by its originating service._
   &nbsp; &nbsp; _MSO-Scripts_\\`WPRP\`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`BETA\WPRP\`
 
-- Create a [custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/Customize-Tracing#envvar) _in PowerShell_:<br/>
+- Create a custom Recording Profile using ['XPerf -on' notation](Customize-Tracing#envvar) _in PowerShell_:<br/>
   &nbsp; &nbsp; `$Env:WPT_PATH="$Env:LocalAppData\MSO-Scripts"`<br/>
   &nbsp; &nbsp; `$Env:WPT_XPERF="Microsoft-Windows-TCPIP + e53c6823-7bb8-44bb-90dc-3f86090d48a6:0x00A4:4:Stack"`<br/>
   &nbsp; &nbsp; `cd `_MSO-Scripts\\_<br/>
-  &nbsp; &nbsp; `& { . .\Include.ps1; $script:TracePath=$Env:WPT_PATH; $(WPRPFromProviderString $Env:WPT_XPERF) }`<br/>
+  &nbsp; &nbsp; `& { . .\Include.ps1; WPRPFromProviderString $Env:WPT_XPERF }`<br/>
   &nbsp; &nbsp; _Find the custom Recording Profile ! Profile_Name at:_ `$Env:WPT_PATH\WPR_XPERF_Profile.wprp ! AUX_Profile`
 
 - Let MSO-Scripts create a [custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/Customize-Tracing#envvar) (_in PowerShell syntax, Admin Privilege_):<br/>
