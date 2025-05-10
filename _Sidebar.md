@@ -34,3 +34,4 @@
  **• [CPU Monitor Counters](Customize-Tracing#pmu)**<br/>
  **• [More Performance Resources](Customize-Tracing#resources)**
 ### [[Troubleshooting]] ###
+### [ETW Encyclopedia](ETW-Encyclopedia) ###
