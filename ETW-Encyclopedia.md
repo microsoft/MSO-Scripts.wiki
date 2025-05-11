@@ -157,7 +157,6 @@ _The AutoLogger Start state may be regularly re/set by its originating service._
 <a name="start-up" />
 
 ## Trace Windows Start-up ##
-_Under Construction_
 - [MSO-Scripts](Analyze-Windows-Boot#quickstart)<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Start -Boot`<br/>
   &nbsp; &nbsp; `shutdown -r -t 0`<br/>
@@ -193,8 +192,6 @@ _Under Construction_
 <a name="shut-down" />
 
 ## Trace Windows Shut-down ##
-_Under Construction_
-
 - [MSO-Scripts](Analyze-Windows-Boot#shutdown)‡<br/>
   &nbsp; &nbsp; `$Env:WPT_Mode=Shutdown`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Start`<br/>
