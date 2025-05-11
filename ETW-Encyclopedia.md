@@ -231,5 +231,5 @@ _Commands herein use PowerShell format._
 > PowerShell: `$Env:TEMP`<br/>
 > CMD Window: `%TEMP%`
 > 
-> PowerShell: &nbsp; `$Env:WPT_Mode=Shutdown`<br/>
+> PowerShell: &nbsp; `$Env:WPT_Mode="Shutdown"`<br/>
 > CMD Window: `set WPT_Mode=Shutdown`
