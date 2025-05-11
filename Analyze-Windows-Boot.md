@@ -88,7 +88,8 @@ You can further customize what ETW data providers MSO-Scripts enables. See: [Cus
 > Likewise for the other Trace* scripts, or if you are using [the raw WPR commands](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/): `-BootTrace, -AddBoot, -StopBoot, -CancelBoot`
 >
 > See: [List AutoLogger Entries](ETW-Encyclopedia#list_autologgers)<br/>
-> See: [List Running ETW Logging Sessions](ETW-Encyclopedia#list_sessions)
+> See: [List Running ETW Logging Sessions](ETW-Encyclopedia#list_sessions)<br/>
+> See: [Alternate Ways to Trace Windows Start-up](ETW-Encyclopedia#start-up)
 
 <br/>
 
@@ -178,28 +179,19 @@ You can use the [WPA View Editor](https://learn.microsoft.com/en-us/windows-hard
 
 ## <u>Analyze System Shutdown</u> ##
 
-Here are three ways to capture a trace during Windows Shutdown:
+How to use MSO-Scripts to capture a trace during Windows Shutdown:
+- Within a CMD/PowerShell/Terminal (Administrator) window:<br/>
+  Set the environment variable **WPT_Mode:** `$Env:WPT_Mode=Shutdown` or `set WPT_Mode=Shutdown`<br/>
+- Run (for example): `TraceCPU Start -Lite`<br/>
+  _It should report: "WPT_Mode: Able to trace System Shutdown."_<br/>
+- Restart Windows manually, or run: `Shutdown -r -t 0`
 
-1. Use MSO-Scripts with any Trace script:<br/>
-   a. Within a CMD/PowerShell/Terminal (Administrator) window:<br/>
-   Set the environment variable **WPT_Mode:** `set WPT_Mode=Shutdown` OR `$Env:WPT_Mode=Shutdown`<br/>
-   b. Run (for example): `TraceCPU Start -Lite`<br/>
-   _It should report: "WPT_Mode: Able to trace System Shutdown."_<br/>
-   c. Restart Windows manually, or run: `Shutdown -r -t 0`<br/>
-   _Back in a CMD/PowerShell/Terminal (Admin) window:_<br/>
-   d. Run: `TraceCPU Stop`<br/>
-   e. View the final trace: `TraceCPU View`<br/>
-   <br/>
-2. OR: Use WPR directly:<br/>
-   a. Run in a CMD/PowerShell/Terminal (Administrator) window:<br/>
-   &nbsp; &nbsp; `WPR -Start <WPR_Profile>.wprp!<Profile> -Shutdown -FileMode -RecordTempTo <TempPath> -InstanceName Shutdown`<br/>
-   b. Restart Windows manually, or run: `Shutdown -r -t 0`<br/>
-   c. Back in a CMD/PowerShell/Terminal (Admin) window, Run:<br/>
-   &nbsp; &nbsp; `WPR -Stop "<TracePath>\Shutdown.etl" -InstanceName Shutdown`<br/>
-   d. View the final trace:<br/>
-   &nbsp; &nbsp; `WPA "<TracePath>\Shutdown.etl"`<br/>
-   <br/>
-3. OR: Run [WPRUI](https://devblogs.microsoft.com/performance-diagnostics/wpr-intro/#:~:text=Installation) > More Options > Choose: Performance Scenario = Shutdown (1 iteration), and follow the directions.<br/>
+_Back in a CMD/PowerShell/Terminal (Admin) window:_<br/>
+- Run: `TraceCPU Stop`<br/>
+- View the final trace: `TraceCPU View`<br/>
+
+See: [Alternate Ways to Trace Windows Shutdown](ETW-Encyclopedia#shut-down)
+
 <br/>
 
 > [!NOTE]
