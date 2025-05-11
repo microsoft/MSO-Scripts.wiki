@@ -182,7 +182,10 @@ _Under Construction_
 
 - On/Off Capture Transition Tool (XBootMgr)<br/>
   &nbsp; &nbsp; `xbootmgr -trace boot -traceflags base+latency+dispatcher -stackwalk profile+cswitch+readythread`<br/>
-  &nbsp; &nbsp; &nbsp; &nbsp; `-notraceflagsinfilename -postbootdelay 10`
+  &nbsp; &nbsp; &nbsp; &nbsp; `-notraceflagsinfilename -postbootdelay 10 -resultpath $Env:TEMP`
+
+  List available Kernel Flags / Groups (for -traceflags):<br/>
+  &nbsp; &nbsp; `xperf -providers K`
   
 <a name="shut-down" />
 
@@ -214,4 +217,7 @@ _Under Construction_
 
 - On/Off Capture Transition Tool (XBootMgr)<br/>
   &nbsp; &nbsp; `xbootmgr -trace shutdown -traceflags base+latency+dispatcher -stackwalk profile+cswitch+readythread`<br/>
-  &nbsp; &nbsp; &nbsp; &nbsp; `-notraceflagsinfilename -noprepreboot`
+  &nbsp; &nbsp; &nbsp; &nbsp; `-notraceflagsinfilename -noprepreboot -resultpath $Env:TEMP`
+
+  List available Kernel Flags / Groups (for -traceflags):<br/>
+  &nbsp; &nbsp; `xperf -providers K`
