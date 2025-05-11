@@ -167,7 +167,7 @@ _The AutoLogger Start state may be regularly re/set by its originating service._
   &nbsp; &nbsp; `wpr -BootTrace -AddBoot CPU.Verbose -FileMode -InstanceName Trace-CPU.Boot`<br/>
   &nbsp; &nbsp; `shutdown -r -t 0`<br/>
   &nbsp; &nbsp; `wpr -BootTrace -StopBoot "$Env:TEMP\Trace-CPU.Boot.etl" -InstanceName Trace-CPU.Boot`<br/>
-  &nbsp; &nbsp; `wpa $Env:TEMP\Trace-CPU.Boot.etl`
+  &nbsp; &nbsp; `wpa "$Env:TEMP\Trace-CPU.Boot.etl"`
 
 - Windows Performance Recorder UI (WPRUI)<br/>
   Run: wprui > More Options > Choose:
@@ -187,13 +187,13 @@ _The AutoLogger Start state may be regularly re/set by its originating service._
   &nbsp; &nbsp; `xperf -providers K`
 
   Finally, open in WPA:<br/>
-  &nbsp; &nbsp; `wpa $Env:TEMP\boot_1.etl`
+  &nbsp; &nbsp; `wpa "$Env:TEMP\boot_1.etl"`
   
 <a name="shut-down" />
 
 ## Trace Windows Shut-down ##
 - [MSO-Scripts](Analyze-Windows-Boot#shutdown)‡<br/>
-  &nbsp; &nbsp; `$Env:WPT_Mode=Shutdown`<br/>
+  &nbsp; &nbsp; `$Env:WPT_Mode="Shutdown"` or `set WPT_Mode=Shutdown`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Start`<br/>
   &nbsp; &nbsp; `shutdown -r -t 0`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Stop`<br/>
@@ -203,7 +203,7 @@ _The AutoLogger Start state may be regularly re/set by its originating service._
   &nbsp; &nbsp; `wpr -Start CPU.Verbose -Shutdown -FileMode -InstanceName Trace-CPU.Shutdown`<br/>
   &nbsp; &nbsp; `shutdown -r -t 0`<br/>
   &nbsp; &nbsp; `wpr -Stop "$Env:TEMP\Trace-CPU.Shutdown.etl" -InstanceName Trace-CPU.Shutdown`<br/>
-  &nbsp; &nbsp; `wpa $Env:TEMP\Trace-CPU.Shutdown.etl`
+  &nbsp; &nbsp; `wpa "$Env:TEMP\Trace-CPU.Shutdown.etl"`
 
 - Windows Performance Recorder UI (WPRUI)<br/>
   Run: wprui > More Options > Choose:
@@ -223,13 +223,13 @@ _The AutoLogger Start state may be regularly re/set by its originating service._
   &nbsp; &nbsp; `xperf -providers K`
 
   Finally, open in WPA:<br/>
-  &nbsp; &nbsp; `wpa $Env:TEMP\shutdown_1.etl`
+  &nbsp; &nbsp; `wpa "$Env:TEMP\shutdown_1.etl"`
 
 ### ‡ A Note on Environment Variables ###
 _Commands herein use PowerShell format._
 
 > PowerShell: `$Env:TEMP`<br/>
-> CMD Window: `%TEMP%`
+> CMD Window: `"%TEMP%"`
 > 
 > PowerShell: &nbsp; `$Env:WPT_Mode="Shutdown"`<br/>
 > CMD Window: `set WPT_Mode=Shutdown`
