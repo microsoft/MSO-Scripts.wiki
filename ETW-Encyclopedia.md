@@ -136,14 +136,14 @@ _The AutoLogger Start state may be regularly re/set by its originating service._
   &nbsp; &nbsp; _MSO-Scripts_\\`WPRP\`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`BETA\WPRP\`
 
-- Create a custom Recording Profile using ['XPerf -on' notation](Customize-Tracing#envvar) _in PowerShell_:<br/>
+- Create a custom Recording Profile using ['XPerf -on' notation](Customize-Tracing#envvar) _in PowerShell_‡:<br/>
   &nbsp; &nbsp; `$Env:WPT_PATH="$Env:LocalAppData\MSO-Scripts"`<br/>
   &nbsp; &nbsp; `$Env:WPT_XPERF="Microsoft-Windows-TCPIP + e53c6823-7bb8-44bb-90dc-3f86090d48a6:0x00A4:4:Stack"`<br/>
   &nbsp; &nbsp; `cd `_MSO-Scripts\\_<br/>
   &nbsp; &nbsp; `& { . .\Include.ps1; WPRPFromProviderString $Env:WPT_XPERF }`<br/>
   &nbsp; &nbsp; _Find the custom Recording Profile ! Profile_Name at:_ `$Env:WPT_PATH\WPR_XPERF_Profile.wprp ! AUX_Profile`
 
-- Let MSO-Scripts create a [custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/Customize-Tracing#envvar) (_in PowerShell syntax, Admin Privilege_):<br/>
+- Let MSO-Scripts create a [custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/Customize-Tracing#envvar) (_in PowerShell syntax‡, Admin Privilege_):<br/>
   &nbsp; &nbsp; `$Env:WPT_PATH="$Env:LocalAppData\MSO-Scripts"`<br/>
   &nbsp; &nbsp; `$Env:WPT_XPERF="Microsoft-Windows-TCPIP + e53c6823-7bb8-44bb-90dc-3f86090d48a6:0x00A4:4:Stack"`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Start -Lean -Loop -Verbose`<br/>
@@ -164,7 +164,7 @@ _Under Construction_
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Stop -Boot`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU View`
 
-- Windows Performance Recorder (WPR) with Built-in Recording Profile<br/>
+- Windows Performance Recorder (WPR) with Built-in Recording Profile‡<br/>
   &nbsp; &nbsp; `wpr -BootTrace -AddBoot CPU.Verbose -FileMode -InstanceName Trace-CPU.Boot`<br/>
   &nbsp; &nbsp; `shutdown -r -t 0`<br/>
   &nbsp; &nbsp; `wpr -BootTrace -StopBoot "$Env:TEMP\Trace-CPU.Boot.etl" -InstanceName Trace-CPU.Boot`<br/>
@@ -180,26 +180,29 @@ _Under Construction_
     - _Start ...and follow the directions._
     - _Finally, choose: Open in WPA_
 
-- On/Off Capture Transition Tool (XBootMgr)<br/>
+- On/Off Capture Transition Tool (XBootMgr)‡<br/>
   &nbsp; &nbsp; `xbootmgr -trace boot -traceflags base+latency+dispatcher -stackwalk profile+cswitch+readythread`<br/>
   &nbsp; &nbsp; &nbsp; &nbsp; `-notraceflagsinfilename -postbootdelay 10 -resultpath $Env:TEMP`
 
   List available Kernel Flags / Groups (for -traceflags):<br/>
   &nbsp; &nbsp; `xperf -providers K`
+
+  Finally, open in WPA:<br/>
+  &nbsp; &nbsp; `wpa $Env:TEMP\boot_1.etl`
   
 <a name="shut-down" />
 
 ## Trace Windows Shut-down ##
 _Under Construction_
 
-- [MSO-Scripts](Analyze-Windows-Boot#shutdown)<br/>
-  &nbsp; &nbsp; `set WPT_Mode=Shutdown` OR `$Env:WPT_Mode=Shutdown`<br/>
+- [MSO-Scripts](Analyze-Windows-Boot#shutdown)‡<br/>
+  &nbsp; &nbsp; `$Env:WPT_Mode=Shutdown`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Start`<br/>
   &nbsp; &nbsp; `shutdown -r -t 0`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Stop`<br/>
   &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU View`
 
-- Windows Performance Recorder (WPR) with Built-in Recording Profile<br/>
+- Windows Performance Recorder (WPR) with Built-in Recording Profile‡<br/>
   &nbsp; &nbsp; `wpr -Start CPU.Verbose -Shutdown -FileMode -InstanceName Trace-CPU.Shutdown`<br/>
   &nbsp; &nbsp; `shutdown -r -t 0`<br/>
   &nbsp; &nbsp; `wpr -Stop "$Env:TEMP\Trace-CPU.Shutdown.etl" -InstanceName Trace-CPU.Shutdown`<br/>
@@ -215,9 +218,21 @@ _Under Construction_
     - _Start ...and follow the directions._
     - _Finally, choose: Open in WPA_
 
-- On/Off Capture Transition Tool (XBootMgr)<br/>
+- On/Off Capture Transition Tool (XBootMgr)‡<br/>
   &nbsp; &nbsp; `xbootmgr -trace shutdown -traceflags base+latency+dispatcher -stackwalk profile+cswitch+readythread`<br/>
   &nbsp; &nbsp; &nbsp; &nbsp; `-notraceflagsinfilename -noprepreboot -resultpath $Env:TEMP`
 
   List available Kernel Flags / Groups (for -traceflags):<br/>
   &nbsp; &nbsp; `xperf -providers K`
+
+  Finally, open in WPA:<br/>
+  &nbsp; &nbsp; `wpa $Env:TEMP\shutdown_1.etl`
+
+### ‡ A Note on Environment Variables ###
+_Commands herein use PowerShell format._
+
+> PowerShell: `$Env:TEMP`<br/>
+> CMD Window: `%TEMP%`
+> 
+> PowerShell: &nbsp; `$Env:WPT_Mode=Shutdown`<br/>
+> CMD Window: `set WPT_Mode=Shutdown`
