@@ -178,18 +178,29 @@ _Under Construction_
     - Number of Iterations = 1
     - Resource Analysis: CPU Usage (etc.)
     - _Start ...and follow the directions._
-
-  Finally, choose: Open in WPA
+    - _Finally, choose: Open in WPA_
 
 - On/Off Capture Transition Tool (XBootMgr)<br/>
   &nbsp; &nbsp; `xbootmgr -trace boot -traceflags base+latency+dispatcher -stackwalk profile+cswitch+readythread`<br/>
   &nbsp; &nbsp; &nbsp; &nbsp; `-notraceflagsinfilename -postbootdelay 10`
   
-
 <a name="shut-down" />
 
 ## Trace Windows Shut-down ##
 _Under Construction_
+
+- [MSO-Scripts](Analyze-Windows-Boot#shutdown)<br/>
+  &nbsp; &nbsp; `set WPT_Mode=Shutdown` OR `$Env:WPT_Mode=Shutdown`<br/>
+  &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Start`<br/>
+  &nbsp; &nbsp; `shutdown -r -t 0`<br/>
+  &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU Stop`<br/>
+  &nbsp; &nbsp; _MSO-Scripts_\\`TraceCPU View`
+
+- Windows Performance Recorder (WPR) with Built-in Recording Profile<br/>
+  &nbsp; &nbsp; `wpr -Start CPU.Verbose -Shutdown -FileMode -InstanceName Trace-CPU.Shutdown`<br/>
+  &nbsp; &nbsp; `shutdown -r -t 0`<br/>
+  &nbsp; &nbsp; `wpr -Stop "$Env:TEMP\Trace-CPU.Shutdown.etl" -InstanceName Trace-CPU.Shutdown`<br/>
+  &nbsp; &nbsp; `wpa $Env:TEMP\Trace-CPU.Shutdown.etl`
 
 - Windows Performance Recorder UI (WPRUI)<br/>
   Run: wprui > More Options > Choose:
@@ -199,5 +210,8 @@ _Under Construction_
     - Number of Iterations = 1
     - Resource Analysis: CPU Usage (etc.)
     - _Start ...and follow the directions._
+    - _Finally, choose: Open in WPA_
 
-  Finally, choose: Open in WPA
+- On/Off Capture Transition Tool (XBootMgr)<br/>
+  &nbsp; &nbsp; `xbootmgr -trace shutdown -traceflags base+latency+dispatcher -stackwalk profile+cswitch+readythread`<br/>
+  &nbsp; &nbsp; &nbsp; &nbsp; `-notraceflagsinfilename -noprepreboot`
