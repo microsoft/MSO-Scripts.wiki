@@ -31,3 +31,18 @@ Microsoft-Windows-Eventlog
 
 Hidden Treasure Intrusion Detection with ETW: [Part 1](https://learn.microsoft.com/en-us/archive/blogs/office365security/hidden-treasure-intrusion-detection-with-etw-part-1) &amp; [Part 2](https://learn.microsoft.com/en-us/archive/blogs/office365security/hidden-treasure-intrusion-detection-with-etw-part-2)
 
+# Outline #
+
+- Key ETW Providers for Reliability and Security
+
+- How to Create Your Own Automatic Data Logger (without straining system resources)
+
+- How to Examine the Data (even after a system hang or crash)
+
+- Built-in, Automatic Data Loggers
+  - How to determine what data they log
+  - How to view the data they log
+    - Flush the log
+    - Merge the log
+    - What data is needed by WPA
+    - Alternatives to WPA
