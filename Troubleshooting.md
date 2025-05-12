@@ -45,7 +45,7 @@ See the TIP below:
 >
 > **To analyze precisely which events are getting dropped:**
 > 1. Create this environment variable in CMD: `set WPT_XPERF=Microsoft-Windows-Kernel-EventTracing`<br/>
-  OR PowerShell: `$Env:WPT_XPERF=Microsoft-Windows-Kernel-EventTracing`<br/>
+  OR PowerShell: `$Env:WPT_XPERF="Microsoft-Windows-Kernel-EventTracing"`<br/>
 > 2. Use MSO-Scripts (TraceCPU, etc.) to create a trace, and open/view it in WPA, as usual.<br/>
 > 3. Profiles > Apply > Browse Catalog... > _DiagnoseDroppedEvents.wpaProfile_ > Open<br/>
 > _This lists the session name with the lost events, their GUIDs, Event IDs, status codes, etc._
@@ -61,6 +61,8 @@ See the TIP below:
   &nbsp; `<EventCollector Id=... > <Buffers Value="32"/> </EventCollector>`<br/>
   (_Each buffer is configured to consume 1024 KB = 1 MB of memory._)<br/>
 > 3. Repeat the above steps until you've (mostly) eliminated the lost events.
+>
+> _Events when throw an exception (or some other error) while being collected are counted as "lost."_
 
 ### See Also: ###
 - [WPR - How to Avoid Lost Events](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-how-to-topics#avoid-lost-events)
