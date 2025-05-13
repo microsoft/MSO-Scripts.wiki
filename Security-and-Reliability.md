@@ -7,11 +7,11 @@
 
 ## Key ETW Providers ##
 
-Microsoft-Windows-Security-Auditing
+- Microsoft-Windows-Security-Auditing &nbsp; [_reference_](https://gist.github.com/andrewkroh/cf48e95aa2f80f33484126e421f888ba)
 
-Microsoft-Windows-Eventlog
+- Microsoft-Windows-Eventlog
 
-...
+  ...
 
 ## Topic ##
 
@@ -23,13 +23,19 @@ Microsoft-Windows-Eventlog
 
 - [Threat Hunting with ETW Events](https://medium.com/threat-hunters-forge/threat-hunting-with-etw-events-and-helk-part-1-installing-silketw-6eb74815e4a0) _not Microsoft_
 
+- Uncovering Windows Events [Part 1](https://jsecurity101.medium.com/uncovering-window-security-events-ab72e1ec745c) [Part 2](https://jsecurity101.medium.com/uncovering-window-security-events-8c11a9dcdf34) [Part 3](https://jsecurity101.medium.com/uncovering-windows-events-b4b9db7eac54) (_Not MS_)
+
+- [The Windows Security Log Revealed](https://www.ultimatewindowssecurity.com/securitylog/book/default.aspx) (_Not MS_)
+
 ## Commentary ##
 
-## Reference ##
+## Reference (MS) ##
 
-[New Security Capabilities in ETW](https://techcommunity.microsoft.com/blog/windows-itpro-blog/new-security-capabilities-in-event-tracing-for-windows/3949941)
+- [New Security Capabilities in ETW](https://techcommunity.microsoft.com/blog/windows-itpro-blog/new-security-capabilities-in-event-tracing-for-windows/3949941)
 
-Hidden Treasure Intrusion Detection with ETW: [Part 1](https://learn.microsoft.com/en-us/archive/blogs/office365security/hidden-treasure-intrusion-detection-with-etw-part-1) &amp; [Part 2](https://learn.microsoft.com/en-us/archive/blogs/office365security/hidden-treasure-intrusion-detection-with-etw-part-2)
+- Hidden Treasure Intrusion Detection with ETW: [Part 1](https://learn.microsoft.com/en-us/archive/blogs/office365security/hidden-treasure-intrusion-detection-with-etw-part-1) &amp; [Part 2](https://learn.microsoft.com/en-us/archive/blogs/office365security/hidden-treasure-intrusion-detection-with-etw-part-2)
+
+- [Advanced Security Auditing FAQ](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/advanced-security-auditing-faq)
 
 # Outline #
 
