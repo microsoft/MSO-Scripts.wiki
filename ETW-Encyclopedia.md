@@ -125,6 +125,8 @@ _AutoLogger entries are disabled when: Start=0_
 
 _The AutoLogger Start state may be regularly re/set by its originating service._
 
+See: [Configuring and Starting an AutoLogger Session](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session)
+
 <a name="custom_profile" />
 
 ## Create a Custom Windows Recording Profile (.WPRP file) ##
@@ -188,7 +190,11 @@ _The AutoLogger Start state may be regularly re/set by its originating service._
 
   Finally, open in WPA:<br/>
   &nbsp; &nbsp; `wpa "$Env:TEMP\boot_1.etl"`
-  
+
+See: [Setting Up an AutoLogger with WPR](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/)
+
+See: [Track Driver Footprint and Dynamic Allocations During Boot](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-3)
+
 <a name="shut-down" />
 
 ## Trace Windows Shut-down ##
