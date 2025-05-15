@@ -11,7 +11,7 @@ The [MSO-Scripts script-set](https://github.com/microsoft/MSO-Scripts) aims to p
 - [**Windows Management Infrastructure** (WMI) Event Tracing](https://learn.microsoft.com/en-us/windows/win32/wmisdk/tracing-wmi-activity): ETW-based replacement for WMI log files.
 
 See also: 
-- [Writing Events](https://learn.microsoft.com/en-us/windows/win32/etw/writing-events)
+- [Instrumenting Your Code with ETW](https://learn.microsoft.com/en-us/windows-hardware/test/weg/instrumenting-your-code-with-etw)
 - [About Event Tracing - Providers](https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing#providers)
 
 <a name="controllers" />
@@ -40,6 +40,8 @@ See Also:
 - **TraceView**: [Displays formatted trace messages](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/traceview) from real-time [trace sessions](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-session) and [trace logs](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/trace-log).
 - Message Analyzer (_Deprecated_): [Open a wide variety of log file types.](https://learn.microsoft.com/en-us/shows/taste-of-premier/messageanalyzer)
 - XPerfView (_Obsolete_)
+
+See also: [Describe Windows Server Event Logs](https://learn.microsoft.com/en-us/training/modules/manage-monitor-event-logs/2-describe-windows-server-event-logs)
 
 <a name="list_providers" />
 
@@ -156,6 +158,11 @@ See: [Configuring and Starting an AutoLogger Session](https://learn.microsoft.co
   &nbsp; &nbsp; `WPR -Profiles`<br/>
   &nbsp; &nbsp; `WPR -ExportProfile CPU.Verbose <path>\MyCPU.wprp -FileMode`
 
+See also:
+- [Recording-Profile XML Reference](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profile-xml-reference)
+- [Filtering Events using WPR](https://devblogs.microsoft.com/performance-diagnostics/filtering-events-using-wpr/)
+- [Writing Events](https://learn.microsoft.com/en-us/windows/win32/etw/writing-events)
+
 <a name="start-up" />
 
 ## Trace Windows Start-up ##
@@ -191,9 +198,9 @@ See: [Configuring and Starting an AutoLogger Session](https://learn.microsoft.co
   Finally, open in WPA:<br/>
   &nbsp; &nbsp; `wpa "$Env:TEMP\boot_1.etl"`
 
-See: [Setting Up an AutoLogger with WPR](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/)
-
-See: [Track Driver Footprint and Dynamic Allocations During Boot](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-3)
+See Also:
+- [Setting Up an AutoLogger with WPR](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/)
+- [Track Driver Footprint and Dynamic Allocations During Boot](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-3)
 
 <a name="shut-down" />
 
