@@ -37,6 +37,10 @@
 
 - [Advanced Security Auditing FAQ](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/advanced-security-auditing-faq)
 
+- [Filtering Events using WPR](https://devblogs.microsoft.com/performance-diagnostics/filtering-events-using-wpr/)
+
+- [WPR Profile XML Reference](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profile-xml-reference)
+
 # Outline #
 
 - Key ETW Providers for Reliability and Security
