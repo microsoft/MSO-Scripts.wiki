@@ -50,7 +50,8 @@ Format: `Name|GUID : KeywordFlags : Level : Stack` (_with additional definitions
 **Interpretation:** Add 3 ETW providers: TCPIP + RPC with stackwalk + Winsock-AFD, keyword 0x00A4, level 4, with stackwalk
 
 > [!NOTE]
-> MSO-Scripts uses the **WPT_XPERF** environment variable to automatically create a [WPR Recording Profile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profiles): `WPR_XPERF_Profile.wprp`<br/>
+> MSO-Scripts uses the **WPT_XPERF** environment variable to automatically create a [WPR Recording Profile](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profiles): `WPR_XPERF_Profile.wprp`
+>
 > See: [Create a Custom Recording Profile](https://github.com/microsoft/MSO-Scripts/wiki/ETW-Encyclopedia#custom_profile:~:text=TraceCPU%20Start)
 
 #### **<u>WPT_WPRP</u>** = _a list of [WPR Recording Profiles](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profiles); semicolon-separated, in any of these formats:_
@@ -72,10 +73,12 @@ _To see the contents of a Recording Profile, run:_ `WPR -ProfileDetails Registry
 > Separate WPRP Recording Profiles can create separate event collectors, which may record duplicate copies of various events, and could max out WPR's session limit. MSO-Scripts avoids this by giving all [`<EventCollector>`](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/eventcollector#:~:text=Name) elements the same name: "MSO Event Collector"<br/>
 > See: [Controlling the Event Session Name](https://devblogs.microsoft.com/performance-diagnostics/controlling-the-event-session-name-with-the-instance-name/#the-session-name-in-wpr)
 >> To list the collectors in a running MSO-Scripts profiling session, use `Status -verbose`, for example:<br/>
->> `.\TraceCPU Status -verbose`<br/>
+>> &nbsp; &nbsp; `.\TraceCPU Status -verbose`<br/>
 >> To list the collectors defined by a set of WPR Profiles, run WPR with `-ProfileDetails`, for example:<br/>
->> `WPR -ProfileDetails ".\WPRP\CPU.wprp!CPU-Dispatch" + ".\WPRP\FileDiskIO.wprp!FileAndDiskIO"`<br/>
+>> &nbsp; &nbsp; `WPR -ProfileDetails ".\WPRP\CPU.wprp!CPU-Dispatch" + ".\WPRP\FileDiskIO.wprp!FileAndDiskIO"`<br/>
 >> In each case look for "Collector Name". Typically there will be a **System Collector** and an **Event Collector**, and under the System Collector there should be _at least:_ `Loader` and `ProcessThread`<br/>
+
+See also: [Create a Custom Windows Recording Profile (.WPRP file)](ETW-Encyclopedia#custom_profile)
 
 <a name="modify"/>
 
