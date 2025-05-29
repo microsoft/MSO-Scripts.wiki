@@ -41,6 +41,10 @@
 * PowerShell 2+, Core and Desktop (_part of Windows_)
 * Windows Performance Analyzer [(WPA)](https://apps.microsoft.com/detail/9n0w1b2bxgnz)
 
+### _How do I get started!?_ ###
+
+See: [FAQ - Quick Start](Frequently-Asked-Questions#QuickStart)
+
 <br/>
 
 ## Programmers' Creed ##
