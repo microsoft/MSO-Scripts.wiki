@@ -37,7 +37,7 @@
 > See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
 
 > [!TIP]
-> You can also trace system activity during Windows start-up. See: [Analyze Windows Boot](Analyze-Windows-Boot)
+> You can also trace system activity during Windows start-up or shutdown. See: [Analyze Windows Boot](Analyze-Windows-Boot) / [Shutdown](Analyze-Windows-Boot#shutdown)
 
 <br/>
 
