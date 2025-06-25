@@ -20,7 +20,7 @@
 * A WPA add-in organizes the data into a timeline and activity table.
 
 ### <u>Quick Start</u> ###
-  * Download and unzip [MSO-Scripts](../release).<br/>
+  * Download and unzip [MSO-Scripts](../releases).<br/>
   * _MSO-Scripts_\\`BETA\TraceNetwork Start`<br/>
   _Launch the app. Exercise the code._
   * _MSO-Scripts_\\`BETA\TraceNetwork Stop`
