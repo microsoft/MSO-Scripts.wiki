@@ -43,12 +43,13 @@ In fact, it works well with [any application type](Symbol-Resolution):
 <a name="policy" />
 
 ### Q: What if I can't run PowerShell scripts in my environment? ###
-**A:** PowerShell's [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) and [Session Language Mode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_language_modes) are safety features which help prevent the execution of potentially malicious scripts.
+**A:** PowerShell's [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies), [Mark of the Web](https://github.com/microsoft/MSO-Scripts/issues/39), and [Session Language Mode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_language_modes) are safety features which help prevent the execution of potentially malicious scripts.
 * Within PowerShell, always run scripts using a path: `<path>\TraceCPU Status`<br/>
   Even if it's in the current folder, run: `.\TraceCPU Status`
 * OR Try running the corresponding batch script: `<path>\TraceCPU.BAT Status`
 * OR Set a temporary Execution Policy. Run: `PowerShell -EP unrestricted <path>\TraceCPU.ps1 Status`
 * OR Use (_as allowed by your IT Administrator_): [PowerShell's Set-ExecutionPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy)
+* OR If Powershell issues a `Security warning: Run only scripts that you trust...` then see **Mark of the Web**, below.
 * OR Review the [PowerShell Session Language Mode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_language_modes). _Required: FullLanguage or RestrictedLanguage_
 * OR Run the raw [WPR](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) commands:
   * Run the MSO-Scripts commands with the -verbose option on a non-locked-down device,<br/>
@@ -60,6 +61,14 @@ In fact, it works well with [any application type](Symbol-Resolution):
     _WPR.exe is pre-installed on Windows 10/11+._
   * Copy the resulting .ETL trace file back to the first device and run:<br/>
     `TraceCPU View -Path "<path>\<trace>.etl"`
+
+> [!TIP]
+> The "**Mark of the Web**" (MotW) is how Windows identifies files downloaded from the internet as being potentially unsafe.
+> (It is implemented as an [NTFS alternate stream](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/c54dec26-1551-4d3a-a0ea-4fa40f848eb3) named _Zone.Identifier_, ex.: `MyScript.ps1:ZoneIdentifier`)<br/>
+> For PowerShell, attempting to run MotW script files results in: `Security warning: Run only scripts that you trust...`<br/>
+> If the current [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) is 'RemoteSigned' then you will get:
+> `MyScript.ps1 is not digitally signed. You cannot run this script on the current system.`
+> You can remove the "Mark of the Web" using PowerShell's [Unblock-File](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/unblock-file) command: `Unblock-File *.ps1`
 
 ### Q: Where can I learn more about how to use the Windows Performance Analyzer (WPA)?
 * [Windows Performance Analyzer - Main Page](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer)
