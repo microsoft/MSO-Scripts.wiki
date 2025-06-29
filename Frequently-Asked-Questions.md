@@ -64,11 +64,11 @@ In fact, it works well with [any application type](Symbol-Resolution):
 
 > [!TIP]
 > The "**Mark of the Web**" (MotW) is how Windows identifies files downloaded from the internet as being potentially unsafe.
-> (It is implemented as an [NTFS alternate stream](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/c54dec26-1551-4d3a-a0ea-4fa40f848eb3) named _Zone.Identifier_, ex.: `MyScript.ps1:ZoneIdentifier`)<br/>
-> For PowerShell, attempting to run MotW script files results in: `Security warning: Run only scripts that you trust...`<br/>
-> If the current [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) is 'RemoteSigned' then you will get:
-> `MyScript.ps1 is not digitally signed. You cannot run this script on the current system.`
-> You can remove the "Mark of the Web" using PowerShell's [Unblock-File](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/unblock-file) command: `Unblock-File *.ps1`
+> * For PowerShell, attempting to run MotW script files results in: `Security warning: Run only scripts that you trust...`<br/>
+> * If the current [Execution Policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) is 'RemoteSigned' then you will get:
+> `MyScript.ps1 is not digitally signed. You cannot run this script on the current system.`<br/>
+> * MotW is implemented as an [NTFS alternate stream](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/c54dec26-1551-4d3a-a0ea-4fa40f848eb3) named _Zone.Identifier_, ex.: `MyScript.ps1:ZoneIdentifier`<br/>
+> * You can remove the "Mark of the Web" using PowerShell's [Unblock-File](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/unblock-file) command: `Unblock-File *.ps1`
 
 ### Q: Where can I learn more about how to use the Windows Performance Analyzer (WPA)?
 * [Windows Performance Analyzer - Main Page](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer)
