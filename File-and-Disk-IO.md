@@ -79,6 +79,7 @@ WPA: Chart/Table of MiniFilter Delays with Call Stack
 * [About File System Filter Drivers](https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/about-file-system-filter-drivers)
 * [Minifilter Diagnostics](https://learn.microsoft.com/en-us/windows-hardware/test/assessments/minifilter-diagnostics)
 * [Filter Manager Concepts](https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/filter-manager-concepts)
+* [What is WofCompressedData (Wof.sys)?](https://devblogs.microsoft.com/oldnewthing/20190618-00/?p=102597)
 * [Big List of Minifilters](https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/allocated-altitudes)
 * [Video: Defrag Tools: #47 - WPT - MiniFilter Analysis](https://learn.microsoft.com/en-us/shows/defrag-tools/47-wpt-minifilter-analysis)
 * [Video: Defrag Tools: #46 - WPT - Driver Analysis](https://learn.microsoft.com/en-us/shows/defrag-tools/46-wpt-driver-analysis)
