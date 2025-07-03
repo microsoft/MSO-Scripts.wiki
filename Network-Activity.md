@@ -126,7 +126,7 @@ MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https
 <a name='plugin' />
 
 ### How to Get the WPA Network Plug-in ('NetBlame') ###
-* If you downloaded and unzipped a [Release](../release) of MSO-Scripts, then **you're good to go!**
+* If you downloaded and unzipped a [Release](../releases) of MSO-Scripts, then **you're good to go!**
 
   Simply run: _MSO-Scripts\\_`BETA\TraceNetwork View`
 
@@ -135,7 +135,7 @@ MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https
 * If you installed MSO-Scripts in one of these ways:
   - Cloned the repository: [[https://github.com/microsoft/MSO-Scripts.git]]
   - Downloaded and unzipped [the repository source](../archive/refs/heads/main.zip)
-  - Downloaded and unzipped [the source code of a Release](../release)
+  - Downloaded and unzipped [the source code of a Release](../releases)
 
   ...then you will need to build the 'NetBlame' plug-in:
   1. Ensure that the .NET developer platform (dotnet.exe) [is installed](https://learn.microsoft.com/en-us/dotnet/core/install/windows#net-installer).
