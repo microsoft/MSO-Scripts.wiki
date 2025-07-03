@@ -20,7 +20,8 @@
 * A WPA add-in organizes the data into a timeline and activity table.
 
 ### <u>Quick Start</u> ###
-  * Download and unzip [MSO-Scripts](../releases).<br/>
+  * Download and unzip a Release of [MSO-Scripts](../releases).<br/>
+    (_If you cloned the repository, you'll need to [build the WPA plug-in.](#plugin)_)
   * _MSO-Scripts_\\`BETA\TraceNetwork Start`<br/>
   _Launch the app. Exercise the code._
   * _MSO-Scripts_\\`BETA\TraceNetwork Stop`
@@ -30,7 +31,8 @@
   * _MSO-Scripts_\\`BETA\TraceNetwork -?`
 
 > [!IMPORTANT]
-> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`BETA\TraceNetwork.BAT ...`<br/>
+> If the PowerShell script does not run, you can instead run the CMD/Batch script:<br/>
+> _MSO-Scripts_\\`BETA\TraceNetwork.BAT ...`<br/>
 > See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
 
 > [!NOTE]
@@ -113,7 +115,7 @@ MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https
 * **Full Stacks:** the aggregation of all call stacks leading to the network request, First + Middle + Last.
 
 > [!NOTE]
-> Stackwalking works on all platforms: Native (C, C++), Managed (C#, [CLR](https://learn.microsoft.com/en-us/dotnet/standard/clr) with `Start -CLR`), and JavaScript (V8, [Chakra](https://en.wikipedia.org/wiki/Chakra_(JavaScript_engine)) with `Start -JS`).
+> Stackwalking works on all platforms: Native (C, C++), Managed (C#, [CLR](https://learn.microsoft.com/en-us/dotnet/standard/clr) with `TraceNetwork Start -CLR`), and JavaScript (Chromium/V8, [Chakra](https://en.wikipedia.org/wiki/Chakra_(JavaScript_engine)) with `TraceNetwork Start -JS`).
 > However, stack chaining works only with Native code using the [Windows and/or Office Thread Pools](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-pools).
 
 > [!NOTE]
@@ -121,8 +123,30 @@ MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https
 
 <br/>
 
+<a name='plugin' />
+
+### How to Get the WPA Network Plug-in ('NetBlame') ###
+* If you downloaded and unzipped a [Release](../release) of MSO-Scripts, then **you're good to go!**
+
+  Simply run: _MSO-Scripts\\_`BETA\TraceNetwork View`
+
+  _TraceNetwork will automatically find the plug-in in this folder:_ _MSO-Scripts\\_`BETA\ADDIN`
+
+* If you installed MSO-Scripts in one of these ways:
+  - Cloned the repository: [[https://github.com/microsoft/MSO-Scripts.git]]
+  - Downloaded and unzipped [the repository source](../archive/refs/heads/main.zip)
+  - Downloaded and unzipped [the source code of a Release](../release)
+
+  ...then you will need to build the 'NetBlame' plug-in:
+  1. Ensure that the .NET developer platform (dotnet.exe) [is installed](https://learn.microsoft.com/en-us/dotnet/core/install/windows#net-installer).
+  2. On a command-line within the _NetBlame_ folder, run: `dotnet.exe build -c Release`
+
+  _TraceNetwork will automatically find the plug-in under this folder:_ _MSO-Scripts\\_`NetBlame\bin\Release`
+
+<br/>
+
 **<u>See Also</u>**<br/>
-- [Network Activity: Deep Dive](https://www.youtube.com/watch?v=YL0kZXq-bIU) (YouTube)<br/>
-- [Introduction to Network Trace Analysis](https://techcommunity.microsoft.com/t5/core-infrastructure-and-security/bg-p/CoreInfrastructureandSecurityBlog/label-name/WillAftring)<br/>
+- [**Network Activity: Deep Dive**](https://www.youtube.com/watch?v=YL0kZXq-bIU) (YouTube)<br/>
+- [Introduction to Network Trace Analysis](https://techcommunity.microsoft.com/tag/WillAftring)<br/>
 - [Symbol Resolution](Symbol-Resolution)
 
