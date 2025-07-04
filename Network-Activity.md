@@ -145,6 +145,11 @@ MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https
 
 <br/>
 
+**<u>Credit</u>**<br/>
+
+Information in the GeoLocation column comes from [GeoPlugin](https://www.geoplugin.com/), and includes GeoLite2 data created by MaxMind, available from [[https://www.maxmind.com]].
+<br/>
+
 **<u>See Also</u>**<br/>
 - [**Network Activity: Deep Dive**](https://www.youtube.com/watch?v=YL0kZXq-bIU) (YouTube)<br/>
 - [Introduction to Network Trace Analysis](https://techcommunity.microsoft.com/tag/WillAftring)<br/>
