@@ -40,19 +40,23 @@ In MSO-Scripts, symbol resolution for Native Code is enabled automatically.  If 
 
 PDB and SymCache files can be [further configured within WPA](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/load-symbols-or-configure-symbol-paths) under: Trace > Configure Symbol Paths
 
+<!--
+BUG: WPA insists on using Drive C.  https://aka.ms/AAwxyvr
 > [!TIP]
-> **Shortcut:** You can simply choose the drive and folder for symbol caching, and let the scripts fill out the rest.<br/>
+> **Shortcut:** You can simply choose an alternate drive and folder (like D:\Symbols2) for symbol caching, and let the scripts fill out the rest:<br/>
 > `CMD/Batch					PowerShell`<br/>
 > `set _NT_SYMBOL_PATH=cache*D:\Symbols2		$Env:_NT_SYMBOL_PATH = 'cache*D:\Symbols2'`<br/>
+> `TraceCPU.bat View				.\TraceCPU.ps1 View`<br/>
+> Within WPA: Trace > Configure Symbol Paths > Paths tab: **Reset**; SymCache tab: **Reset**
 >
-> WPA [remembers](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/load-symbols-or-configure-symbol-paths) previously used symbol paths. To reset everything:<br/>
-> `set _NT_SYMBOL_PATH=cache*D:\Symbols2		$Env:_NT_SYMBOL_PATH = 'cache*D:\Symbols2'`<br/>
-> `set _NT_SYMCACHE_PATH=				$Env:_NT_SYMCACHE_PATH = $Null`<br/>
-> `ResetWPA.bat -All				ResetWPA.ps1 -All`
+> **Result:**<br/>
+> `_NT_SYMBOL_PATH=cache*D:\Symbols;srv*https://msdl.microsoft.com/download/symbols`<br/>
+> `_NT_SYMCACHE_PATH=D:\SymCache`
+-->
 
 > [!NOTE]
 > By convention, MSO-Scripts will create separate root folders for PDB symbol files and for SymCache files, usually: `c:\Symbols` and `c:\SymCache`<br/>
-> However, .PDB and .SymCache files can coexist within the same root folder if the environment variables are explicitly set in that way.
+> However, .PDB and .SymCache files can coexist within the same root folder if their environment variables are explicitly set in that way.
 
 > [!IMPORTANT]
 > The downloaded PDB symbol files are no longer needed by WPA, as they are immediately converted to SymCache format.
