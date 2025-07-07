@@ -17,7 +17,7 @@
 * WPA exposes the context and the execution stack for every thread, both at the beginning and at the end of the trace.
 
 ## <u>Quick Start</u> ##
-  * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
+  * Either download and unzip [a recent Release](../releases), or clone the Repository: [`<> Code ↓`](..)<br/>
   * _MSO-Scripts_\\`TraceCPU Start [-Lean] [-Lite] [-Hang] [-Loop]`<br/>
   _Exercise the application/scenario._
   * _MSO-Scripts_\\`TraceCPU Stop [-Hang]`
@@ -26,14 +26,15 @@
   Options for reduced data collection:<br/>
   &nbsp; &nbsp; `-Lean` : CPU samples only, no stackwalk.<br/>
   &nbsp; &nbsp; `-Lite` : CPU samples only, with stackwalk.<br/>
-  &nbsp; &nbsp; `-Hang` : Stackwalk all threads at Start and Stop. (May be slow to Start and to Stop with a high system thread count.)<br/>
+  &nbsp; &nbsp; `-Hang` : Stackwalk all threads at Start and Stop. (May be slow to Start and to Stop with lots of threads.)<br/>
   &nbsp; &nbsp; `-Loop` : Record only the last few minutes of activity (circular tracing buffer).
 
   List all options:
   * _MSO-Scripts_\\`TraceCPU -?`
 
 > [!IMPORTANT]
-> If the PowerShell script does not run, you can instead run the Batch script: _MSO-Scripts_\\`TraceCPU.BAT ...`<br/>
+> If the PowerShell script does not run, you can instead run the Batch script:<br/>
+> _MSO-Scripts_\\`TraceCPU.BAT ...`<br/>
 > See: [What if I can't run PowerShell scripts in my environment?](Frequently-Asked-Questions#policy)
 
 > [!TIP]
