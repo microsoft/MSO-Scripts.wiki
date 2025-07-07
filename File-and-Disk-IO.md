@@ -9,7 +9,7 @@ _Or is it the virus scanner!?_
 **Minifilter:** A Windows I/O filter driver for intercepting and processing File I/O (used by virus scanners, etc).
 
 ### <u>Quick Start</u> ###
-  * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
+  * Either download and unzip [a recent Release](../releases), or clone the Repository: [`<> Code ↓`](..)<br/>
   * _MSO-Scripts_\\`TraceFileDiskIO Start`<br/>
   _Launch the app. Exercise the code._
   * _MSO-Scripts_\\`TraceFileDiskIO Stop`
