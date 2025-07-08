@@ -41,6 +41,8 @@
 
 - [WPR Profile XML Reference](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-profile-xml-reference)
 
+- [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent)
+
 # Outline #
 
 - Key ETW Providers for Reliability and Security
