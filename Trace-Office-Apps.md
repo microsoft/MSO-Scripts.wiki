@@ -14,7 +14,7 @@ Various types of [logging](https://learn.microsoft.com/en-us/microsoft-365/troub
 
 #### <u>Trace and Log: Word, Excel, PowerPoint, OneNote</u> ####
 
-  * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
+  * Download and unzip [a recent Release](../releases), or clone the Repository: [`<> Code ↓`](..)<br/>
   * _MSO-Scripts_\\`TraceOffice Start [-All]`<br/>
   _Launch and exercise one or more Office apps. Then quit the apps._
   * _MSO-Scripts_\\`TraceOffice Stop`
@@ -25,7 +25,7 @@ Various types of [logging](https://learn.microsoft.com/en-us/microsoft-365/troub
 
 #### <u>Trace and Log: Classic Outlook</u> ####
 
-  * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
+  * Download and unzip [a recent Release](../releases), or clone the Repository: [`<> Code ↓`](..)<br/>
   * _MSO-Scripts_\\`TraceOutlook Start [-All]`<br/>
   _Launch and exercise Outlook. Then quit Outlook._
   * _MSO-Scripts_\\`TraceOutlook Stop`
