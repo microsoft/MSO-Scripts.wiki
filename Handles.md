@@ -1,4 +1,4 @@
-Tools such as [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager) and [Process Explorer](https://sysinternals.com/downloads/process-explorer) can show the number of system handles/objects in use by each process.<br/>
+Tools such as [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager) and [Process Explorer](https://sysinternals.com/downloads/process-explorer) can show the number of system handles/objects in use by each process.
 But what types of object handles are they? What code created them? Might some of them be leaked!?
 
 ### <u>Short Story</u> ###
@@ -10,7 +10,7 @@ There are [three classes of objects](https://learn.microsoft.com/en-us/windows/w
 A _handle_ is a reference to one of these objects.
 
 ### <u>Quick Start</u> ###
-  * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
+  * Either download and unzip [a recent Release](../releases), or clone the Repository: [`<> Code ↓`](..)<br/>
   * _MSO-Scripts_\\`TraceHandles Start`<br/>
   _Exercise the code._
   * _MSO-Scripts_\\`TraceHandles Stop`
