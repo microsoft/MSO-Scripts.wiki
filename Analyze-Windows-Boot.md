@@ -181,7 +181,7 @@ You can use the [WPA View Editor](https://learn.microsoft.com/en-us/windows-hard
 
 How to use MSO-Scripts to capture a trace during Windows Shutdown:
 - Within a CMD/PowerShell/Terminal (Administrator) window:<br/>
-  Set the environment variable **WPT_Mode:** `$Env:WPT_Mode=Shutdown` or `set WPT_Mode=Shutdown`<br/>
+  Set the environment variable **WPT_Mode:** `$Env:WPT_Mode='Shutdown'` or `set WPT_Mode=Shutdown`<br/>
 - Run (for example): `TraceCPU Start -Lite`<br/>
   _It should report: "WPT_Mode: Able to trace System Shutdown."_<br/>
 - Restart Windows manually, or run: `Shutdown -r -t 0`
