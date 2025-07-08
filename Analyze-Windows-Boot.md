@@ -15,7 +15,7 @@ It uses the [Windows Performance Recorder](https://learn.microsoft.com/en-us/win
 
 To capture system activity during Windows start-up/restart, simply add a `-Boot` switch to the MSO-Scripts' Start, Stop, Status, or Cancel command:
 
-> - Clone, or download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
+> - Either download and unzip [a recent Release](../releases), or clone the Repository: [`<> Code ↓`](..)<br/>
 > - Open an _Administrator_ Terminal or PowerShell or CMD window.<br/>
 >
 > - _Configure the Windows Autologger to start an ETW trace of CPU activity during the next OS restart._<br/>
@@ -45,7 +45,7 @@ Try it also with the other scripts: [TraceNetwork](Network-Activity), [TraceFile
 ## <U>The Long Story</u> ##
 
 Early in the Windows start-up sequence, [the Windows AutoLogger system](https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-an-autologger-session) enumerates the subkeys the [Windows Registry](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry) key:<br/>
-`HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\WMI\Autologger\...`<br/>
+&nbsp; &nbsp; `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\WMI\Autologger\...`<br/>
 For each subkey which contains the value Start=1, the AutoLogger reads its configuration and enables the defined ETW tracing.
 
 > [!NOTE]
@@ -238,6 +238,6 @@ Capture a trace from Windows Startup through Shutdown:<br/>
 <a name="more" />
 
 ## <u>More to Explore<u> ##
-- [Expose Windows Startup Slowness](https://youtu.be/aRBE_GFMImk) (_Video_)
+- **[Expose Windows Startup Slowness](https://youtu.be/aRBE_GFMImk)** (_Video_)
 - [Tips to Improve PC Performance in Windows](https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96)
 - [Why do Computers get Slower with Age? Top 5 fixes YOU can do!](https://www.youtube.com/watch?v=Bwh6cVJHKSo) (_Video_)
