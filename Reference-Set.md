@@ -11,18 +11,20 @@ Here we focus mostly on tracing RAM usage as its corresponding code/data is page
 <br/>
 
 ## <u>Quick Start</u> ##
-  * Download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).<br/>
-  _Close as many applications as possible._<br/>
-  * _MSO-Scripts_\\`TraceMemory Start <option>`<br/>
-  _Exercise the code._
+  * Either download and unzip [a recent Release](../releases), or clone the Repository: [`<> Code ↓`](..)
+
+    _Close as many applications as possible._<br/>
+  * _MSO-Scripts_\\`TraceMemory Start <option>`
+
+    _Exercise the code._
   * _MSO-Scripts_\\`TraceMemory Stop <option>`
   * _MSO-Scripts_\\`TraceMemory View <option> [-FastSym]`<br/>
-    <u>option</u>:<br/>
-    `-Lean:` RAM page-in events (ReferenceSet), no stackwalk<br/>
-    `-Lite:` VirtualAlloc (Private Commit Charge), with stackwalk<br/>
+    **<u>\<option\></u>**<br/>
+    `-Lean:` &nbsp; RAM page-in events (ReferenceSet), no stackwalk<br/>
+    `-Lite:` &nbsp; VirtualAlloc (Private Commit Charge), with stackwalk<br/>
     `-Stats:` Capture [Memory Stats](#stats) per process every ½ second<br/>
-    `-Snap:` Capture a [Resident Set](#resident) memory snapshot<br/>
-    &nbsp; _`None:`_ All of the above, with stackwalk.<br/>
+    `-Snap:` &nbsp; Capture a [Resident Set](#resident) memory snapshot<br/>
+    &nbsp; _`None:` &nbsp;_ All of the above, with stackwalk.<br/>
 
   Note that `Stop` and `View` commands can be combined using -WPA:
   * _MSO-Scripts_\\`TraceMemory Stop <option> -WPA [-FastSym]`
