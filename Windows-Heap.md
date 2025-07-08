@@ -11,7 +11,7 @@ Here we provide three different ways to trace Virtual Memory allocations via the
 
 ### <u>Quick Start</u> ###
 **Windows Heap Tracing**
-* Clone, or download and unzip [MSO-Scripts](../archive/refs/heads/main.zip).
+* Either download and unzip [a recent Release](../releases), or clone the Repository: [`<> Code ↓`](..)<br/>
 * _MSO-Scripts_\\`TraceHeap Start <options>`<br/>
   <u>options</u>:<br/>
   ◦ Trace a currently running process: `-ProcessId <PID>`<br/>
