@@ -147,7 +147,7 @@ MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https
 
 **<u>Credit</u>**<br/>
 
-Information in the GeoLocation column comes from [GeoPlugin](https://www.geoplugin.com/), and includes GeoLite2 data created by MaxMind, available from [[https://www.maxmind.com]].
+Information in the GeoLocation column comes from [IP-API](https://www.ip-api.com/), which provides 45 free queries / min.
 <br/>
 
 **<u>See Also</u>**<br/>
