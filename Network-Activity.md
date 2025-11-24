@@ -118,9 +118,6 @@ MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https
 > Stackwalking works on all platforms: Native (C, C++), Managed (C#, [CLR](https://learn.microsoft.com/en-us/dotnet/standard/clr) with `TraceNetwork Start -CLR`), and JavaScript (Chromium/V8, [Chakra](https://en.wikipedia.org/wiki/Chakra_(JavaScript_engine)) with `TraceNetwork Start -JS`).
 > However, stack chaining works only with Native code using the [Windows and/or Office Thread Pools](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-pools).
 
-> [!NOTE]
-> In the current version of the NetBlame add-in for WPA, when there is _exactly one_ thread's call stack leading to a network request, it appears in _both columns_: First Stack and Last Stack.  This can be useful in some scenarios, confusing in others.
-
 <br/>
 
 <a name='plugin' />
