@@ -1,6 +1,7 @@
 ### Q: What exactly is MSO-Scripts? ###
-**A:** It is a script-set which greatly facilitates capturing, analyzing, and attributing application and system resource usage via Event Tracing for Windows [[(ETW)|https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-]].<br/>
-&nbsp; &nbsp; It also includes a viewer add-in for [analyzing network connections and activity](Network-Activity).
+**A:** It is a script-set which greatly facilitates capturing, analyzing, and attributing<br/>
+&nbsp; &nbsp; application and system resource usage via Event Tracing for Windows [[(ETW)|https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-]].<br/>
+&nbsp; &nbsp; _It also includes a viewer add-in for [analyzing network connections and activity](Network-Activity)._
 
 ### Q: What are the system requirements for using MSO-Scripts? ###
 **A1:** To capture a trace requires:
