@@ -1,5 +1,6 @@
 ### Q: What exactly is MSO-Scripts? ###
-**A:** It is a script-set which greatly facilitates capturing, analyzing, and attributing application and system resource usage via Event Tracing for Windows [[(ETW)|https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-]].
+**A:** It is a script-set which greatly facilitates capturing, analyzing, and attributing application and system resource usage via Event Tracing for Windows [[(ETW)|https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/event-tracing-for-windows--etw-]].<br/>
+&nbsp; &nbsp; It also includes a viewer add-in for [analyzing network connections and activity](Network-Activity).
 
 ### Q: What are the system requirements for using MSO-Scripts? ###
 **A1:** To capture a trace requires:
@@ -25,7 +26,8 @@ In fact, it works well with [any application type](Symbol-Resolution):
 ### Q: How do I get started? ###
 * Either download and unzip [a recent Release](../releases), or clone the Repository (select `<> Code` on [the main page](..)).<br/>
 * For analysis, also get the Windows Performance Analyzer [(WPA)](https://apps.microsoft.com/detail/9n0w1b2bxgnz)<br/>
-\[_Windows 8.1, 8.0, 7 only: Download and install the Windows Performance Toolkit (WPT) from the [Windows 8.1 ADK](https://aka.ms/ADK)_\]
+  Or run: `winget install "Windows Performance Analyzer"`<br/>
+  _Or download and install the Windows Performance Toolkit (WPT) from the appropriate version of the [Windows ADK](https://aka.ms/ADK)_
 
 * Capture and analyze your first CPU trace:
   * _MSO-Scripts_\\`TraceCPU Start`<br/>
