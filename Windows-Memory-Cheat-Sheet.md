@@ -46,12 +46,12 @@ __________________________
 **The Windows Memory Manager provides for the following:**
 
 1. Every process gets its own private Virtual Address Space:
-   - For 32-bit Process: &nbsp; &nbsp; 4 GB = 2<sup>32</sup> = ~4.3 billion  bytes / addresses, [maximum](https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases#memory-and-address-space-limits)
+   - For 32-bit Process: &nbsp; &nbsp; 4 GB = 2<sup>32</sup> = ~4.3 billion  bytes / addresses ([maximum, depending on build & OS settings](https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases#memory-and-address-space-limits))
    - For 64-bit Process: 128 TB = 2<sup>47</sup> = ~140 trillion bytes / available addresses
 
 2. Every process's _entire_ Virtual Address Space is _potentially_ populated with Virtualized RAM (containing code/data).
 
-&nbsp; But the total Virtualized RAM in use across all processes may easily exceed the installed, Physical RAM on the device.<br/>
+&nbsp; But the total Virtualized RAM in use across all processes may easily exceed the installed Physical RAM on the device.<br/>
 &nbsp; Therefore...
 
 3. 'Memory' in Windows is _demand-paged:_
@@ -204,7 +204,7 @@ Memory virtualization and caching are transparent to the application as it execu
    _See: Profile Guided Optimization (PGO) - [Basic Block Optimization](https://learn.microsoft.com/en-us/cpp/build/profile-guided-optimizations#:~:text=Basic%20Block%20Optimization) or [Basic Block Reordering](https://devblogs.microsoft.com/cppblog/pogo/#:~:text=Basic%20Block%20Reordering)_
 
 3. **Sequential:**<br/>
-   Sequential data access is _far faster_ than random access. This is true for accessing data on disk ([SDD or HDD](https://support.microsoft.com/en-us/windows/all-about-ssd-hdd-and-storage-types-9c6c7c59-7d1c-4611-9ba9-676d53cc0ff1)), in RAM, and via CPU caches. (cf. [Burst Mode](https://www.techopedia.com/definition/298/burst-mode))<br/>
+   Sequential data access is _far faster_ than random access. This is true for accessing data on disk ([SDD or HDD](https://support.microsoft.com/en-us/windows/all-about-ssd-hdd-and-storage-types-9c6c7c59-7d1c-4611-9ba9-676d53cc0ff1)), in RAM, and via CPU caches. (cf. [Burst Mode](https://en.wikipedia.org/wiki/Burst_mode_(computing)))<br/>
    * **Disk:** To test your own disk's Sequential vs. Random Access speed, run (_as Administrator_):<br/>
    `winsat disk -read -seq` _and_ `winsat disk -read -ran`
    * **RAM:** Physical RAM delivers data usually in 64-byte blocks (cache lines), and [adjacent blocks in rapid succession via Burst Mode](https://www.youtube.com/watch?v=9BjVUmaXaCQ&t=413s).
