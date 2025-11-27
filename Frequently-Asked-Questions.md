@@ -78,6 +78,8 @@ In fact, it works well with [any application type](Symbol-Resolution):
 >   - OR use PowerShell's [Unblock-File](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/unblock-file) command:
 >   &nbsp; `Unblock-File *.ps1 -v`
 
+<a name="WPA-Reference" />
+
 ### Q: Where can I learn more about how to use the Windows Performance Analyzer (WPA)?
 * [Windows Performance Analyzer - Main Page](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer)
 * [Windows Performance Analyzer "WPA" Intro](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/)
@@ -87,8 +89,12 @@ In fact, it works well with [any application type](Symbol-Resolution):
 * [WPA Annotations](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/annotations#legacy-annotation): _Organize as you Analyze!_
 * [Windows Performance Analyzer - Microsoft Store](https://apps.microsoft.com/detail/9n0w1b2bxgnz)
 
+<a name="Videos" />
+
 ### Q: Are there videos specific to this toolset? ###
 **A:** Yes - [Windows Performance Deep Dive](https://www.youtube.com/playlist?list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx) (YouTube)
+
+<a name="Non-Windows" />
 
 ### Q: Are similar tracing/analysis tools available on other platforms? ###
 **A1:** See these Microsoft-created analysis tools for non-Windows platforms:
