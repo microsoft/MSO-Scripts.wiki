@@ -52,7 +52,8 @@ In fact, it works well with [any application type](Symbol-Resolution):
 * OR Try running the corresponding batch/CMD script: `cmd /c <path>\TraceCPU.BAT Status`
 * OR Set a temporary Execution Policy. Run: `PowerShell -EP unrestricted <path>\TraceCPU.ps1 Status`
 * OR Use (_as allowed by your IT Administrator_): [PowerShell's Set-ExecutionPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy)
-* OR If Powershell issues a `Security warning: Run only scripts that you trust...` then see **Mark of the Web**, below.
+* OR If Powershell reports "`Security warning: Run only scripts that you trust...`" then see **Mark of the Web**, below.
+* OR If Powershell reports "`TraceCPU.ps1 is not digitally signed. You cannot run this script...`" then see **Mark of the Web**, below.
 * OR Review the [PowerShell Session Language Mode](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_language_modes). _Required: FullLanguage or RestrictedLanguage_
 * OR Run the raw [WPR](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) commands:
   * Run the MSO-Scripts commands with the -verbose option on a non-locked-down device,<br/>
@@ -90,5 +91,11 @@ In fact, it works well with [any application type](Symbol-Resolution):
 **A:** Yes - [Windows Performance Deep Dive](https://www.youtube.com/playlist?list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx) (YouTube)
 
 ### Q: Are similar tracing/analysis tools available on other platforms? ###
-**A:** Yes. See [these tools for analyzing Android, Linux, and Chromium performance](https://devblogs.microsoft.com/performance-diagnostics/author/ivanberg/)<br/>
-&nbsp; &nbsp; Also: [PerfCollect](https://learn.microsoft.com/en-us/aspnet/core/performance/diagnostic-tools#perfcollect) (for Linux)
+**A1:** See these Microsoft-created analysis tools for non-Windows platforms:
+* [Performance analysis tools for Android, Linux, and Chromium](https://devblogs.microsoft.com/performance-diagnostics/author/ivanberg/)<br/>
+* [PerfCollect](https://learn.microsoft.com/en-us/aspnet/core/performance/diagnostic-tools#perfcollect) (PerfView for Linux) and other options
+
+**A2:** Or for Apple's iOS, see Xcode Instruments and D-Trace:
+* [Instruments Tutorial](https://developer.apple.com/tutorials/instruments)
+* [Instruments Help Topics](https://developer.apple.com/library/archive/documentation/AnalysisTools/Conceptual/instruments_help-collection/Chapter/Chapter.html)
+* [D-Trace Toolkit Repo](https://github.com/apple-oss-distributions/dtrace/blob/main/DTTk/Guide) and [FAQ](https://github.com/apple-oss-distributions/dtrace/blob/main/DTTk/Docs/Faq)
