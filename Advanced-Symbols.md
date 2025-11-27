@@ -67,7 +67,10 @@ On occasion you need more visibility into a trace's symbol information, perhaps 
 
 * For symbol resolution to work at all, the trace must be collected with [System Keywords](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/keyword--in-systemprovider-#remarks): **Loader, Process Thread**
   * To see the System Keywords of a running profile (for example): `TraceCPU Status -verbose`
-  * Or to see the System Keywords of a particular WPR Profile: `WPR -ProfileDetails <path>\<Name>.wprp!ProfileName`
+  * Or to see the System Keywords of a particular, named WPR Profile: `WPR -ProfileDetails <path>\<Name>.wprp!<ProfileName>`<br/>
+    For example: `WPR -ProfileDetails WPRP\CPU.wprp!CPU-Dispatch`
+  * To see a list of available _ProfileNames_ within a WPR Profile: `WPR -Profiles <path>\<Name>.wprp`<br/>
+    For example: `WPR -Profiles WPRP\CPU.wprp`
 * WPA's **'Symbols Hub'** table (Windows menu) lists symbols found within the trace, filterable by name or by status.
 * WPA's **'Images' (Modules)** table lists each module per process with detailed information.
 * WPA does not launch, or is acting strangely: reset its caches.<br/>
@@ -151,7 +154,8 @@ Symbol resolution is of no value if stackwalk information is missing from WPA's 
 
 Here are several reasons for finding N/A in the Stack column:
 * Stackwalking is not enabled for that ETW provider in the WPR recording profile (.wprp).<br/>
-  To see (while tracing) which providers have stackwalking enabled: `Trace<Name> Status -Verbose`
+  To see (while tracing) which providers have stackwalking enabled: `Trace<Name> Status -Verbose`<br/>
+  To examine a named WPR Profile (eg. `WPRP\CPU.wprp!CPU-Dispatch`): `WPR -ProfileDetails <path>\<Name>.wprp!<ProfileName>`
 * Stackwalking among sampled and event-driven ETW providers is intermittently colliding.<br/>
   For example, collecting both CPU samples and FileIO events with stackwalks in the same trace.
 * Stackwalks are intermittently timing out. ETW allows only so much time per stackwalk collection (default 400 ms).<br/>
