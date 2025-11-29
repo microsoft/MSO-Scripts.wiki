@@ -74,7 +74,7 @@ __________________________
    - **System Pagefile:** backing file(s) for virtualized data not otherwise backed by a module or data file. Usually: c:\pagefile.sys
    - **Hard Page Fault:** page(s) of RAM must be [populated with code/data _from disk_](https://techcommunity.microsoft.com/t5/ask-the-performance-team/the-basics-of-page-faults/ba-p/373120#:~:text=hard%20page%20faults%20and%20soft%20page%20faults) before entering the process's address space.
    - **Soft Page Fault:** page(s) of RAM are _already cached_ with code/data, or contain zeros, before entering the process's address space.
-   - **Working Set:** the system's accounting of [how RAM is currently assigned](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) to each process.
+   - **Working Set:** the system's accounting of [how Physical RAM is currently assigned](https://learn.microsoft.com/en-us/windows/win32/memory/working-set) to each process.
    - **Trimming:** removing Physical RAM from one or more processes so that it may be used elsewhere. (This reduces the Working Set.)
    - **Memory Pressure:** demand for Virtualized RAM exceeds available Physical RAM, [requiring trimming](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set).
    - **Image:** the in-memory representation of an executable module on disk (.exe/.dll).
@@ -92,8 +92,8 @@ __________________________
 
 Every page of a process's Address Space is in [one of three states](https://learn.microsoft.com/en-us/windows/win32/memory/page-state):
 * **Committed:** allocated and accessible
-* **Reserved:** inaccessible until explicitly allocated
-* **Free:** unallocated and inaccessible
+* **Reserved:** inaccessible until _explicitly_ committed by address range
+* **Free:** inaccessible, but available to be committed
 
 Virtually all of the **Committed Address Space** is _backed by_ file objects: modules, data files, or [the system pagefile](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#:~:text=page%20files%20extend)
 
@@ -153,10 +153,10 @@ Physical RAM usage can be categorized in this way:
 **CONSIDER:**<br/>
 A process loads and pages-in a module or data file, then unloads it.
 
-**Q:** &nbsp;Where does that code/data go, once unloaded?<br/>
+**Q:** &nbsp;What happens to that RAM containing code/data, once its module is unloaded?<br/>
 **A:** &nbsp;It goes to the **Standby List:** RAM containing cached code/data awaiting future use.
 
-**Q:** &nbsp;What about a system service which speculatively preloads code/data from disk into unused RAM (Standby List) to improve responsiveness?<br/>
+**Q:** &nbsp;What about a system service which _speculatively preloads_ code/data from disk into unused RAM (Standby List) to improve responsiveness?<br/>
 **A:** &nbsp;This is the [SysMain (SuperFetch)](https://answers.microsoft.com/en-us/windows/forum/all/what-is-sysmain-and-why-does-it-sometimes-use-a/1ec873ab-ae92-4935-96a2-b32c691d247a) system service, active on Desktop versions of Windows.
 
 **Q:** &nbsp;Can I see what code/data is currently in this 'Standby List'?<br/>
@@ -167,13 +167,13 @@ A process loads and pages-in a module or data file, then unloads it.
 
 > [!CAUTION]
 > Extensive memory usage by a process or driver has _opportunity cost._<br/>
-> Stage 1: Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness via the Standby List.<br/>
-> Stage 2: Using large amounts of RAM in one process can cause [trimming and paging](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set) in others, inducing delays.<br/>
-> Stage 3: When processes or drivers compete for a substantial fraction of available Physical RAM, [thrashing](https://en.wikipedia.org/wiki/Memory_paging#Thrashing) may occur, slowing the system substantially.
+> **Stage 1:** Large amounts of RAM used by an application might otherwise have been used by the OS for improving system responsiveness via the Standby List.<br/>
+> **Stage 2:** Using large amounts of RAM in one process can cause [trimming and paging](https://learn.microsoft.com/en-us/windows/win32/memory/working-set#:~:text=trims%20pages%20from%20the%20working%20set) in others, inducing delays.<br/>
+> **Stage 3:** When processes or drivers compete for a substantial fraction of available Physical RAM, [thrashing](https://en.wikipedia.org/wiki/Memory_paging#Thrashing) may occur, slowing the system substantially.
 
 > [!NOTE]
-> See the current Physical RAM usage using:
-> * [RAMMap](https://sysinternals.com/downloads/rammap): &nbsp; 'Use Counts' tab. &nbsp; To see the Standby List, go to the 'File Summary' tab, 'Standby' column.
+> See the current Physical RAM usage using any of these Microsoft tools:
+> * [RAMMap](https://sysinternals.com/downloads/rammap): &nbsp; 'Use Counts' tab. &nbsp; To see the Standby List: &nbsp; 'File Summary' tab > 'Standby' column.
 > * [Task Manager](https://learn.microsoft.com/en-us/shows/inside/task-manager): &nbsp; Performance > Memory > [Memory composition bar chart](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file#system-committed-memory)
 > * [Resource Monitor](https://techcommunity.microsoft.com/t5/ask-the-performance-team/using-resource-monitor-to-troubleshoot-windows-performance/ba-p/375008#:~:text=physical%20memory): &nbsp; Memory tab > Physical Memory bar chart
 > * [ETW - Resident Set](Reference-Set#resident): &nbsp;a snapshot of physical RAM usage
