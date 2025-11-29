@@ -217,3 +217,5 @@ To manually [open the WPA View Profile](https://learn.microsoft.com/en-us/window
 * [Understanding Lock Contention in WPA](https://techcommunity.microsoft.com/blog/askperf/understanding-lock-contention-in-windows-performance-analyzer-wpa/3507387)
 * [Critical Path Analysis with Windows Performance Analyzer](https://learn.microsoft.com/en-us/shows/defrag-tools/156-critical-path-analysis-windows-performance-analyzer) - Video
 * [Windows Performance Analyzer (WPA) Usage Guide](https://github.com/microsoft/terminal/wiki/Windows-Performance-Analyzer-(WPA)-Usage-Guide)
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/GZJNTDD2vo4" title="MSO-Scripts: CPU Tracing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
