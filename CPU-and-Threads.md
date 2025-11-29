@@ -218,4 +218,7 @@ To manually [open the WPA View Profile](https://learn.microsoft.com/en-us/window
 * [Critical Path Analysis with Windows Performance Analyzer](https://learn.microsoft.com/en-us/shows/defrag-tools/156-critical-path-analysis-windows-performance-analyzer) - Video
 * [Windows Performance Analyzer (WPA) Usage Guide](https://github.com/microsoft/terminal/wiki/Windows-Performance-Analyzer-(WPA)-Usage-Guide)
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/GZJNTDD2vo4" title="MSO-Scripts: CPU Tracing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<br/>
+
+> [![MSO-Scripts: CPU Tracing](https://i.ytimg.com/vi/GZJNTDD2vo4/mqdefault.jpg)](https://youtu.be/GZJNTDD2vo4)<br/>
+> &nbsp; &nbsp; &nbsp; **MSO-Scripts: CPU &amp; Thread Tracing** (_Video Link_)
