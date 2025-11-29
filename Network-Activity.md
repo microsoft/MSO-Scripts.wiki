@@ -152,3 +152,8 @@ Information in the GeoLocation column comes from [IP-API](https://www.ip-api.com
 - [Introduction to Network Trace Analysis](https://techcommunity.microsoft.com/tag/WillAftring)<br/>
 - [Symbol Resolution](Symbol-Resolution)
 
+
+<br/>
+
+> [![MSO-Scripts: Introduction](https://i.ytimg.com/vi/YL0kZXq-bIU/mqdefault.jpg)](https://www.youtube.com/watch?v=YL0kZXq-bIU&list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx&index=2)<br/>
+> &nbsp; &nbsp; &nbsp; **MSO-Scripts: Introduction** (_Video Link_)
