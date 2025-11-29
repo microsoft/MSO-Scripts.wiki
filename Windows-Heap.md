@@ -201,3 +201,8 @@ else it's the thread type.<br/>
 * [Record a Heap Snapshot](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/record-heap-snapshot)
 * [Track Process Memory Allocations (VirtualAlloc &amp; HeapAlloc)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-2)
 * [Improve app performance by reducing the use of memory and disk space](https://learn.microsoft.com/en-us/windows/apps/performance/disk-memory)
+
+<br/>
+
+> [![MSO-Scripts: Windows Heap Memory Tracing](https://i.ytimg.com/vi/V_rMG_HTZyM/mqdefault.jpg)](https://www.youtube.com/watch?v=V_rMG_HTZyM&list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx&index=4)<br/>
+> &nbsp; &nbsp; **MSO-Scripts: Windows Heap Memory Tracing** (_Video Link_)
