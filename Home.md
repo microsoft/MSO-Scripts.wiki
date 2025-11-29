@@ -29,6 +29,11 @@
 * Highly Customizable: 1000s of resource types are traceable.
 * Straightforward Documentation gets you up-to-speed.
 
+> [![MSO-Scripts: Introduction](https://i.ytimg.com/vi/7Ko0qaG18bI/mqdefault.jpg)](https://www.youtube.com/watch?v=7Ko0qaG18bI&list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx&index=1)<br/>
+> &nbsp; &nbsp; &nbsp; **MSO-Scripts: Introduction** (_Video Link_)
+
+<br/>
+
 ### What are the requirements? ###
 #### Capture the Trace ####
 * Windows 11+, 10, 8.x, 7: &nbsp; x86 / x64 / ARM
