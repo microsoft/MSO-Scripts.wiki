@@ -94,6 +94,9 @@ In fact, it works well with [any application type](Symbol-Resolution):
 ### Q: Are there videos specific to this toolset? ###
 **A:** Yes - [Windows Performance Deep Dive](https://www.youtube.com/playlist?list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx) (YouTube)
 
+> [![MSO-Scripts: Introduction](https://i.ytimg.com/vi/7Ko0qaG18bI/mqdefault.jpg)](https://www.youtube.com/watch?v=7Ko0qaG18bI&list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx&index=1)<br/>
+> &nbsp; &nbsp; &nbsp; **MSO-Scripts: Introduction** (_Video Link_)
+
 <a name="Non-Windows" />
 
 ### Q: Are similar tracing/analysis tools available on other platforms? ###
