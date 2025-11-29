@@ -40,6 +40,11 @@ Try it also with the other scripts: [TraceNetwork](Network-Activity), [TraceFile
 
 <br/>
 
+> [![MSO-Scripts: Trace Windows Start-up](https://i.ytimg.com/vi/aRBE_GFMImk/mqdefault.jpg)](https://www.youtube.com/watch?v=aRBE_GFMImk&list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx&index=6)<br/>
+> **MSO-Scripts: Trace Windows Start-up** (_Video Link_)
+
+<br/>
+
 <a name="longstory" />
 
 ## <U>The Long Story</u> ##
@@ -83,7 +88,7 @@ TraceHeap View
 You can further customize what ETW data providers MSO-Scripts enables. See: [Customize Tracing](Customize-Tracing)
 
 > [!Caution]
-> After running `TraceCPU Start -Boot ...`, **DO NOT FORGET** to eventually run `TraceCPU Stop -Boot` to capture the trace and delete the AutoLogger session, or run `TraceCPU Cancel -Boot` at any time.<br/>
+> After running `TraceCPU Start -Boot ...`, **DO NOT FORGET** to eventually run `TraceCPU Stop -Boot` to capture the trace and delete the AutoLogger session, or run at any time: `TraceCPU Cancel -Boot`<br/>
 > Failing to do so might have a **substantial impact** on the system, particularly if the AutoLogger is tracing in [file mode](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpr-command-line-options#:~:text=file%20mode.) (TraceCPU's default mode), which could create a log file of **unbounded size** on the disk.
 > Likewise for the other Trace* scripts, or if you are using [the raw WPR commands](https://devblogs.microsoft.com/performance-diagnostics/setting-up-an-autologger-with-wpr/): `-BootTrace, -AddBoot, -StopBoot, -CancelBoot`
 >
