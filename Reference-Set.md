@@ -38,6 +38,11 @@ Here we focus mostly on tracing RAM usage as its corresponding code/data is page
 
 <br/>
 
+> [![MSO-Scripts: Tracing RAM Usage](https://i.ytimg.com/vi/Cu9Av6QB7HA/mqdefault.jpg)](https://www.youtube.com/watch?v=Cu9Av6QB7HA&list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx&index=5)<br/>
+> &nbsp; &nbsp; &nbsp; **MSO-Scripts: Tracing RAM Usage** (_Video Link_)
+
+<br/>
+
 ## <u>The Long Story</u> ##
 ### Measuring RAM Usage ###
 The most common ways to measure RAM usage in Windows are [Working Set](https://learn.microsoft.com/en-us/windows/win32/memory/working-set), [Reference Set](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-reference-set), and also [Resident Set](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-1#step-4-interpret-resident-set-data-using-wpa):
@@ -311,3 +316,8 @@ There is potential for confusion surrounding these two terms, as both may be ref
 ### See Also ###
 - [**Windows Memory Cheat Sheet**](Windows-Memory-Cheat-Sheet)
 - [Memory Footprint Optimization](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization)
+
+<br/>
+
+> [![MSO-Scripts: Tracing RAM Usage](https://i.ytimg.com/vi/Cu9Av6QB7HA/mqdefault.jpg)](https://www.youtube.com/watch?v=Cu9Av6QB7HA&list=PLK7x5non_QDrnObIXO2l7r-mhoxmQeRXx&index=5)<br/>
+> &nbsp; &nbsp; &nbsp; **MSO-Scripts: Tracing RAM Usage** (_Video Link_)
