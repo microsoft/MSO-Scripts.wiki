@@ -246,3 +246,5 @@ Capture a trace from Windows Startup through Shutdown:<br/>
 - **[Expose Windows Startup Slowness](https://youtu.be/aRBE_GFMImk)** (_Video_)
 - [Tips to Improve PC Performance in Windows](https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96)
 - [Why do Computers get Slower with Age? Top 5 fixes YOU can do!](https://www.youtube.com/watch?v=Bwh6cVJHKSo) (_Video_)
+- [Boot Performance: Defrag Tools #155](https://learn.microsoft.com/en-us/shows/defrag-tools/155-boot-performance) (_Video_)
+
