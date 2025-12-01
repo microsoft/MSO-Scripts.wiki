@@ -171,3 +171,4 @@ and follow the instructions at the end.
 * [Improving Performance with the Windows Performance Toolkit](https://www.youtube.com/watch?v=nSPsrMFlqUE) _Build 2011_
 * [Introduction to Windows Performance Analyzer](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/)
 * [**TraceEvent** – Monitoring and Diagnostics for the Cloud](https://devblogs.microsoft.com/dotnet/announcing-traceevent-monitoring-and-diagnostics-for-the-cloud/)
+* Performance Counters: Defrag Tools Videos #82/83/84 [Part 1](https://learn.microsoft.com/en-us/shows/defrag-tools/82-performance-counters-part-1) / [Part 2](https://learn.microsoft.com/en-us/shows/defrag-tools/83-performance-counters-part-2) / [Part 3](https://learn.microsoft.com/en-us/shows/defrag-tools/84-performance-counters-part-3)
