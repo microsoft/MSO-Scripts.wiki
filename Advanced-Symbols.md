@@ -85,6 +85,7 @@ Then find it at: `c:\Program Files (x86)\Windows Kits\10\Debuggers\x64`
   * Ensure the environment variable: [_NT_SYMBOL_PATH](https://learn.microsoft.com/en-us/windows/win32/debug/using-symsrv#setting-the-symbol-path)<br/>
     Example: _NT_SYMBOL_PATH = `cache*c:\symbols;srv*https://msdl.microsoft.com/download/symbols`
   * Run: `SymChk "<path>\<module>" /v /od`<br/>
+* See also: [Symbol Folder Tools: Defrag Tools Video #89](https://learn.microsoft.com/en-us/shows/defrag-tools/89-symbol-folder-tools)
 
 > [!NOTE]
 > For the C/C++/ASM linker to emit .PDB symbol files [requires certain switches](Symbol-Resolution#pdb).<br/>
