@@ -197,11 +197,14 @@ else it's the thread type.<br/>
 
 ### <u>See Also</u> ###
 * [Expose Heap Memory Activity on Windows with TraceHeap (MSO-Scripts)](https://www.youtube.com/watch?v=V_rMG_HTZyM) _Video_
-* [Recording for Heap Analysis (Heap Tracing)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-for-heap-analysis)
+- [Recording for Heap Analysis (Heap Tracing)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/recording-for-heap-analysis)
 * [Record a Heap Snapshot](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/record-heap-snapshot)
-* [Track Process Memory Allocations (VirtualAlloc &amp; HeapAlloc)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-2)
+- [Track Process Memory Allocations (VirtualAlloc &amp; HeapAlloc)](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/memory-footprint-optimization-exercise-2)
 * [Improve app performance by reducing the use of memory and disk space](https://learn.microsoft.com/en-us/windows/apps/performance/disk-memory)
-* [WPT Memory Analysis: Heap - Defrag Tools #50](https://learn.microsoft.com/en-us/shows/defrag-tools/50-wpt-memory-analysis-heap) _Video_
+- [Pool - Memory Analysis: Defrag Tools #48](https://learn.microsoft.com/en-us/shows/defrag-tools/48-wpt-memory-analysis-pool) _Video_
+* [VirtualAlloc - Memory Analysis: Defrag Tools #49](https://learn.microsoft.com/en-us/shows/defrag-tools/49-wpt-memory-analysis-virtualalloc) _Video_
+- [WPT Memory Analysis: Heap - Defrag Tools #50](https://learn.microsoft.com/en-us/shows/defrag-tools/50-wpt-memory-analysis-heap) _Video_
+* [Memory Footprint and Leaks: Defrag Tools #154](https://learn.microsoft.com/en-us/shows/defrag-tools/154-memory-footprint-leaks) _Video_
 
 <br/>
 
