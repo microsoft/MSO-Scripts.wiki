@@ -327,8 +327,9 @@ Screenshot of SysInternals RAMMap
 
 **<u>See Also:</u>**
 * [Introduction to the SysInternals Tool: **RAMMap**](https://techcommunity.microsoft.com/t5/ask-the-performance-team/introduction-to-the-new-sysinternals-tool-rammap/ba-p/374717)
+* [**RAMMap**: Defrag Tools #6](https://learn.microsoft.com/en-us/shows/defrag-tools/6-rammap) (Video)
 * [**Process Explorer**](https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer) > View > System Information
-* [**Process Explorer** / Memory](https://learn.microsoft.com/en-us/shows/defrag-tools/2-process-explorer#time=09m00s) (Video)
+* [**Process Explorer** / Memory: Defrag Tools #2](https://learn.microsoft.com/en-us/shows/defrag-tools/2-process-explorer#time=09m00s) (Video)
 * [**Resource Monitor**](https://techcommunity.microsoft.com/t5/ask-the-performance-team/using-resource-monitor-to-troubleshoot-windows-performance/ba-p/375008#:~:text=physical%20memory): Memory tab
 * [**Task Manager**](https://learn.microsoft.com/en-us/shows/inside/task-manager#time=01m37s) > Performance > Memory (Video)
 
@@ -384,4 +385,6 @@ __________________________
 * [Mysteries of Memory Management Revealed (Part 2: Physical Memory)](https://www.youtube.com/watch?v=6KZdNsq1YV4) (Tech-Ed 2011 Video)
 * [SysInternals Video Library](https://www.youtube.com/playlist?list=PL96F5PDvO1HHuVewlKWQDzzTUrhMm-wGS) (Video Playlist)
 * [SysInternals at 25](https://www.youtube.com/playlist?list=PL96F5PDvO1HHRbaGiDmcI0v92nb4yIcm3) (Video Playlist)
-* [Memory Footprint and Leaks](https://learn.microsoft.com/en-us/shows/defrag-tools/154-memory-footprint-leaks) (Video)
+* [Pool - Memory Analysis: Defrag Tools #48](https://learn.microsoft.com/en-us/shows/defrag-tools/48-wpt-memory-analysis-pool) (Video)
+* [VirtualAlloc - Memory Analysis: Defrag Tools #49](https://learn.microsoft.com/en-us/shows/defrag-tools/49-wpt-memory-analysis-virtualalloc) (Video)
+* [Memory Footprint and Leaks: Defrag Tools #154](https://learn.microsoft.com/en-us/shows/defrag-tools/154-memory-footprint-leaks) (Video)
