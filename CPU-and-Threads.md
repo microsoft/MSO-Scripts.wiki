@@ -215,7 +215,8 @@ To manually [open the WPA View Profile](https://learn.microsoft.com/en-us/window
 * [CPU Scheduling and Threads](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/optimizing-performance-and-responsiveness#cpu-scheduling-and-threads)
 * [Understanding Critical Path and Wait Analysis](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/optimizing-performance-and-responsiveness-exercise-3)
 * [Understanding Lock Contention in WPA](https://techcommunity.microsoft.com/blog/askperf/understanding-lock-contention-in-windows-performance-analyzer-wpa/3507387)
-* [Critical Path Analysis with Windows Performance Analyzer](https://learn.microsoft.com/en-us/shows/defrag-tools/156-critical-path-analysis-windows-performance-analyzer) - Video
+* [Critical Path Analysis with WPA: Defrag Tools #156](https://learn.microsoft.com/en-us/shows/defrag-tools/156-critical-path-analysis-windows-performance-analyzer) - Video
+* [CPU Analysis: Defrag Tools #42](https://learn.microsoft.com/en-us/shows/defrag-tools/42-wpt-cpu-analysis) - Video
 * [Windows Performance Analyzer (WPA) Usage Guide](https://github.com/microsoft/terminal/wiki/Windows-Performance-Analyzer-(WPA)-Usage-Guide)
 
 <br/>
