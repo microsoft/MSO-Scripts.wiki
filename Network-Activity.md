@@ -150,8 +150,8 @@ Information in the GeoLocation column comes from [IP-API](https://www.ip-api.com
 **<u>See Also</u>**<br/>
 - [**Network Activity: Deep Dive**](https://www.youtube.com/watch?v=YL0kZXq-bIU) (YouTube)<br/>
 - [Introduction to Network Trace Analysis](https://techcommunity.microsoft.com/tag/WillAftring)<br/>
+- Networking: Defrag Tools #128/129 [Part 1](https://learn.microsoft.com/en-us/shows/defrag-tools/128-networking-part-1) / [Part 2](https://learn.microsoft.com/en-us/shows/defrag-tools/129-networking-part-2) (_Videos_)
 - [Symbol Resolution](Symbol-Resolution)
-
 
 <br/>
 
