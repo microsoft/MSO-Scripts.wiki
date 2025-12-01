@@ -82,12 +82,13 @@ In fact, it works well with [any application type](Symbol-Resolution):
 
 ### Q: Where can I learn more about how to use the Windows Performance Analyzer (WPA)?
 * [Windows Performance Analyzer - Main Page](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer)
-* [Windows Performance Analyzer "WPA" Intro](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/)
+- [Windows Performance Analyzer "WPA" Intro](https://devblogs.microsoft.com/performance-diagnostics/wpa-intro/)
 * [WPA Table and Graph Configurations, Part 1](https://devblogs.microsoft.com/performance-diagnostics/wpa-table-graph-configurations-part-1/) &amp; [Part 2](https://devblogs.microsoft.com/performance-diagnostics/wpa-table-graph-configurations-part-2/)
-* [Windows Performance Analyzer step-by-step guide](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-step-by-step-guide)
+- [Windows Performance Analyzer step-by-step guide](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/wpa-step-by-step-guide)
 * [Windows Performance Analyzer (WPA) Usage Guide](https://github.com/microsoft/terminal/wiki/Windows-Performance-Analyzer-(WPA)-Usage-Guide/92e36733cb716bef2844cb9524258bd5d5433e17)
-* [WPA Annotations](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/annotations#legacy-annotation): _Organize as you Analyze!_
-* [Windows Performance Analyzer - Microsoft Store](https://apps.microsoft.com/detail/9n0w1b2bxgnz)
+- [WPA Annotations](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/annotations#legacy-annotation): _Organize as you Analyze!_
+* [Windows Performance Toolkit: Defrag Tools #40](https://learn.microsoft.com/en-us/shows/defrag-tools/40-wpt-wpr-wpa) _Video_
+- [Windows Performance Analyzer - Microsoft Store](https://apps.microsoft.com/detail/9n0w1b2bxgnz)
 
 <a name="Videos" />
 
