@@ -27,6 +27,7 @@ In brief:
 
 * [The Windows Memory Manager](#MemoryManager)
 * [Committed Address Space and Commit Charge](#commit)
+* [Memory Compression](#compression)
 * [Out-of-Memory Conditions (OOM)](#OOM)
 * [The Standby List: Code and Data Caching](#standby)
 * [Memory and Performance](#performance)
@@ -112,6 +113,29 @@ See also: [Commit Charge vs. Committed Address Space](Reference-Set#commit)
 
 <br/>
 
+__________________________
+
+<a name="compression" />
+
+## Memory Compression ##
+
+The Windows 10/11+ Memory Manager provides a _compressed memory pagefile_:<br/>
+Instead of paging out less-used data to the system pagefile on disk (eg. `c:\pagefile.sys`), it can instead be compressed (usually ~55-60%) to a RAM-store.  (The compressed store can later be paged out to the physical pagefile on disk, if needed.)
+
+<u>How to measure Compressed Memory</u>
+* Task Manager > Performance tab > Memory > In use (Compressed)
+- [Process Explorer](https://sysinternals.com/Downloads/Process-Explorer) > System process > Memory Compression
+* PowerShell: `Get-Process -Name 'Memory Compression'`
+
+<u>Deeper Dive</u>
+* [**Memory Compression in Windows**](https://learn.microsoft.com/en-us/shows/Seth-Juarez/Memory-Compression-in-Windows-10-RTM) _Video_<br/>
+  _A detailed discussion of how the Windows Memory Manager works, with one of the principal developers._
+- [Windows 10: Memory Compression](https://riverar.github.io/insiderhubcontent/memory_compression.html)<br/>
+  _Note that the memory used by the compressed pagefile mechanism is now categorized separately as "Memory Compression."_
+* [Reclaiming Memory from Windows Metro-style Apps](https://www.youtube.com/watch?v=Gcf6TVTU12s) _Video_
+- PowerShell: [MMAgent (Memory Manager Agent)](https://learn.microsoft.com/en-us/powershell/module/mmagent/) (_Advanced_)
+
+<br/>
 __________________________
 
 <a name="OOM" />
