@@ -20,8 +20,8 @@
 * A WPA add-in organizes the data into a timeline and activity table.
 
 ### <u>Quick Start</u> ###
-  * Download and unzip a Release of [MSO-Scripts](../releases).<br/>
-    (_If you cloned the repository, you'll need to [build the WPA plug-in.](#plugin)_)
+  * Download and unzip a [Release of MSO-Scripts](https://github.com/microsoft/MSO-Scripts/releases).<br/>
+    (_If you cloned the repository, you'll need to [build the WPA plug-in.](https://github.com/microsoft/MSO-Scripts/blob/main/src/NetBlame/README.md#setup)_)
   * _MSO-Scripts_\\`BETA\TraceNetwork Start`<br/>
   _Launch the app. Exercise the code._
   * _MSO-Scripts_\\`BETA\TraceNetwork Stop`
@@ -42,8 +42,9 @@
 <br/>
 
 ### <u>Long Story</u> ###
-Windows and many of its applications, such as Microsoft Office, use WinHTTP, WinINet, and related services to communicate via network/internet.<br/>
-These and most every other Windows-based network service are built on top of WinSock, which communicates via the TCP/IP layer.
+Windows and many of its applications, such as Microsoft Office, use _WinHTTP, WinINet,_ and related services to communicate via network/internet.<br/>
+Major browsers such as Chrome and Edge use _Chromium_ to communicate, as does the [WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2) platform.<br/>
+These and most every other network service are built on top of WinSock, which transfers data via the TCP/IP layer.
 ```mermaid
 ---
 title: Simplified Network Layer Diagram
@@ -56,7 +57,7 @@ flowchart TD;
    Chromium-->WinSock
    TCP/IP-.->Network{{Network / Internet}}
 ```
-MSO-Scripts gathers the essential ETW events from TCP/IP, WinSock, WinINet, WinHTTP and other providers to create (using a custom WPA plugin) a detailed, correlated timeline and table of network activity:
+MSO-Scripts gathers the essential ETW events from TCP/IP, WinSock, WinINet, WinHTTP, Chromium, and other providers to create (using a custom WPA plugin) a detailed, correlated timeline and table of network activity:
 * Server / DNS Name(s)
 * URL
 * IP Address & Port
@@ -64,46 +65,31 @@ MSO-Scripts gathers the essential ETW events from TCP/IP, WinSock, WinINet, WinH
 * Bytes sent/received
 * Start Time & Duration
 * Process & Threads
+* Geolocation, and more...
 
 ![WPA Network View](https://github.com/microsoft/MSO-Scripts/assets/48113725/604106df-e774-43db-b947-de9e00531cfb)
 
 > [!NOTE]
 > Network traces collected on a pre-Windows 10 OS may not work with the custom plug-in loaded by `BETA\TraceNetwork View ...`
-> In that case use the non-BETA version of TraceNetwork, which exposes network activity in a different way..
+> In that case use the non-BETA version of TraceNetwork, which exposes network activity in a different way.
 
 <a name="chromium" />
 
-### Chromium (Chrome, Edge, WebView2) ###
-The Chromium network engine is able to emit ETW events related to its activity, including URLs.<br/>
-However, these events do not correlate well with the other, underlying ETW Network providers,
-and therefore they are not processed by the WPA add-in, and **they do not show up in the "NetBlame URL Table" tab.**
-(In that tab, under the Browser process, you will still find the underlying WinSock and TcpIp events, which do not reveal the URLs.)
+### Chromium (Chrome &amp; Edge browsers, and WebView2) ###
+TraceNetwork collects and analyzes Chromium activity [beginning with release 1.0.1.0](https://github.com/Microsoft/MSO-Scripts/issues/50) (September 2026).
 
-To view Chromium's URLs and related activity, here are three options:
-1. Use the "Chromium Events" tab (from the command: `BETA\TraceNetwork View`).<br/>
-   &nbsp; &nbsp; This view uses a [Regions of Interest](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/regions-of-interest) specification to organize a subset of Chromium events in a useful way.
-2. Use the experimental _TraceEdgeChrome_ script to capture an alternate trace of Edge / Chrome / WebView2 activity.
-   * Optional: Close the Edge / Chrome Browser and kill all its processes: `TaskKill /f /im MSEdge.exe` _or Chrome.exe, etc._
-   * _MSO-Scripts_\\`BETA\TraceEdgeChrome Start -JS`
-   * _Launch and exercise the browser._
-   * _MSO-Scripts_\\`BETA\TraceEdgeChrome Stop`
-   * _MSO-Scripts_\\`BETA\TraceEdgeChrome View`<br/>
-   This view has two charts/tables:<br/>
-   a. Annotated Generic Events: In the 'Annotation' column find the "URL" annotation for the process of interest.<br/>
-   &nbsp; &nbsp; (_The URL itself is usually in Field 3 or 4._)<br/>
-   b. Regions of Interest: Corresponding Begin/End events are paired and charted to show elapsed time.
-3. Load the alternate WPA View Profile: &nbsp; &nbsp; Profiles > Apply > Browse > ...<br/>
-   _MSO-Scripts_\\`BETA\WPAP\MSEdge.wpaProfile` &nbsp; (_the default view for_ `TraceEdgeChrome`)<br/>
-   &nbsp; &nbsp; &nbsp; &nbsp; a. Lists generic Browser events, where URL-bearing events are annotated: "URL"<br/>
-   &nbsp; &nbsp; &nbsp; &nbsp; b. Corresponding Begin/End events are paired and charted to show elapsed time.<br/>
-   _MSO-Scripts_\\`WPAP\EdgeRegions.wpaProfile` &nbsp; (_a default view for_ `TraceNetwork`)<br/>
-   &nbsp; &nbsp; &nbsp; &nbsp; a. Organizes a subset of Chromium events in a useful way.
+* _Optional:_ Close the Edge / Chrome Browser and kill all its processes:<br/>
+  `TaskKill /f /im MSEdge.exe` or Chrome.exe, etc.
+* `MSO-Scripts\BETA\TraceNetwork Start -JS`<br/>
+  _Optional -JS is for [JavaScript Symbol Resolution](Symbol-Resolution#javascript)_
 
-> [!NOTE]
-> Stack walk information for Chromium events is available in the 'Generic Events' tables in the `MSEdge.wpaProfile` view profile (the default view profile for the `TraceEdgeChrome` script).
-> * Ensure: Trace > Load Symbols
-> * Enable the 'Stack' column (Ctrl-E)
-> * See also [Symbol Resolution: JavaScript](Symbol-Resolution#javascript)
+   _Launch and exercise the browser._
+* `MSO-Scripts\BETA\TraceNetwork Stop`
+* `MSO-Scripts\BETA\TraceNetwork View`
+
+Chromium network activity shows up in two graphs/tables:
+* The main *NetBlame URL Table* with: Protocol = Chromium
+* The *NetBlame Chromium Requests* table, with Chromium-specific details
 
 ### Symbolic Call Stack Attribution ###
 Each event which creates a network request registers the flow of code which led to that event, i.e. a _call stack_ (stackwalk) on that execution thread. However, network events are usually scheduled on one execution thread to occur soon thereafter on another thread. There may be many threads involved in the scheduling chain.
@@ -115,30 +101,32 @@ MSO-Scripts captures the activity of the Windows and Office [Thread Pools](https
 * **Full Stacks:** the aggregation of all call stacks leading to the network request, First + Middle + Last.
 
 > [!NOTE]
-> Stackwalking works on all platforms: Native (C, C++), Managed (C#, [CLR](https://learn.microsoft.com/en-us/dotnet/standard/clr) with `TraceNetwork Start -CLR`), and JavaScript (Chromium/V8, [Chakra](https://en.wikipedia.org/wiki/Chakra_(JavaScript_engine)) with `TraceNetwork Start -JS`).
+> Stackwalking works on all platforms: Native (C, C++), Managed (C#, [CLR](https://learn.microsoft.com/en-us/dotnet/standard/clr) with `TraceNetwork Start -CLR`), and JavaScript (Chromium/[V8](https://v8.dev/docs) or [Chakra](https://en.wikipedia.org/wiki/Chakra_(JavaScript_engine)) with `TraceNetwork Start -JS`).
 > However, stack chaining works only with Native code using the [Windows and/or Office Thread Pools](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-pools).
 
 <br/>
 
 <a name='plugin' />
 
-### How to Get the WPA Network Plug-in ('NetBlame') ###
-* If you downloaded and unzipped a [Release](../releases) of MSO-Scripts, then **you're good to go!**
+### How to Get the 'NetBlame' WPA Network Plug-in ###
+* If you downloaded and unzipped [a Release of MSO-Scripts](https://github.com/microsoft/MSO-Scripts/releases), then **you're good to go!**
 
   Simply run: _MSO-Scripts\\_`BETA\TraceNetwork View`
 
   _TraceNetwork will automatically find the plug-in in this folder:_ _MSO-Scripts\\_`BETA\ADDIN`
 
 * If you installed MSO-Scripts in one of these ways:
-  - Cloned the repository: [[https://github.com/microsoft/MSO-Scripts.git]]
-  - Downloaded and unzipped [the repository source](../archive/refs/heads/main.zip)
-  - Downloaded and unzipped [the source code of a Release](../releases)
+  - Cloned the repository: https://github.com/microsoft/MSO-Scripts.git
+  - Downloaded and unzipped [the repository source](https://github.com/microsoft/MSO-Scripts/archive/refs/heads/main.zip)
+  - Downloaded and unzipped [the source code of a Release](https://github.com/microsoft/MSO-Scripts/releases)
 
   ...then you will need to build the 'NetBlame' plug-in:
   1. Ensure that the .NET developer platform (dotnet.exe) [is installed](https://learn.microsoft.com/en-us/dotnet/core/install/windows#net-installer).
   2. On a command-line within the _NetBlame_ folder, run: `dotnet.exe build -c Release`
 
-  _TraceNetwork will automatically find the plug-in under this folder:_ _MSO-Scripts\\_`NetBlame\bin\Release`
+  _TraceNetwork will automatically find the plug-in under this folder:_ _MSO-Scripts\\_`src\NetBlame\bin\Release`
+
+* See detailed build guidance at: [NetBlame/ReadMe.md](https://github.com/microsoft/MSO-Scripts/blob/main/src/NetBlame/README.md#setup)
 
 <br/>
 
