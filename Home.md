@@ -42,7 +42,7 @@
 * Adminstrator access
 
 #### Analyze the Trace ####
-* Windows 11+, 10, 8.1: &nbsp; x64
+* Windows 11+, 10, 8.1: &nbsp; x64 / ARM64
 * PowerShell 2+, Core and Desktop (_part of Windows_)
 * Windows Performance Analyzer [(WPA)](https://apps.microsoft.com/detail/9n0w1b2bxgnz)
 
