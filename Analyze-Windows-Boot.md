@@ -112,7 +112,7 @@ From within the Windows Performance Analyzer (WPA):
 
 **How It Works**
 - MSO-Scripts captures an extra set of ETW Providers via:&nbsp; _MSO-Scripts_\\WPRP\WindowsProviders.wprp!WindowsStart
-- WPR loads the WPA View Profile:&nbsp; .\CustomDataSources\Event_Tracing_for_Windows\Catalog\FullBoot.Boot.wpaProfile
+- The Windows Performance Analyzer loads the WPA View Profile:&nbsp; .\CustomDataSources\Event_Tracing_for_Windows\Catalog\FullBoot.Boot.wpaProfile
 - The WPA View Profile references a [Regions of Interest](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/regions-of-interest) file:&nbsp; FullBoot.Boot.Regions.xml
 
 <br/>
@@ -218,7 +218,7 @@ From within the Windows Performance Analyzer (WPA):
 
 **How It Works**
 - MSO-Scripts captures an extra set of ETW Providers via:&nbsp; _MSO-Scripts_\\WPRP\WindowsProviders.wprp!WindowsShutdown
-- WPR loads the WPA View Profile:&nbsp; .\CustomDataSources\Event_Tracing_for_Windows\Catalog\FullBoot.Shutdown.wpaProfile
+- The Windows Performance Analyzer loads the WPA View Profile:&nbsp; .\CustomDataSources\Event_Tracing_for_Windows\Catalog\FullBoot.Shutdown.wpaProfile
 - The WPA View Profile references a [Regions of Interest](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/regions-of-interest) file:&nbsp; FullBoot.Shutdown.Regions.xml
 
 <br/>
